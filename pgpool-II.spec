@@ -17,8 +17,8 @@ ExcludeArch: %ix86
 
 Packager:       antioff <nobody@altlinux.org>
 Name: %PG_VER-%PROG_NAME
-Version: 4.7.1
-Release: alt3
+Version: 4.7.2
+Release: alt1
 Summary: Pgpool is a connection pooling/replication server for PostgreSQL
 License: BSD
 Group: Databases
