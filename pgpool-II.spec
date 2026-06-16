@@ -152,6 +152,10 @@ fi
 %attr(1775,root,postgres) %dir %_logdir/%SNAME
 
 %changelog
+* Tue Jun 16 2026 Anton Zamilov <noname@altlinux.org> 4.7.2-alt1
+- new version
+
+
 * Wed Apr 22 2026 Anton Zamilov <noname@altlinux.org> 4.7.1-alt3
 - add postgrespro tag
 
