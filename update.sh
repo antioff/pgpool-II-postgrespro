@@ -4,7 +4,7 @@ PGPOOL_SRC=`grep AC_INIT pgpool-II/configure.ac | cut -d, -f2 | grep -oE '[0-9.]
 
 if [ "$PGPOOL_VER" != "$PGPOOL_SRC" ];then
 git checkout upstream
-wget https://www.pgpool.net/mediawiki/download.php?f=pgpool-II-$PGPOOL_VER.tar.gz  -O pgpool-II-$PGPOOL_VER.tar.gz
+wget https://www.pgpool.net/source/pgpool-II-$PGPOOL_VER.tar.gz  -O pgpool-II-$PGPOOL_VER.tar.gz
 gear-update -t 'tar' pgpool-II-$PGPOOL_VER.tar.gz pgpool-II
 rm -f pgpool-II-$PGPOOL_VER.tar.gz
 

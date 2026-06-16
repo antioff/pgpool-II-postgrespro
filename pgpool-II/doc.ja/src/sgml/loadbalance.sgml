@@ -224,7 +224,7 @@
 
  </sect2>
 
- <sect2 id="writing-queries-may-affect-load-balancing">
+ <sect2 id="runtime-config-writing-queries-may-affect-load-balancing">
 
   <!--
   <title>Writing queries may affect Load Balancing</title>
@@ -295,7 +295,7 @@
   </para>
  </sect2>
 
- <sect2 id="load-balancing-in-streaming-replication">
+ <sect2 id="runtime-config-load-balancing-in-streaming-replication">
 
   <!--
   <title>Load Balancing in Streaming Replication</title>
@@ -628,6 +628,7 @@
       -->
       onに設定すると、負荷分散の際にSQL文行頭の空白を無視します(全角スペースは無視されません)。
       これは、DBI/DBD:Pgのように、ユーザの意図に反して空白を追加するようなAPIを使っているときに有用です。
+      デフォルトはonです。
      </para>
      <para>
       <!--
@@ -1414,6 +1415,7 @@ app_name_redirect_preference_list &gt; database_redirect_preference_list &gt; us
       You can also use <xref linkend="SQL-PGPOOL-SET"> command to alter the value of
       this parameter for a current session.
       -->
+      デフォルトはoffです。
       このパラメータは<productname>Pgpool-II</>の設定を再読み込みすることで変更可能です。
       現在のセッションでのパラメータ値は、<xref linkend="SQL-PGPOOL-SET">コマンドで変更することもできます。
      </para>
@@ -1549,13 +1551,13 @@ app_name_redirect_preference_list &gt; database_redirect_preference_list &gt; us
 	 <replaceable>"[object]:[dependent-object]"</replaceable>
      In an explicit transaction block after a WRITE statement has been issues, this will prevent
 	 load balancing of any READ statements containing references of dependent object(s).
-	 <example id="example-dml-adaptive-object-relationship">
+	 <example id="example-dml-adaptive-object-relationship-list-1">
 	 <title>Configuring dml adaptive object relationship</title>
 -->
       オブジェクトに依存しているREAD問い合わせが負荷分散しないようにするために、オブジェクト名の後にコロン(<literal>:</>)、続いてカンマ(<literal>,</>)で区切られた依存オブジェクトの名前のリストを指定できます。
 	 <replaceable>"[object]:[dependent-object]"</replaceable>
       明示的なトランザクションブロックの中でWRITE文が発行された後、依存オブジェクトへの参照を含むREAD文は負荷分散されないようになります。
-	 <example id="example-dml-adaptive-object-relationship">
+	 <example id="example-dml-adaptive-object-relationship-list-1">
 	 <title>dmlが関与するオブジェクト関係の設定</title>
 	   <para>
 <!--

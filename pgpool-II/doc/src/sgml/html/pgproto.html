@@ -9,7 +9,7 @@ CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
 REV="MADE"
 HREF="mailto:pgsql-docs@postgresql.org"><LINK
 REL="HOME"
-TITLE="pgpool-II 4.7.1 Documentation"
+TITLE="pgpool-II 4.7.2 Documentation"
 HREF="index.html"><LINK
 REL="UP"
 TITLE="Other commands"
@@ -26,7 +26,7 @@ HREF="stylesheet.css"><META
 HTTP-EQUIV="Content-Type"
 CONTENT="text/html; charset=ISO-8859-1"><META
 NAME="creation"
-CONTENT="2026-02-25T07:45:26"></HEAD
+CONTENT="2026-06-04T00:46:12"></HEAD
 ><BODY
 CLASS="REFENTRY"
 ><DIV
@@ -44,7 +44,7 @@ ALIGN="center"
 VALIGN="bottom"
 ><A
 HREF="index.html"
->pgpool-II 4.7.1 Documentation</A
+>pgpool-II 4.7.2 Documentation</A
 ></TH
 ></TR
 ><TR
@@ -375,6 +375,19 @@ CLASS="PROGRAMLISTING"
 ><P>
   </P
 ><P
+>   You can insert a new line by using "\n" if you want to use some
+   commands like COPY.  Below is an example.
+   </P><PRE
+CLASS="PROGRAMLISTING"
+>    'Q'	"COPY t1 FROM STDIN"
+    'd'	"1\n"
+    'd'	"2\n"
+    'c'
+    'Y'
+   </PRE
+><P>
+  </P
+><P
 >   Here is an example input file:
    </P><PRE
 CLASS="PROGRAMLISTING"
@@ -453,7 +466,7 @@ CLASS="PROGRAMLISTING"
     #
     'Q'	"COPY t1 FROM STDIN"
     # CopyData
-    'd'	"abc"
+    'd'	"abc\n"
     # CopyDone
     'c'
     'Y'
@@ -468,7 +481,7 @@ CLASS="PROGRAMLISTING"
     #
     'Q'	"COPY t1 FROM STDIN"
     # CopyData
-    'd'	"abc"
+    'd'	"abc\n"
     # CopyFail
     'f'	"pgproto copy fail test"
     'Y'

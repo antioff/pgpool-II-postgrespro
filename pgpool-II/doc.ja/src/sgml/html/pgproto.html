@@ -9,7 +9,7 @@ CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
 REV="MADE"
 HREF="mailto:pgsql-docs@postgresql.org"><LINK
 REL="HOME"
-TITLE="Pgpool-II 4.7.1 文書"
+TITLE="Pgpool-II 4.7.2 文書"
 HREF="index.html"><LINK
 REL="UP"
 TITLE="他のコマンド"
@@ -26,7 +26,7 @@ HREF="stylesheet.css"><META
 HTTP-EQUIV="Content-Type"
 CONTENT="text/html; charset=utf-8"><META
 NAME="creation"
-CONTENT="2026-02-25T07:45:35"></HEAD
+CONTENT="2026-06-04T00:46:58"></HEAD
 ><BODY
 CLASS="REFENTRY"
 ><DIV
@@ -44,7 +44,7 @@ ALIGN="center"
 VALIGN="bottom"
 ><A
 HREF="index.html"
->Pgpool-II 4.7.1 文書</A
+>Pgpool-II 4.7.2 文書</A
 ></TH
 ></TR
 ><TR
@@ -376,6 +376,19 @@ CLASS="PROGRAMLISTING"
 ><P>
   </P
 ><P
+>   COPYコマンドのように、データに改行を含めたい場合は、"\n"を行の最後に置くことができます。
+   例を示します。
+   </P><PRE
+CLASS="PROGRAMLISTING"
+>    'Q'	"COPY t1 FROM STDIN"
+    'd'	"1\n"
+    'd'	"2\n"
+    'c'
+    'Y'
+   </PRE
+><P>
+  </P
+><P
 >   
    ここでは入力ファイルの例を示します。
    </P><PRE
@@ -457,7 +470,7 @@ CLASS="PROGRAMLISTING"
     #
     'Q'	"COPY t1 FROM STDIN"
     # CopyData
-    'd'	"abc"
+    'd'	"abc\n"
     # CopyDone
     'c'
     'Y'
@@ -472,7 +485,7 @@ CLASS="PROGRAMLISTING"
     #
     'Q'	"COPY t1 FROM STDIN"
     # CopyData
-    'd'	"abc"
+    'd'	"abc\n"
     # CopyFail
     'f'	"pgproto copy fail test"
     'Y'

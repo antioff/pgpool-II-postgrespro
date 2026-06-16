@@ -212,6 +212,7 @@ static struct sockaddr_un *pcp_un_addrs;	/* unix domain socket path for PCP */
 ProcessInfo *process_info = NULL;	/* Per child info table on shmem */
 volatile User1SignalSlot *user1SignalSlot = NULL;	/* User 1 signal slot on
 													 * shmem */
+
 int			current_child_process_count;
 
 /*
@@ -815,6 +816,9 @@ pcp_fork_a_child(int *fds, char *pcp_conf_file)
 		on_exit_reset();
 		SetProcessGlobalVariables(PT_PCP);
 
+		/* close pgpool listening sockets */
+		close_listening_sockets(POOL_CLOSE_PGPOOL_LISTENING_SOCKS);
+
 		close(pipe_fds[0]);
 		close(pipe_fds[1]);
 
@@ -862,6 +866,9 @@ fork_a_child(int *fds, int id)
 
 		SetProcessGlobalVariables(PT_CHILD);
 
+		/* close pcp listening sockets */
+		close_listening_sockets(POOL_CLOSE_PCP_LISTENING_SOCKS);
+
 		/* call child main */
 		POOL_SETMASK(&UnBlockSig);
 		health_check_timer_expired = 0;
@@ -908,6 +915,14 @@ worker_fork_a_child(ProcessType type, void (*func) (void *), void *params)
 		}
 
 		SetProcessGlobalVariables(type);
+
+		/*
+		 * Close pgpool listening sockets and pcp listening sockets if they
+		 * are already setup. They are not ncessary for woker process (health
+		 * check and streaming replication check process).
+		 */
+		close_listening_sockets(POOL_CLOSE_PGPOOL_LISTENING_SOCKS |
+								POOL_CLOSE_PCP_LISTENING_SOCKS);
 
 		ereport(LOG,
 				(errmsg("process started")));
@@ -3184,6 +3199,8 @@ initialize_shared_mem_objects(bool clear_memcache_oidmaps)
 		wd_ipc_initialize_data();
 	}
 
+	/* initialize pcp worker child pids */
+	memset(Req_info->pcp_worker_pids, 0, sizeof(Req_info->pcp_worker_pids));
 }
 
 /*
@@ -3713,6 +3730,27 @@ sync_backend_from_watchdog(void)
 					(errmsg("primary node:%d on leader watchdog node \"%s\" seems to be quarantined",
 							Req_info->primary_node_id, backendStatus->nodeName),
 					 errdetail("keeping the current primary")));
+		}
+		else if (Req_info->primary_node_id >= 0 &&
+				 backendStatus->primary_node_id == -2)
+		{
+			/*
+			 * Leader watchdog is still initialising and has not yet run
+			 * find_primary_node_repeatedly(); its primary_node_id is still
+			 * the initial sentinel -2. Do not overwrite our locally-determined
+			 * primary with the leader's stale initial state.
+			 *
+			 * Without this guard, a simultaneous restart of all pgpool nodes
+			 * leaves every STANDBY watchdog with primary_node_id = -2 forever:
+			 * sync_backend_from_watchdog() is only re-invoked on
+			 * SIG_BACKEND_SYNC_REQUIRED (raised from WD_FAILOVER_END), so
+			 * there is no normal path that resyncs once the leader's own
+			 * find_primary_node_repeatedly() completes.
+			 */
+			ereport(LOG,
+					(errmsg("primary node on leader watchdog node \"%s\" is still in the initial state",
+							backendStatus->nodeName),
+					 errdetail("keeping the locally-detected primary node:%d", Req_info->primary_node_id)));
 		}
 		else
 		{
@@ -5226,4 +5264,26 @@ select_victim_processes(int *process_info_idxs, int count)
 			break;
 	}
 	return selected_count;
+}
+
+/*
+ * Close all listening sockets
+ *
+ * kind bitmap specifies which listening sockets to be closed.
+ */
+void
+close_listening_sockets(int kind)
+{
+	int			i;
+
+	if (kind & POOL_CLOSE_PGPOOL_LISTENING_SOCKS && fds != NULL)
+	{
+		for (i = 0; fds[i] > 0; i++)
+			close(fds[i]);
+	}
+	if (kind & POOL_CLOSE_PCP_LISTENING_SOCKS && pcp_fds != NULL)
+	{
+		for (i = 0; pcp_fds[i] > 0; i++)
+			close(pcp_fds[i]);
+	}
 }

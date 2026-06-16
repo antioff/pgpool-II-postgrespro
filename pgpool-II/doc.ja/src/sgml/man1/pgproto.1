@@ -3,11 +3,11 @@
 .\"    Author: The Pgpool Global Development Group
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
 .\"      Date: 2023
-.\"    Manual: Pgpool-II 4.7.1 文書
-.\"    Source: Pgpool-II 4.7.1
+.\"    Manual: Pgpool-II 4.7.2 文書
+.\"    Source: Pgpool-II 4.7.2
 .\"  Language: Japanese
 .\"
-.TH "PGPROTO" "1" "2023" "Pgpool-II 4.7.1" "Pgpool-II 4.7.1 文書"
+.TH "PGPROTO" "1" "2023" "Pgpool-II 4.7.2" "Pgpool-II 4.7.2 文書"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -121,6 +121,23 @@ PostgreSQL もしくはフロントエンド/バックエンドプロトコル�
 .RE
 .\}
 .PP
+COPYコマンドのように、データに改行を含めたい場合は、"\en"を行の最後に置くことができます。 例を示します。
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+    \*(AqQ\*(Aq	"COPY t1 FROM STDIN"
+    \*(Aqd\*(Aq	"1\en"
+    \*(Aqd\*(Aq	"2\en"
+    \*(Aqc\*(Aq
+    \*(AqY\*(Aq
+   
+.fi
+.if n \{\
+.RE
+.\}
+.PP
 ここでは入力ファイルの例を示します。
 .sp
 .if n \{\
@@ -211,7 +228,7 @@ Copy
     #
     \*(AqQ\*(Aq	"COPY t1 FROM STDIN"
     # CopyData
-    \*(Aqd\*(Aq	"abc"
+    \*(Aqd\*(Aq	"abc\en"
     # CopyDone
     \*(Aqc\*(Aq
     \*(AqY\*(Aq
@@ -226,7 +243,7 @@ Copy
     #
     \*(AqQ\*(Aq	"COPY t1 FROM STDIN"
     # CopyData
-    \*(Aqd\*(Aq	"abc"
+    \*(Aqd\*(Aq	"abc\en"
     # CopyFail
     \*(Aqf\*(Aq	"pgproto copy fail test"
     \*(AqY\*(Aq

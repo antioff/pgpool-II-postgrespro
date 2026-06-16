@@ -175,7 +175,7 @@ $ pcp_node_info -w -p 11001 -n 1
       sample scripts, please ensure that the value of
       <varname>backend_application_nameX</varname> matches that of
       <varname>backend_hostnameX</varname>. For specific configuration examples,
-      please refer to <xref linkend="example-cluster-config-backend-settings">.
+      please refer to <xref linkend="example-cluster-pgpool-config-backend-settings">.
      </para>
     </listitem>
     <listitem>

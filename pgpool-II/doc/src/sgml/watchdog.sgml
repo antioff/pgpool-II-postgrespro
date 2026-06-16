@@ -754,7 +754,7 @@ pgpool_port2 = 9999
     </listitem>
    </varlistentry>
 
-   <varlistentry id="allow-multiple-failover-requests-from-node" xreflabel="allow_multiple_failover_requests_from_node">
+   <varlistentry id="guc-allow-multiple-failover-requests-from-node" xreflabel="allow_multiple_failover_requests_from_node">
     <term><varname>allow_multiple_failover_requests_from_node</varname> (<type>boolean</type>)
      <indexterm>
       <primary><varname>allow_multiple_failover_requests_from_node</varname> configuration parameter</primary>

@@ -1,8 +1,8 @@
-/* A Bison parser, made by GNU Bison 3.8.2.  */
+/* A Bison parser, made by GNU Bison 3.7.4.  */
 
 /* Bison implementation for Yacc-like parsers in C
 
-   Copyright (C) 1984, 1989-1990, 2000-2015, 2018-2021 Free Software Foundation,
+   Copyright (C) 1984, 1989-1990, 2000-2015, 2018-2020 Free Software Foundation,
    Inc.
 
    This program is free software: you can redistribute it and/or modify
@@ -16,7 +16,7 @@
    GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
+   along with this program.  If not, see <http://www.gnu.org/licenses/>.  */
 
 /* As a special exception, you may create a larger work that contains
    part or all of the Bison parser skeleton and distribute that work
@@ -46,10 +46,10 @@
    USER NAME SPACE" below.  */
 
 /* Identify Bison output, and Bison version.  */
-#define YYBISON 30802
+#define YYBISON 30704
 
 /* Bison version string.  */
-#define YYBISON_VERSION "3.8.2"
+#define YYBISON_VERSION "3.7.4"
 
 /* Skeleton name.  */
 #define YYSKELETON_NAME "yacc.c"
@@ -1500,9 +1500,7 @@ struct YYLTYPE
 
 
 
-
 int base_yyparse (core_yyscan_t yyscanner);
-
 
 #endif /* !YY_BASE_YY_GRAM_H_INCLUDED  */
 /* Symbol kind.  */
@@ -2829,18 +2827,6 @@ typedef int_least16_t yytype_int16;
 typedef short yytype_int16;
 #endif
 
-/* Work around bug in HP-UX 11.23, which defines these macros
-   incorrectly for preprocessor constants.  This workaround can likely
-   be removed in 2023, as HPE has promised support for HP-UX 11.23
-   (aka HP-UX 11i v2) only through the end of 2022; see Table 2 of
-   <https://h20195.www2.hpe.com/V2/getpdf.aspx/4AA4-7673ENW.pdf>.  */
-#ifdef __hpux
-# undef UINT_LEAST8_MAX
-# undef UINT_LEAST16_MAX
-# define UINT_LEAST8_MAX 255
-# define UINT_LEAST16_MAX 65535
-#endif
-
 #if defined __UINT_LEAST8_MAX__ && __UINT_LEAST8_MAX__ <= __INT_MAX__
 typedef __UINT_LEAST8_TYPE__ yytype_uint8;
 #elif (!defined __UINT_LEAST8_MAX__ && defined YY_STDINT_H \
@@ -2938,23 +2924,17 @@ typedef int yy_state_fast_t;
 
 /* Suppress unused-variable warnings by "using" E.  */
 #if ! defined lint || defined __GNUC__
-# define YY_USE(E) ((void) (E))
+# define YYUSE(E) ((void) (E))
 #else
-# define YY_USE(E) /* empty */
+# define YYUSE(E) /* empty */
 #endif
 
+#if defined __GNUC__ && ! defined __ICC && 407 <= __GNUC__ * 100 + __GNUC_MINOR__
 /* Suppress an incorrect diagnostic about yylval being uninitialized.  */
-#if defined __GNUC__ && ! defined __ICC && 406 <= __GNUC__ * 100 + __GNUC_MINOR__
-# if __GNUC__ * 100 + __GNUC_MINOR__ < 407
-#  define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN                           \
-    _Pragma ("GCC diagnostic push")                                     \
-    _Pragma ("GCC diagnostic ignored \"-Wuninitialized\"")
-# else
-#  define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN                           \
+# define YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN                            \
     _Pragma ("GCC diagnostic push")                                     \
     _Pragma ("GCC diagnostic ignored \"-Wuninitialized\"")              \
     _Pragma ("GCC diagnostic ignored \"-Wmaybe-uninitialized\"")
-# endif
 # define YY_IGNORE_MAYBE_UNINITIALIZED_END      \
     _Pragma ("GCC diagnostic pop")
 #else
@@ -3224,7 +3204,7 @@ static const yytype_int16 yytranslate[] =
 };
 
 #if YYDEBUG
-/* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
+  /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
        0,   954,   954,   959,   963,   968,   976,   984,  1000,  1012,
@@ -3907,6 +3887,69 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
+#ifdef YYPRINT
+/* YYTOKNUM[NUM] -- (External) token number corresponding to the
+   (internal) symbol number NUM (which must be that of a token).  */
+static const yytype_int16 yytoknum[] =
+{
+       0,   256,   257,   258,   259,   260,   261,   262,   263,   264,
+     265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
+     275,   276,   277,   278,   279,   280,   281,   282,   283,   284,
+     285,   286,   287,   288,   289,   290,   291,   292,   293,   294,
+     295,   296,   297,   298,   299,   300,   301,   302,   303,   304,
+     305,   306,   307,   308,   309,   310,   311,   312,   313,   314,
+     315,   316,   317,   318,   319,   320,   321,   322,   323,   324,
+     325,   326,   327,   328,   329,   330,   331,   332,   333,   334,
+     335,   336,   337,   338,   339,   340,   341,   342,   343,   344,
+     345,   346,   347,   348,   349,   350,   351,   352,   353,   354,
+     355,   356,   357,   358,   359,   360,   361,   362,   363,   364,
+     365,   366,   367,   368,   369,   370,   371,   372,   373,   374,
+     375,   376,   377,   378,   379,   380,   381,   382,   383,   384,
+     385,   386,   387,   388,   389,   390,   391,   392,   393,   394,
+     395,   396,   397,   398,   399,   400,   401,   402,   403,   404,
+     405,   406,   407,   408,   409,   410,   411,   412,   413,   414,
+     415,   416,   417,   418,   419,   420,   421,   422,   423,   424,
+     425,   426,   427,   428,   429,   430,   431,   432,   433,   434,
+     435,   436,   437,   438,   439,   440,   441,   442,   443,   444,
+     445,   446,   447,   448,   449,   450,   451,   452,   453,   454,
+     455,   456,   457,   458,   459,   460,   461,   462,   463,   464,
+     465,   466,   467,   468,   469,   470,   471,   472,   473,   474,
+     475,   476,   477,   478,   479,   480,   481,   482,   483,   484,
+     485,   486,   487,   488,   489,   490,   491,   492,   493,   494,
+     495,   496,   497,   498,   499,   500,   501,   502,   503,   504,
+     505,   506,   507,   508,   509,   510,   511,   512,   513,   514,
+     515,   516,   517,   518,   519,   520,   521,   522,   523,   524,
+     525,   526,   527,   528,   529,   530,   531,   532,   533,   534,
+     535,   536,   537,   538,   539,   540,   541,   542,   543,   544,
+     545,   546,   547,   548,   549,   550,   551,   552,   553,   554,
+     555,   556,   557,   558,   559,   560,   561,   562,   563,   564,
+     565,   566,   567,   568,   569,   570,   571,   572,   573,   574,
+     575,   576,   577,   578,   579,   580,   581,   582,   583,   584,
+     585,   586,   587,   588,   589,   590,   591,   592,   593,   594,
+     595,   596,   597,   598,   599,   600,   601,   602,   603,   604,
+     605,   606,   607,   608,   609,   610,   611,   612,   613,   614,
+     615,   616,   617,   618,   619,   620,   621,   622,   623,   624,
+     625,   626,   627,   628,   629,   630,   631,   632,   633,   634,
+     635,   636,   637,   638,   639,   640,   641,   642,   643,   644,
+     645,   646,   647,   648,   649,   650,   651,   652,   653,   654,
+     655,   656,   657,   658,   659,   660,   661,   662,   663,   664,
+     665,   666,   667,   668,   669,   670,   671,   672,   673,   674,
+     675,   676,   677,   678,   679,   680,   681,   682,   683,   684,
+     685,   686,   687,   688,   689,   690,   691,   692,   693,   694,
+     695,   696,   697,   698,   699,   700,   701,   702,   703,   704,
+     705,   706,   707,   708,   709,   710,   711,   712,   713,   714,
+     715,   716,   717,   718,   719,   720,   721,   722,   723,   724,
+     725,   726,   727,   728,   729,   730,   731,   732,   733,   734,
+     735,   736,   737,   738,   739,   740,   741,   742,   743,   744,
+     745,   746,   747,   748,   749,   750,   751,   752,   753,   754,
+     755,   756,   757,   758,   759,   760,   761,   762,   763,   764,
+     765,   766,   767,   768,   769,   770,   771,   772,   773,   774,
+     775,   776,   777,   778,   779,    60,    62,    61,    43,    45,
+      42,    47,    37,    94,   780,    91,    93,    40,    41,    46,
+      59,    44,    58
+};
+#endif
+
 #define YYPACT_NINF (-5973)
 
 #define yypact_value_is_default(Yyn) \
@@ -3917,8 +3960,8 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 #define yytable_value_is_error(Yyn) \
   ((Yyn) == YYTABLE_NINF)
 
-/* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
-   STATE-NUM.  */
+  /* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
+     STATE-NUM.  */
 static const int yypact[] =
 {
    12375,  1685, 21492, -5973, -5973,  1685, 72094, -5973, 81822,    10,
@@ -4575,9 +4618,9 @@ static const int yypact[] =
    -5973,  2697,117662, -5973, -5973, -5973,  2707, -5973
 };
 
-/* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
-   Performed when YYTABLE does not specify something else to do.  Zero
-   means the default is an error.  */
+  /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
+     Performed when YYTABLE does not specify something else to do.  Zero
+     means the default is an error.  */
 static const yytype_int16 yydefact[] =
 {
     1748,  1480,   685,  1569,  1568,  1480,     0,   275,     0,  1580,
@@ -5234,7 +5277,7 @@ static const yytype_int16 yydefact[] =
     1697,     0,     0,  1936,  1934,   791,     0,  1937
 };
 
-/* YYPGOTO[NTERM-NUM].  */
+  /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int16 yypgoto[] =
 {
    -5973, -5973, -5973,  4153,  -442, -1752, -5179, -1158,  -630, -5973,
@@ -5313,10 +5356,10 @@ static const yytype_int16 yypgoto[] =
    16925, 16304, -3746, -5973
 };
 
-/* YYDEFGOTO[NTERM-NUM].  */
+  /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int16 yydefgoto[] =
 {
-       0,    58,    59,    60,    61,  1119,  1124,  1930,  1949,    62,
+      -1,    58,    59,    60,    61,  1119,  1124,  1930,  1949,    62,
       63,  1651,  3088,  2941,  3917,  3918,    64,    65,  1647,    66,
       67,    68,    69,  1561,    70,  1902,  3102,    71,  2775,   826,
      863,   828,  2062,  2063,  3033,  2064,  2052,  1253,  1848,  1583,
@@ -5392,9 +5435,9 @@ static const yytype_int16 yydefgoto[] =
      657,   658,  1840,  2625
 };
 
-/* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
-   positive, shift that token.  If negative, reduce the rule whose
-   number is the opposite.  If YYTABLE_NINF, syntax error.  */
+  /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
+     positive, shift that token.  If negative, reduce the rule whose
+     number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int16 yytable[] =
 {
      654,    72,  1113,  1006,  1678,    81,   846,   192,  1418,  1964,
@@ -30339,8 +30382,8 @@ static const yytype_int16 yycheck[] =
       -1,    -1,    -1,    -1,    -1,    -1,   512,   513,   514
 };
 
-/* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
-   state STATE-NUM.  */
+  /* YYSTOS[STATE-NUM] -- The (internal number of the) accessing
+     symbol of state STATE-NUM.  */
 static const yytype_int16 yystos[] =
 {
        0,    20,    31,    33,    34,    51,    61,    73,    75,    76,
@@ -30997,7 +31040,7 @@ static const yytype_int16 yystos[] =
     1043,   776,   537,   538,  1230,   538,  1132,   538
 };
 
-/* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
+  /* YYR1[YYN] -- Symbol number of symbol that rule YYN derives.  */
 static const yytype_int16 yyr1[] =
 {
        0,   543,   544,   544,   544,   544,   544,   544,   545,   545,
@@ -31347,7 +31390,7 @@ static const yytype_int16 yyr1[] =
     1276,  1276
 };
 
-/* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
+  /* YYR2[YYN] -- Number of symbols on the right hand side of rule YYN.  */
 static const yytype_int8 yyr2[] =
 {
        0,     2,     1,     2,     2,     2,     2,     2,     3,     1,
@@ -31706,7 +31749,6 @@ enum { YYENOMEM = -2 };
 #define YYACCEPT        goto yyacceptlab
 #define YYABORT         goto yyabortlab
 #define YYERROR         goto yyerrorlab
-#define YYNOMEM         goto yyexhaustedlab
 
 
 #define YYRECOVERING()  (!!yyerrstatus)
@@ -31774,19 +31816,12 @@ do {                                            \
 } while (0)
 
 
-/* YYLOCATION_PRINT -- Print the location on the stream.
+/* YY_LOCATION_PRINT -- Print the location on the stream.
    This macro was not mandated originally: define only if we know
    we won't break user code: when these are the locations we know.  */
 
-# ifndef YYLOCATION_PRINT
-
-#  if defined YY_LOCATION_PRINT
-
-   /* Temporary convenience wrapper in case some people defined the
-      undocumented and private YY_LOCATION_PRINT macros.  */
-#   define YYLOCATION_PRINT(File, Loc)  YY_LOCATION_PRINT(File, *(Loc))
-
-#  elif defined YYLTYPE_IS_TRIVIAL && YYLTYPE_IS_TRIVIAL
+# ifndef YY_LOCATION_PRINT
+#  if defined YYLTYPE_IS_TRIVIAL && YYLTYPE_IS_TRIVIAL
 
 /* Print *YYLOCP on YYO.  Private, do not rely on its existence. */
 
@@ -31814,23 +31849,15 @@ yy_location_print_ (FILE *yyo, YYLTYPE const * const yylocp)
         res += YYFPRINTF (yyo, "-%d", end_col);
     }
   return res;
-}
+ }
 
-#   define YYLOCATION_PRINT  yy_location_print_
-
-    /* Temporary convenience wrapper in case some people defined the
-       undocumented and private YY_LOCATION_PRINT macros.  */
-#   define YY_LOCATION_PRINT(File, Loc)  YYLOCATION_PRINT(File, &(Loc))
+#   define YY_LOCATION_PRINT(File, Loc)          \
+  yy_location_print_ (File, &(Loc))
 
 #  else
-
-#   define YYLOCATION_PRINT(File, Loc) ((void) 0)
-    /* Temporary convenience wrapper in case some people defined the
-       undocumented and private YY_LOCATION_PRINT macros.  */
-#   define YY_LOCATION_PRINT  YYLOCATION_PRINT
-
+#   define YY_LOCATION_PRINT(File, Loc) ((void) 0)
 #  endif
-# endif /* !defined YYLOCATION_PRINT */
+# endif /* !defined YY_LOCATION_PRINT */
 
 
 # define YY_SYMBOL_PRINT(Title, Kind, Value, Location)                    \
@@ -31854,13 +31881,17 @@ yy_symbol_value_print (FILE *yyo,
                        yysymbol_kind_t yykind, YYSTYPE const * const yyvaluep, YYLTYPE const * const yylocationp, core_yyscan_t yyscanner)
 {
   FILE *yyoutput = yyo;
-  YY_USE (yyoutput);
-  YY_USE (yylocationp);
-  YY_USE (yyscanner);
+  YYUSE (yyoutput);
+  YYUSE (yylocationp);
+  YYUSE (yyscanner);
   if (!yyvaluep)
     return;
+# ifdef YYPRINT
+  if (yykind < YYNTOKENS)
+    YYPRINT (yyo, yytoknum[yykind], *yyvaluep);
+# endif
   YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
-  YY_USE (yykind);
+  YYUSE (yykind);
   YY_IGNORE_MAYBE_UNINITIALIZED_END
 }
 
@@ -31876,7 +31907,7 @@ yy_symbol_print (FILE *yyo,
   YYFPRINTF (yyo, "%s %s (",
              yykind < YYNTOKENS ? "token" : "nterm", yysymbol_name (yykind));
 
-  YYLOCATION_PRINT (yyo, yylocationp);
+  YY_LOCATION_PRINT (yyo, *yylocationp);
   YYFPRINTF (yyo, ": ");
   yy_symbol_value_print (yyo, yykind, yyvaluep, yylocationp, yyscanner);
   YYFPRINTF (yyo, ")");
@@ -31977,15 +32008,15 @@ static void
 yydestruct (const char *yymsg,
             yysymbol_kind_t yykind, YYSTYPE *yyvaluep, YYLTYPE *yylocationp, core_yyscan_t yyscanner)
 {
-  YY_USE (yyvaluep);
-  YY_USE (yylocationp);
-  YY_USE (yyscanner);
+  YYUSE (yyvaluep);
+  YYUSE (yylocationp);
+  YYUSE (yyscanner);
   if (!yymsg)
     yymsg = "Deleting";
   YY_SYMBOL_PRINT (yymsg, yykind, yyvaluep, yylocationp);
 
   YY_IGNORE_MAYBE_UNINITIALIZED_BEGIN
-  YY_USE (yykind);
+  YYUSE (yykind);
   YY_IGNORE_MAYBE_UNINITIALIZED_END
 }
 
@@ -32071,7 +32102,6 @@ YYLTYPE yylloc = yyloc_default;
   YYDPRINTF ((stderr, "Starting parse\n"));
 
   yychar = YYEMPTY; /* Cause a token to be read.  */
-
   yylsp[0] = yylloc;
   goto yysetstate;
 
@@ -32098,7 +32128,7 @@ yysetstate:
 
   if (yyss + yystacksize - 1 <= yyssp)
 #if !defined yyoverflow && !defined YYSTACK_RELOCATE
-    YYNOMEM;
+    goto yyexhaustedlab;
 #else
     {
       /* Get the current used size of the three stacks, in elements.  */
@@ -32129,7 +32159,7 @@ yysetstate:
 # else /* defined YYSTACK_RELOCATE */
       /* Extend the stack our own way.  */
       if (YYMAXDEPTH <= yystacksize)
-        YYNOMEM;
+        goto yyexhaustedlab;
       yystacksize *= 2;
       if (YYMAXDEPTH < yystacksize)
         yystacksize = YYMAXDEPTH;
@@ -32140,7 +32170,7 @@ yysetstate:
           YY_CAST (union yyalloc *,
                    YYSTACK_ALLOC (YY_CAST (YYSIZE_T, YYSTACK_BYTES (yystacksize))));
         if (! yyptr)
-          YYNOMEM;
+          goto yyexhaustedlab;
         YYSTACK_RELOCATE (yyss_alloc, yyss);
         YYSTACK_RELOCATE (yyvs_alloc, yyvs);
         YYSTACK_RELOCATE (yyls_alloc, yyls);
@@ -32163,7 +32193,6 @@ yysetstate:
         YYABORT;
     }
 #endif /* !defined yyoverflow && !defined YYSTACK_RELOCATE */
-
 
   if (yystate == YYFINAL)
     YYACCEPT;
@@ -32286,7 +32315,7 @@ yyreduce:
 				pg_yyget_extra(yyscanner)->parsetree = (yyvsp[0].list);
 				(void) yynerrs;		/* suppress compiler warning */
 			}
-#line 32290 "gram.c"
+#line 32319 "gram.c"
     break;
 
   case 3: /* parse_toplevel: MODE_TYPE_NAME Typename  */
@@ -32294,7 +32323,7 @@ yyreduce:
                         {
 				pg_yyget_extra(yyscanner)->parsetree = list_make1((yyvsp[0].typnam));
 			}
-#line 32298 "gram.c"
+#line 32327 "gram.c"
     break;
 
   case 4: /* parse_toplevel: MODE_PLPGSQL_EXPR PLpgSQL_Expr  */
@@ -32303,7 +32332,7 @@ yyreduce:
 				pg_yyget_extra(yyscanner)->parsetree =
 					list_make1(makeRawStmt((yyvsp[0].node), (yylsp[0])));
 			}
-#line 32307 "gram.c"
+#line 32336 "gram.c"
     break;
 
   case 5: /* parse_toplevel: MODE_PLPGSQL_ASSIGN1 PLAssignStmt  */
@@ -32315,7 +32344,7 @@ yyreduce:
 				pg_yyget_extra(yyscanner)->parsetree =
 					list_make1(makeRawStmt((Node *) n, (yylsp[0])));
 			}
-#line 32319 "gram.c"
+#line 32348 "gram.c"
     break;
 
   case 6: /* parse_toplevel: MODE_PLPGSQL_ASSIGN2 PLAssignStmt  */
@@ -32327,7 +32356,7 @@ yyreduce:
 				pg_yyget_extra(yyscanner)->parsetree =
 					list_make1(makeRawStmt((Node *) n, (yylsp[0])));
 			}
-#line 32331 "gram.c"
+#line 32360 "gram.c"
     break;
 
   case 7: /* parse_toplevel: MODE_PLPGSQL_ASSIGN3 PLAssignStmt  */
@@ -32339,7 +32368,7 @@ yyreduce:
 				pg_yyget_extra(yyscanner)->parsetree =
 					list_make1(makeRawStmt((Node *) n, (yylsp[0])));
 			}
-#line 32343 "gram.c"
+#line 32372 "gram.c"
     break;
 
   case 8: /* stmtmulti: stmtmulti ';' toplevel_stmt  */
@@ -32355,7 +32384,7 @@ yyreduce:
 					else
 						(yyval.list) = (yyvsp[-2].list);
 				}
-#line 32359 "gram.c"
+#line 32388 "gram.c"
     break;
 
   case 9: /* stmtmulti: toplevel_stmt  */
@@ -32366,67 +32395,67 @@ yyreduce:
 					else
 						(yyval.list) = NIL;
 				}
-#line 32370 "gram.c"
+#line 32399 "gram.c"
     break;
 
   case 136: /* stmt: %empty  */
 #line 1156 "gram.y"
                                 { (yyval.node) = NULL; }
-#line 32376 "gram.c"
+#line 32405 "gram.c"
     break;
 
   case 137: /* opt_single_name: ColId  */
 #line 1163 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 32382 "gram.c"
+#line 32411 "gram.c"
     break;
 
   case 138: /* opt_single_name: %empty  */
 #line 1164 "gram.y"
                                                                         { (yyval.str) = NULL; }
-#line 32388 "gram.c"
+#line 32417 "gram.c"
     break;
 
   case 139: /* opt_qualified_name: any_name  */
 #line 1168 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 32394 "gram.c"
+#line 32423 "gram.c"
     break;
 
   case 140: /* opt_qualified_name: %empty  */
 #line 1169 "gram.y"
                                                                                 { (yyval.list) = NIL; }
-#line 32400 "gram.c"
+#line 32429 "gram.c"
     break;
 
   case 141: /* opt_concurrently: CONCURRENTLY  */
 #line 1173 "gram.y"
                                                                         { (yyval.boolean) = true; }
-#line 32406 "gram.c"
+#line 32435 "gram.c"
     break;
 
   case 142: /* opt_concurrently: %empty  */
 #line 1174 "gram.y"
                                                                                 { (yyval.boolean) = false; }
-#line 32412 "gram.c"
+#line 32441 "gram.c"
     break;
 
   case 143: /* opt_drop_behavior: CASCADE  */
 #line 1178 "gram.y"
                                                                                 { (yyval.dbehavior) = DROP_CASCADE; }
-#line 32418 "gram.c"
+#line 32447 "gram.c"
     break;
 
   case 144: /* opt_drop_behavior: RESTRICT  */
 #line 1179 "gram.y"
                                                                                 { (yyval.dbehavior) = DROP_RESTRICT; }
-#line 32424 "gram.c"
+#line 32453 "gram.c"
     break;
 
   case 145: /* opt_drop_behavior: %empty  */
 #line 1180 "gram.y"
                                                                         { (yyval.dbehavior) = DROP_RESTRICT; /* default */ }
-#line 32430 "gram.c"
+#line 32459 "gram.c"
     break;
 
   case 146: /* CallStmt: CALL func_application  */
@@ -32437,7 +32466,7 @@ yyreduce:
 					n->funccall = castNode(FuncCall, (yyvsp[0].node));
 					(yyval.node) = (Node *) n;
 				}
-#line 32441 "gram.c"
+#line 32470 "gram.c"
     break;
 
   case 147: /* CreateRoleStmt: CREATE ROLE RoleId opt_with OptRoleList  */
@@ -32450,31 +32479,31 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 32454 "gram.c"
+#line 32483 "gram.c"
     break;
 
   case 151: /* OptRoleList: OptRoleList CreateOptRoleElem  */
 #line 1228 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 32460 "gram.c"
+#line 32489 "gram.c"
     break;
 
   case 152: /* OptRoleList: %empty  */
 #line 1229 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 32466 "gram.c"
+#line 32495 "gram.c"
     break;
 
   case 153: /* AlterOptRoleList: AlterOptRoleList AlterOptRoleElem  */
 #line 1233 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 32472 "gram.c"
+#line 32501 "gram.c"
     break;
 
   case 154: /* AlterOptRoleList: %empty  */
 #line 1234 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 32478 "gram.c"
+#line 32507 "gram.c"
     break;
 
   case 155: /* AlterOptRoleElem: PASSWORD Sconst  */
@@ -32483,7 +32512,7 @@ yyreduce:
 					(yyval.defelt) = makeDefElem("password",
 									 (Node *) makeString((yyvsp[0].str)), (yylsp[-1]));
 				}
-#line 32487 "gram.c"
+#line 32516 "gram.c"
     break;
 
   case 156: /* AlterOptRoleElem: PASSWORD NULL_P  */
@@ -32491,7 +32520,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("password", NULL, (yylsp[-1]));
 				}
-#line 32495 "gram.c"
+#line 32524 "gram.c"
     break;
 
   case 157: /* AlterOptRoleElem: ENCRYPTED PASSWORD Sconst  */
@@ -32505,7 +32534,7 @@ yyreduce:
 					(yyval.defelt) = makeDefElem("password",
 									 (Node *) makeString((yyvsp[0].str)), (yylsp[-2]));
 				}
-#line 32509 "gram.c"
+#line 32538 "gram.c"
     break;
 
   case 158: /* AlterOptRoleElem: UNENCRYPTED PASSWORD Sconst  */
@@ -32517,7 +32546,7 @@ yyreduce:
 							 errhint("Remove UNENCRYPTED to store the password in encrypted form instead."),
 							 parser_errposition((yylsp[-2]))));
 				}
-#line 32521 "gram.c"
+#line 32550 "gram.c"
     break;
 
   case 159: /* AlterOptRoleElem: INHERIT  */
@@ -32525,7 +32554,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("inherit", (Node *) makeBoolean(true), (yylsp[0]));
 				}
-#line 32529 "gram.c"
+#line 32558 "gram.c"
     break;
 
   case 160: /* AlterOptRoleElem: CONNECTION LIMIT SignedIconst  */
@@ -32533,7 +32562,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("connectionlimit", (Node *) makeInteger((yyvsp[0].ival)), (yylsp[-2]));
 				}
-#line 32537 "gram.c"
+#line 32566 "gram.c"
     break;
 
   case 161: /* AlterOptRoleElem: VALID UNTIL Sconst  */
@@ -32541,7 +32570,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("validUntil", (Node *) makeString((yyvsp[0].str)), (yylsp[-2]));
 				}
-#line 32545 "gram.c"
+#line 32574 "gram.c"
     break;
 
   case 162: /* AlterOptRoleElem: USER role_list  */
@@ -32549,7 +32578,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("rolemembers", (Node *) (yyvsp[0].list), (yylsp[-1]));
 				}
-#line 32553 "gram.c"
+#line 32582 "gram.c"
     break;
 
   case 163: /* AlterOptRoleElem: IDENT  */
@@ -32598,13 +32627,13 @@ yyreduce:
 								 errmsg("unrecognized role option \"%s\"", (yyvsp[0].str)),
 									 parser_errposition((yylsp[0]))));
 				}
-#line 32602 "gram.c"
+#line 32631 "gram.c"
     break;
 
   case 164: /* CreateOptRoleElem: AlterOptRoleElem  */
 #line 1330 "gram.y"
                                                                 { (yyval.defelt) = (yyvsp[0].defelt); }
-#line 32608 "gram.c"
+#line 32637 "gram.c"
     break;
 
   case 165: /* CreateOptRoleElem: SYSID Iconst  */
@@ -32612,7 +32641,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("sysid", (Node *) makeInteger((yyvsp[0].ival)), (yylsp[-1]));
 				}
-#line 32616 "gram.c"
+#line 32645 "gram.c"
     break;
 
   case 166: /* CreateOptRoleElem: ADMIN role_list  */
@@ -32620,7 +32649,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("adminmembers", (Node *) (yyvsp[0].list), (yylsp[-1]));
 				}
-#line 32624 "gram.c"
+#line 32653 "gram.c"
     break;
 
   case 167: /* CreateOptRoleElem: ROLE role_list  */
@@ -32628,7 +32657,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("rolemembers", (Node *) (yyvsp[0].list), (yylsp[-1]));
 				}
-#line 32632 "gram.c"
+#line 32661 "gram.c"
     break;
 
   case 168: /* CreateOptRoleElem: IN_P ROLE role_list  */
@@ -32636,7 +32665,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("addroleto", (Node *) (yyvsp[0].list), (yylsp[-2]));
 				}
-#line 32640 "gram.c"
+#line 32669 "gram.c"
     break;
 
   case 169: /* CreateOptRoleElem: IN_P GROUP_P role_list  */
@@ -32644,7 +32673,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("addroleto", (Node *) (yyvsp[0].list), (yylsp[-2]));
 				}
-#line 32648 "gram.c"
+#line 32677 "gram.c"
     break;
 
   case 170: /* CreateUserStmt: CREATE USER RoleId opt_with OptRoleList  */
@@ -32657,7 +32686,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 32661 "gram.c"
+#line 32690 "gram.c"
     break;
 
   case 171: /* AlterRoleStmt: ALTER ROLE RoleSpec opt_with AlterOptRoleList  */
@@ -32670,7 +32699,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				 }
-#line 32674 "gram.c"
+#line 32703 "gram.c"
     break;
 
   case 172: /* AlterRoleStmt: ALTER USER RoleSpec opt_with AlterOptRoleList  */
@@ -32683,19 +32712,19 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				 }
-#line 32687 "gram.c"
+#line 32716 "gram.c"
     break;
 
   case 173: /* opt_in_database: %empty  */
 #line 1402 "gram.y"
                                                                         { (yyval.str) = NULL; }
-#line 32693 "gram.c"
+#line 32722 "gram.c"
     break;
 
   case 174: /* opt_in_database: IN_P DATABASE name  */
 #line 1403 "gram.y"
                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 32699 "gram.c"
+#line 32728 "gram.c"
     break;
 
   case 175: /* AlterRoleSetStmt: ALTER ROLE RoleSpec opt_in_database SetResetClause  */
@@ -32708,7 +32737,7 @@ yyreduce:
 					n->setstmt = (yyvsp[0].vsetstmt);
 					(yyval.node) = (Node *) n;
 				}
-#line 32712 "gram.c"
+#line 32741 "gram.c"
     break;
 
   case 176: /* AlterRoleSetStmt: ALTER ROLE ALL opt_in_database SetResetClause  */
@@ -32721,7 +32750,7 @@ yyreduce:
 					n->setstmt = (yyvsp[0].vsetstmt);
 					(yyval.node) = (Node *) n;
 				}
-#line 32725 "gram.c"
+#line 32754 "gram.c"
     break;
 
   case 177: /* AlterRoleSetStmt: ALTER USER RoleSpec opt_in_database SetResetClause  */
@@ -32734,7 +32763,7 @@ yyreduce:
 					n->setstmt = (yyvsp[0].vsetstmt);
 					(yyval.node) = (Node *) n;
 				}
-#line 32738 "gram.c"
+#line 32767 "gram.c"
     break;
 
   case 178: /* AlterRoleSetStmt: ALTER USER ALL opt_in_database SetResetClause  */
@@ -32747,7 +32776,7 @@ yyreduce:
 					n->setstmt = (yyvsp[0].vsetstmt);
 					(yyval.node) = (Node *) n;
 				}
-#line 32751 "gram.c"
+#line 32780 "gram.c"
     break;
 
   case 179: /* DropRoleStmt: DROP ROLE role_list  */
@@ -32759,7 +32788,7 @@ yyreduce:
 					n->roles = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 32763 "gram.c"
+#line 32792 "gram.c"
     break;
 
   case 180: /* DropRoleStmt: DROP ROLE IF_P EXISTS role_list  */
@@ -32771,7 +32800,7 @@ yyreduce:
 					n->roles = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 32775 "gram.c"
+#line 32804 "gram.c"
     break;
 
   case 181: /* DropRoleStmt: DROP USER role_list  */
@@ -32783,7 +32812,7 @@ yyreduce:
 					n->roles = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 32787 "gram.c"
+#line 32816 "gram.c"
     break;
 
   case 182: /* DropRoleStmt: DROP USER IF_P EXISTS role_list  */
@@ -32795,7 +32824,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 32799 "gram.c"
+#line 32828 "gram.c"
     break;
 
   case 183: /* DropRoleStmt: DROP GROUP_P role_list  */
@@ -32807,7 +32836,7 @@ yyreduce:
 					n->roles = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 32811 "gram.c"
+#line 32840 "gram.c"
     break;
 
   case 184: /* DropRoleStmt: DROP GROUP_P IF_P EXISTS role_list  */
@@ -32819,7 +32848,7 @@ yyreduce:
 					n->roles = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 32823 "gram.c"
+#line 32852 "gram.c"
     break;
 
   case 185: /* CreateGroupStmt: CREATE GROUP_P RoleId opt_with OptRoleList  */
@@ -32832,7 +32861,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 32836 "gram.c"
+#line 32865 "gram.c"
     break;
 
   case 186: /* AlterGroupStmt: ALTER GROUP_P RoleSpec add_drop USER role_list  */
@@ -32846,19 +32875,19 @@ yyreduce:
 														(Node *) (yyvsp[0].list), (yylsp[0])));
 					(yyval.node) = (Node *) n;
 				}
-#line 32850 "gram.c"
+#line 32879 "gram.c"
     break;
 
   case 187: /* add_drop: ADD_P  */
 #line 1545 "gram.y"
                                                                                         { (yyval.ival) = +1; }
-#line 32856 "gram.c"
+#line 32885 "gram.c"
     break;
 
   case 188: /* add_drop: DROP  */
 #line 1546 "gram.y"
                                                                                                 { (yyval.ival) = -1; }
-#line 32862 "gram.c"
+#line 32891 "gram.c"
     break;
 
   case 189: /* CreateSchemaStmt: CREATE SCHEMA opt_single_name AUTHORIZATION RoleSpec OptSchemaEltList  */
@@ -32873,7 +32902,7 @@ yyreduce:
 					n->if_not_exists = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 32877 "gram.c"
+#line 32906 "gram.c"
     break;
 
   case 190: /* CreateSchemaStmt: CREATE SCHEMA ColId OptSchemaEltList  */
@@ -32888,7 +32917,7 @@ yyreduce:
 					n->if_not_exists = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 32892 "gram.c"
+#line 32921 "gram.c"
     break;
 
   case 191: /* CreateSchemaStmt: CREATE SCHEMA IF_P NOT EXISTS opt_single_name AUTHORIZATION RoleSpec OptSchemaEltList  */
@@ -32908,7 +32937,7 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 32912 "gram.c"
+#line 32941 "gram.c"
     break;
 
   case 192: /* CreateSchemaStmt: CREATE SCHEMA IF_P NOT EXISTS ColId OptSchemaEltList  */
@@ -32928,7 +32957,7 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 32932 "gram.c"
+#line 32961 "gram.c"
     break;
 
   case 193: /* OptSchemaEltList: OptSchemaEltList schema_stmt  */
@@ -32936,13 +32965,13 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].node));
 				}
-#line 32940 "gram.c"
+#line 32969 "gram.c"
     break;
 
   case 194: /* OptSchemaEltList: %empty  */
 #line 1619 "gram.y"
                                 { (yyval.list) = NIL; }
-#line 32946 "gram.c"
+#line 32975 "gram.c"
     break;
 
   case 201: /* VariableSetStmt: PGPOOL SET generic_set  */
@@ -32953,7 +32982,7 @@ yyreduce:
 					n->is_local = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 32957 "gram.c"
+#line 32986 "gram.c"
     break;
 
   case 202: /* VariableSetStmt: PGPOOL set_rest_more  */
@@ -32964,7 +32993,7 @@ yyreduce:
 					n->is_local = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 32968 "gram.c"
+#line 32997 "gram.c"
     break;
 
   case 203: /* VariableSetStmt: SET set_rest  */
@@ -32975,7 +33004,7 @@ yyreduce:
 					n->is_local = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 32979 "gram.c"
+#line 33008 "gram.c"
     break;
 
   case 204: /* VariableSetStmt: SET LOCAL set_rest  */
@@ -32986,7 +33015,7 @@ yyreduce:
 					n->is_local = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 32990 "gram.c"
+#line 33019 "gram.c"
     break;
 
   case 205: /* VariableSetStmt: SET SESSION set_rest  */
@@ -32997,7 +33026,7 @@ yyreduce:
 					n->is_local = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 33001 "gram.c"
+#line 33030 "gram.c"
     break;
 
   case 206: /* set_rest: TRANSACTION transaction_mode_list  */
@@ -33012,7 +33041,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33016 "gram.c"
+#line 33045 "gram.c"
     break;
 
   case 207: /* set_rest: SESSION CHARACTERISTICS AS TRANSACTION transaction_mode_list  */
@@ -33027,7 +33056,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33031 "gram.c"
+#line 33060 "gram.c"
     break;
 
   case 209: /* generic_set: var_name TO var_list  */
@@ -33041,7 +33070,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.vsetstmt) = n;
 				}
-#line 33045 "gram.c"
+#line 33074 "gram.c"
     break;
 
   case 210: /* generic_set: var_name '=' var_list  */
@@ -33055,7 +33084,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.vsetstmt) = n;
 				}
-#line 33059 "gram.c"
+#line 33088 "gram.c"
     break;
 
   case 211: /* generic_set: var_name TO DEFAULT  */
@@ -33068,7 +33097,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33072 "gram.c"
+#line 33101 "gram.c"
     break;
 
   case 212: /* generic_set: var_name '=' DEFAULT  */
@@ -33081,13 +33110,13 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33085 "gram.c"
+#line 33114 "gram.c"
     break;
 
   case 213: /* set_rest_more: generic_set  */
 #line 1751 "gram.y"
                                                                                         {(yyval.vsetstmt) = (yyvsp[0].vsetstmt);}
-#line 33091 "gram.c"
+#line 33120 "gram.c"
     break;
 
   case 214: /* set_rest_more: var_name FROM CURRENT_P  */
@@ -33100,7 +33129,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33104 "gram.c"
+#line 33133 "gram.c"
     break;
 
   case 215: /* set_rest_more: TIME ZONE zone_value  */
@@ -33118,7 +33147,7 @@ yyreduce:
 						n->kind = VAR_SET_DEFAULT;
 					(yyval.vsetstmt) = n;
 				}
-#line 33122 "gram.c"
+#line 33151 "gram.c"
     break;
 
   case 216: /* set_rest_more: CATALOG_P Sconst  */
@@ -33130,7 +33159,7 @@ yyreduce:
 							 parser_errposition((yylsp[0]))));
 					(yyval.vsetstmt) = NULL; /*not reached*/
 				}
-#line 33134 "gram.c"
+#line 33163 "gram.c"
     break;
 
   case 217: /* set_rest_more: SCHEMA Sconst  */
@@ -33144,7 +33173,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.vsetstmt) = n;
 				}
-#line 33148 "gram.c"
+#line 33177 "gram.c"
     break;
 
   case 218: /* set_rest_more: NAMES opt_encoding  */
@@ -33161,7 +33190,7 @@ yyreduce:
 						n->kind = VAR_SET_DEFAULT;
 					(yyval.vsetstmt) = n;
 				}
-#line 33165 "gram.c"
+#line 33194 "gram.c"
     break;
 
   case 219: /* set_rest_more: ROLE NonReservedWord_or_Sconst  */
@@ -33175,7 +33204,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.vsetstmt) = n;
 				}
-#line 33179 "gram.c"
+#line 33208 "gram.c"
     break;
 
   case 220: /* set_rest_more: SESSION AUTHORIZATION NonReservedWord_or_Sconst  */
@@ -33189,7 +33218,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.vsetstmt) = n;
 				}
-#line 33193 "gram.c"
+#line 33222 "gram.c"
     break;
 
   case 221: /* set_rest_more: SESSION AUTHORIZATION DEFAULT  */
@@ -33202,7 +33231,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33206 "gram.c"
+#line 33235 "gram.c"
     break;
 
   case 222: /* set_rest_more: XML_P OPTION document_or_content  */
@@ -33217,7 +33246,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33221 "gram.c"
+#line 33250 "gram.c"
     break;
 
   case 223: /* set_rest_more: TRANSACTION SNAPSHOT Sconst  */
@@ -33231,7 +33260,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.vsetstmt) = n;
 				}
-#line 33235 "gram.c"
+#line 33264 "gram.c"
     break;
 
   case 224: /* set_rest_more: SET CACHE DELETE_P Sconst  */
@@ -33241,91 +33270,91 @@ yyreduce:
 					n->name = (yyvsp[0].str);   /* query to delete query cache */
 					(yyval.vsetstmt) = n;
 				}
-#line 33245 "gram.c"
+#line 33274 "gram.c"
     break;
 
   case 225: /* var_name: ColId  */
 #line 1867 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 33251 "gram.c"
+#line 33280 "gram.c"
     break;
 
   case 226: /* var_name: var_name '.' ColId  */
 #line 1869 "gram.y"
                                 { (yyval.str) = psprintf("%s.%s", (yyvsp[-2].str), (yyvsp[0].str)); }
-#line 33257 "gram.c"
+#line 33286 "gram.c"
     break;
 
   case 227: /* var_list: var_value  */
 #line 1872 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 33263 "gram.c"
+#line 33292 "gram.c"
     break;
 
   case 228: /* var_list: var_list ',' var_value  */
 #line 1873 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 33269 "gram.c"
+#line 33298 "gram.c"
     break;
 
   case 229: /* var_value: opt_boolean_or_string  */
 #line 1877 "gram.y"
                                 { (yyval.node) = makeStringConst((yyvsp[0].str), (yylsp[0])); }
-#line 33275 "gram.c"
+#line 33304 "gram.c"
     break;
 
   case 230: /* var_value: NumericOnly  */
 #line 1879 "gram.y"
                                 { (yyval.node) = makeAConst((yyvsp[0].node), (yylsp[0])); }
-#line 33281 "gram.c"
+#line 33310 "gram.c"
     break;
 
   case 231: /* iso_level: READ UNCOMMITTED  */
 #line 1882 "gram.y"
                                                                                 { (yyval.str) = "read uncommitted"; }
-#line 33287 "gram.c"
+#line 33316 "gram.c"
     break;
 
   case 232: /* iso_level: READ COMMITTED  */
 #line 1883 "gram.y"
                                                                                         { (yyval.str) = "read committed"; }
-#line 33293 "gram.c"
+#line 33322 "gram.c"
     break;
 
   case 233: /* iso_level: REPEATABLE READ  */
 #line 1884 "gram.y"
                                                                                         { (yyval.str) = "repeatable read"; }
-#line 33299 "gram.c"
+#line 33328 "gram.c"
     break;
 
   case 234: /* iso_level: SERIALIZABLE  */
 #line 1885 "gram.y"
                                                                                         { (yyval.str) = "serializable"; }
-#line 33305 "gram.c"
+#line 33334 "gram.c"
     break;
 
   case 235: /* opt_boolean_or_string: TRUE_P  */
 #line 1889 "gram.y"
                                                                                                 { (yyval.str) = "true"; }
-#line 33311 "gram.c"
+#line 33340 "gram.c"
     break;
 
   case 236: /* opt_boolean_or_string: FALSE_P  */
 #line 1890 "gram.y"
                                                                                                 { (yyval.str) = "false"; }
-#line 33317 "gram.c"
+#line 33346 "gram.c"
     break;
 
   case 237: /* opt_boolean_or_string: ON  */
 #line 1891 "gram.y"
                                                                                                 { (yyval.str) = "on"; }
-#line 33323 "gram.c"
+#line 33352 "gram.c"
     break;
 
   case 238: /* opt_boolean_or_string: NonReservedWord_or_Sconst  */
 #line 1897 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 33329 "gram.c"
+#line 33358 "gram.c"
     break;
 
   case 239: /* zone_value: Sconst  */
@@ -33333,7 +33362,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeStringConst((yyvsp[0].str), (yylsp[0]));
 				}
-#line 33337 "gram.c"
+#line 33366 "gram.c"
     break;
 
   case 240: /* zone_value: IDENT  */
@@ -33341,7 +33370,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeStringConst((yyvsp[0].str), (yylsp[0]));
 				}
-#line 33345 "gram.c"
+#line 33374 "gram.c"
     break;
 
   case 241: /* zone_value: ConstInterval Sconst opt_interval  */
@@ -33362,7 +33391,7 @@ yyreduce:
 					t->typmods = (yyvsp[0].list);
 					(yyval.node) = makeStringConstCast((yyvsp[-1].str), (yylsp[-1]), t);
 				}
-#line 33366 "gram.c"
+#line 33395 "gram.c"
     break;
 
   case 242: /* zone_value: ConstInterval '(' Iconst ')' Sconst  */
@@ -33374,61 +33403,61 @@ yyreduce:
 											makeIntConst((yyvsp[-2].ival), (yylsp[-2])));
 					(yyval.node) = makeStringConstCast((yyvsp[0].str), (yylsp[0]), t);
 				}
-#line 33378 "gram.c"
+#line 33407 "gram.c"
     break;
 
   case 243: /* zone_value: NumericOnly  */
 #line 1942 "gram.y"
                                                                                         { (yyval.node) = makeAConst((yyvsp[0].node), (yylsp[0])); }
-#line 33384 "gram.c"
+#line 33413 "gram.c"
     break;
 
   case 244: /* zone_value: DEFAULT  */
 #line 1943 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 33390 "gram.c"
+#line 33419 "gram.c"
     break;
 
   case 245: /* zone_value: LOCAL  */
 #line 1944 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 33396 "gram.c"
+#line 33425 "gram.c"
     break;
 
   case 246: /* opt_encoding: Sconst  */
 #line 1948 "gram.y"
                                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 33402 "gram.c"
+#line 33431 "gram.c"
     break;
 
   case 247: /* opt_encoding: DEFAULT  */
 #line 1949 "gram.y"
                                                                                                 { (yyval.str) = NULL; }
-#line 33408 "gram.c"
+#line 33437 "gram.c"
     break;
 
   case 248: /* opt_encoding: %empty  */
 #line 1950 "gram.y"
                                                                                                 { (yyval.str) = NULL; }
-#line 33414 "gram.c"
+#line 33443 "gram.c"
     break;
 
   case 249: /* NonReservedWord_or_Sconst: NonReservedWord  */
 #line 1954 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 33420 "gram.c"
+#line 33449 "gram.c"
     break;
 
   case 250: /* NonReservedWord_or_Sconst: Sconst  */
 #line 1955 "gram.y"
                                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 33426 "gram.c"
+#line 33455 "gram.c"
     break;
 
   case 251: /* VariableResetStmt: RESET reset_rest  */
 #line 1959 "gram.y"
                                                                                         { (yyval.node) = (Node *) (yyvsp[0].vsetstmt); }
-#line 33432 "gram.c"
+#line 33461 "gram.c"
     break;
 
   case 252: /* VariableResetStmt: PGPOOL RESET generic_reset  */
@@ -33438,13 +33467,13 @@ yyreduce:
 					n->type = T_PgpoolVariableSetStmt; /* Hack to keep the changes minimum */
 					(yyval.node) = (Node *) n;
 				}
-#line 33442 "gram.c"
+#line 33471 "gram.c"
     break;
 
   case 253: /* reset_rest: generic_reset  */
 #line 1969 "gram.y"
                                                                                         { (yyval.vsetstmt) = (yyvsp[0].vsetstmt); }
-#line 33448 "gram.c"
+#line 33477 "gram.c"
     break;
 
   case 254: /* reset_rest: TIME ZONE  */
@@ -33457,7 +33486,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33461 "gram.c"
+#line 33490 "gram.c"
     break;
 
   case 255: /* reset_rest: TRANSACTION ISOLATION LEVEL  */
@@ -33470,7 +33499,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33474 "gram.c"
+#line 33503 "gram.c"
     break;
 
   case 256: /* reset_rest: SESSION AUTHORIZATION  */
@@ -33483,7 +33512,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33487 "gram.c"
+#line 33516 "gram.c"
     break;
 
   case 257: /* generic_reset: var_name  */
@@ -33496,7 +33525,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33500 "gram.c"
+#line 33529 "gram.c"
     break;
 
   case 258: /* generic_reset: ALL  */
@@ -33508,31 +33537,31 @@ yyreduce:
 					n->location = -1;
 					(yyval.vsetstmt) = n;
 				}
-#line 33512 "gram.c"
+#line 33541 "gram.c"
     break;
 
   case 259: /* SetResetClause: SET set_rest  */
 #line 2021 "gram.y"
                                                                         { (yyval.vsetstmt) = (yyvsp[0].vsetstmt); }
-#line 33518 "gram.c"
+#line 33547 "gram.c"
     break;
 
   case 260: /* SetResetClause: VariableResetStmt  */
 #line 2022 "gram.y"
                                                                         { (yyval.vsetstmt) = (VariableSetStmt *) (yyvsp[0].node); }
-#line 33524 "gram.c"
+#line 33553 "gram.c"
     break;
 
   case 261: /* FunctionSetResetClause: SET set_rest_more  */
 #line 2027 "gram.y"
                                                                         { (yyval.vsetstmt) = (yyvsp[0].vsetstmt); }
-#line 33530 "gram.c"
+#line 33559 "gram.c"
     break;
 
   case 262: /* FunctionSetResetClause: VariableResetStmt  */
 #line 2028 "gram.y"
                                                                         { (yyval.vsetstmt) = (VariableSetStmt *) (yyvsp[0].node); }
-#line 33536 "gram.c"
+#line 33565 "gram.c"
     break;
 
   case 263: /* VariableShowStmt: PGPOOL SHOW var_name  */
@@ -33542,7 +33571,7 @@ yyreduce:
 				n->name = (yyvsp[0].str);
 				(yyval.node) = (Node *) n;
 			}
-#line 33546 "gram.c"
+#line 33575 "gram.c"
     break;
 
   case 264: /* VariableShowStmt: PGPOOL SHOW ALL  */
@@ -33552,7 +33581,7 @@ yyreduce:
 				n->name = "all";
 				(yyval.node) = (Node *) n;
 			}
-#line 33556 "gram.c"
+#line 33585 "gram.c"
     break;
 
   case 265: /* VariableShowStmt: SHOW var_name  */
@@ -33563,7 +33592,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 33567 "gram.c"
+#line 33596 "gram.c"
     break;
 
   case 266: /* VariableShowStmt: SHOW TIME ZONE  */
@@ -33574,7 +33603,7 @@ yyreduce:
 					n->name = "timezone";
 					(yyval.node) = (Node *) n;
 				}
-#line 33578 "gram.c"
+#line 33607 "gram.c"
     break;
 
   case 267: /* VariableShowStmt: SHOW TRANSACTION ISOLATION LEVEL  */
@@ -33585,7 +33614,7 @@ yyreduce:
 					n->name = "transaction_isolation";
 					(yyval.node) = (Node *) n;
 				}
-#line 33589 "gram.c"
+#line 33618 "gram.c"
     break;
 
   case 268: /* VariableShowStmt: SHOW SESSION AUTHORIZATION  */
@@ -33596,7 +33625,7 @@ yyreduce:
 					n->name = "session_authorization";
 					(yyval.node) = (Node *) n;
 				}
-#line 33600 "gram.c"
+#line 33629 "gram.c"
     break;
 
   case 269: /* VariableShowStmt: SHOW ALL  */
@@ -33607,7 +33636,7 @@ yyreduce:
 					n->name = "all";
 					(yyval.node) = (Node *) n;
 				}
-#line 33611 "gram.c"
+#line 33640 "gram.c"
     break;
 
   case 270: /* ConstraintsSetStmt: SET CONSTRAINTS constraints_set_list constraints_set_mode  */
@@ -33619,31 +33648,31 @@ yyreduce:
 					n->deferred = (yyvsp[0].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 33623 "gram.c"
+#line 33652 "gram.c"
     break;
 
   case 271: /* constraints_set_list: ALL  */
 #line 2096 "gram.y"
                                                                                                         { (yyval.list) = NIL; }
-#line 33629 "gram.c"
+#line 33658 "gram.c"
     break;
 
   case 272: /* constraints_set_list: qualified_name_list  */
 #line 2097 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 33635 "gram.c"
+#line 33664 "gram.c"
     break;
 
   case 273: /* constraints_set_mode: DEFERRED  */
 #line 2101 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 33641 "gram.c"
+#line 33670 "gram.c"
     break;
 
   case 274: /* constraints_set_mode: IMMEDIATE  */
 #line 2102 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 33647 "gram.c"
+#line 33676 "gram.c"
     break;
 
   case 275: /* CheckPointStmt: CHECKPOINT  */
@@ -33653,7 +33682,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) n;
 				}
-#line 33657 "gram.c"
+#line 33686 "gram.c"
     break;
 
   case 276: /* DiscardStmt: DISCARD ALL  */
@@ -33664,7 +33693,7 @@ yyreduce:
 					n->target = DISCARD_ALL;
 					(yyval.node) = (Node *) n;
 				}
-#line 33668 "gram.c"
+#line 33697 "gram.c"
     break;
 
   case 277: /* DiscardStmt: DISCARD TEMP  */
@@ -33675,7 +33704,7 @@ yyreduce:
 					n->target = DISCARD_TEMP;
 					(yyval.node) = (Node *) n;
 				}
-#line 33679 "gram.c"
+#line 33708 "gram.c"
     break;
 
   case 278: /* DiscardStmt: DISCARD TEMPORARY  */
@@ -33686,7 +33715,7 @@ yyreduce:
 					n->target = DISCARD_TEMP;
 					(yyval.node) = (Node *) n;
 				}
-#line 33690 "gram.c"
+#line 33719 "gram.c"
     break;
 
   case 279: /* DiscardStmt: DISCARD PLANS  */
@@ -33697,7 +33726,7 @@ yyreduce:
 					n->target = DISCARD_PLANS;
 					(yyval.node) = (Node *) n;
 				}
-#line 33701 "gram.c"
+#line 33730 "gram.c"
     break;
 
   case 280: /* DiscardStmt: DISCARD SEQUENCES  */
@@ -33708,7 +33737,7 @@ yyreduce:
 					n->target = DISCARD_SEQUENCES;
 					(yyval.node) = (Node *) n;
 				}
-#line 33712 "gram.c"
+#line 33741 "gram.c"
     break;
 
   case 281: /* AlterTableStmt: ALTER TABLE relation_expr alter_table_cmds  */
@@ -33722,7 +33751,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 33726 "gram.c"
+#line 33755 "gram.c"
     break;
 
   case 282: /* AlterTableStmt: ALTER TABLE IF_P EXISTS relation_expr alter_table_cmds  */
@@ -33736,7 +33765,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 33740 "gram.c"
+#line 33769 "gram.c"
     break;
 
   case 283: /* AlterTableStmt: ALTER TABLE relation_expr partition_cmd  */
@@ -33750,7 +33779,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 33754 "gram.c"
+#line 33783 "gram.c"
     break;
 
   case 284: /* AlterTableStmt: ALTER TABLE IF_P EXISTS relation_expr partition_cmd  */
@@ -33764,7 +33793,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 33768 "gram.c"
+#line 33797 "gram.c"
     break;
 
   case 285: /* AlterTableStmt: ALTER TABLE ALL IN_P TABLESPACE name SET TABLESPACE name opt_nowait  */
@@ -33780,7 +33809,7 @@ yyreduce:
 					n->nowait = (yyvsp[0].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 33784 "gram.c"
+#line 33813 "gram.c"
     break;
 
   case 286: /* AlterTableStmt: ALTER TABLE ALL IN_P TABLESPACE name OWNED BY role_list SET TABLESPACE name opt_nowait  */
@@ -33796,7 +33825,7 @@ yyreduce:
 					n->nowait = (yyvsp[0].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 33800 "gram.c"
+#line 33829 "gram.c"
     break;
 
   case 287: /* AlterTableStmt: ALTER INDEX qualified_name alter_table_cmds  */
@@ -33810,7 +33839,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 33814 "gram.c"
+#line 33843 "gram.c"
     break;
 
   case 288: /* AlterTableStmt: ALTER INDEX IF_P EXISTS qualified_name alter_table_cmds  */
@@ -33824,7 +33853,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 33828 "gram.c"
+#line 33857 "gram.c"
     break;
 
   case 289: /* AlterTableStmt: ALTER INDEX qualified_name index_partition_cmd  */
@@ -33838,7 +33867,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 33842 "gram.c"
+#line 33871 "gram.c"
     break;
 
   case 290: /* AlterTableStmt: ALTER INDEX ALL IN_P TABLESPACE name SET TABLESPACE name opt_nowait  */
@@ -33854,7 +33883,7 @@ yyreduce:
 					n->nowait = (yyvsp[0].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 33858 "gram.c"
+#line 33887 "gram.c"
     break;
 
   case 291: /* AlterTableStmt: ALTER INDEX ALL IN_P TABLESPACE name OWNED BY role_list SET TABLESPACE name opt_nowait  */
@@ -33870,7 +33899,7 @@ yyreduce:
 					n->nowait = (yyvsp[0].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 33874 "gram.c"
+#line 33903 "gram.c"
     break;
 
   case 292: /* AlterTableStmt: ALTER SEQUENCE qualified_name alter_table_cmds  */
@@ -33884,7 +33913,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 33888 "gram.c"
+#line 33917 "gram.c"
     break;
 
   case 293: /* AlterTableStmt: ALTER SEQUENCE IF_P EXISTS qualified_name alter_table_cmds  */
@@ -33898,7 +33927,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 33902 "gram.c"
+#line 33931 "gram.c"
     break;
 
   case 294: /* AlterTableStmt: ALTER VIEW qualified_name alter_table_cmds  */
@@ -33912,7 +33941,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 33916 "gram.c"
+#line 33945 "gram.c"
     break;
 
   case 295: /* AlterTableStmt: ALTER VIEW IF_P EXISTS qualified_name alter_table_cmds  */
@@ -33926,7 +33955,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 33930 "gram.c"
+#line 33959 "gram.c"
     break;
 
   case 296: /* AlterTableStmt: ALTER MATERIALIZED VIEW qualified_name alter_table_cmds  */
@@ -33940,7 +33969,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 33944 "gram.c"
+#line 33973 "gram.c"
     break;
 
   case 297: /* AlterTableStmt: ALTER MATERIALIZED VIEW IF_P EXISTS qualified_name alter_table_cmds  */
@@ -33954,7 +33983,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 33958 "gram.c"
+#line 33987 "gram.c"
     break;
 
   case 298: /* AlterTableStmt: ALTER MATERIALIZED VIEW ALL IN_P TABLESPACE name SET TABLESPACE name opt_nowait  */
@@ -33970,7 +33999,7 @@ yyreduce:
 					n->nowait = (yyvsp[0].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 33974 "gram.c"
+#line 34003 "gram.c"
     break;
 
   case 299: /* AlterTableStmt: ALTER MATERIALIZED VIEW ALL IN_P TABLESPACE name OWNED BY role_list SET TABLESPACE name opt_nowait  */
@@ -33986,7 +34015,7 @@ yyreduce:
 					n->nowait = (yyvsp[0].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 33990 "gram.c"
+#line 34019 "gram.c"
     break;
 
   case 300: /* AlterTableStmt: ALTER FOREIGN TABLE relation_expr alter_table_cmds  */
@@ -34000,7 +34029,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 34004 "gram.c"
+#line 34033 "gram.c"
     break;
 
   case 301: /* AlterTableStmt: ALTER FOREIGN TABLE IF_P EXISTS relation_expr alter_table_cmds  */
@@ -34014,19 +34043,19 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 34018 "gram.c"
+#line 34047 "gram.c"
     break;
 
   case 302: /* alter_table_cmds: alter_table_cmd  */
 #line 2399 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 34024 "gram.c"
+#line 34053 "gram.c"
     break;
 
   case 303: /* alter_table_cmds: alter_table_cmds ',' alter_table_cmd  */
 #line 2400 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 34030 "gram.c"
+#line 34059 "gram.c"
     break;
 
   case 304: /* partition_cmd: ATTACH PARTITION qualified_name PartitionBoundSpec  */
@@ -34043,7 +34072,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) n;
 				}
-#line 34047 "gram.c"
+#line 34076 "gram.c"
     break;
 
   case 305: /* partition_cmd: DETACH PARTITION qualified_name opt_concurrently  */
@@ -34060,7 +34089,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) n;
 				}
-#line 34064 "gram.c"
+#line 34093 "gram.c"
     break;
 
   case 306: /* partition_cmd: DETACH PARTITION qualified_name FINALIZE  */
@@ -34076,7 +34105,7 @@ yyreduce:
 					n->def = (Node *) cmd;
 					(yyval.node) = (Node *) n;
 				}
-#line 34080 "gram.c"
+#line 34109 "gram.c"
     break;
 
   case 307: /* index_partition_cmd: ATTACH PARTITION qualified_name  */
@@ -34093,7 +34122,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) n;
 				}
-#line 34097 "gram.c"
+#line 34126 "gram.c"
     break;
 
   case 308: /* alter_table_cmd: ADD_P columnDef  */
@@ -34106,7 +34135,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 34110 "gram.c"
+#line 34139 "gram.c"
     break;
 
   case 309: /* alter_table_cmd: ADD_P IF_P NOT EXISTS columnDef  */
@@ -34119,7 +34148,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 34123 "gram.c"
+#line 34152 "gram.c"
     break;
 
   case 310: /* alter_table_cmd: ADD_P COLUMN columnDef  */
@@ -34132,7 +34161,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 34136 "gram.c"
+#line 34165 "gram.c"
     break;
 
   case 311: /* alter_table_cmd: ADD_P COLUMN IF_P NOT EXISTS columnDef  */
@@ -34145,7 +34174,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 34149 "gram.c"
+#line 34178 "gram.c"
     break;
 
   case 312: /* alter_table_cmd: ALTER opt_column ColId alter_column_default  */
@@ -34158,7 +34187,7 @@ yyreduce:
 					n->def = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 34162 "gram.c"
+#line 34191 "gram.c"
     break;
 
   case 313: /* alter_table_cmd: ALTER opt_column ColId DROP NOT NULL_P  */
@@ -34170,7 +34199,7 @@ yyreduce:
 					n->name = (yyvsp[-3].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34174 "gram.c"
+#line 34203 "gram.c"
     break;
 
   case 314: /* alter_table_cmd: ALTER opt_column ColId SET NOT NULL_P  */
@@ -34182,7 +34211,7 @@ yyreduce:
 					n->name = (yyvsp[-3].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34186 "gram.c"
+#line 34215 "gram.c"
     break;
 
   case 315: /* alter_table_cmd: ALTER opt_column ColId SET EXPRESSION AS '(' a_expr ')'  */
@@ -34195,7 +34224,7 @@ yyreduce:
 					n->def = (yyvsp[-1].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 34199 "gram.c"
+#line 34228 "gram.c"
     break;
 
   case 316: /* alter_table_cmd: ALTER opt_column ColId DROP EXPRESSION  */
@@ -34207,7 +34236,7 @@ yyreduce:
 					n->name = (yyvsp[-2].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34211 "gram.c"
+#line 34240 "gram.c"
     break;
 
   case 317: /* alter_table_cmd: ALTER opt_column ColId DROP EXPRESSION IF_P EXISTS  */
@@ -34220,7 +34249,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 34224 "gram.c"
+#line 34253 "gram.c"
     break;
 
   case 318: /* alter_table_cmd: ALTER opt_column ColId SET STATISTICS set_statistics_value  */
@@ -34233,7 +34262,7 @@ yyreduce:
 					n->def = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 34237 "gram.c"
+#line 34266 "gram.c"
     break;
 
   case 319: /* alter_table_cmd: ALTER opt_column Iconst SET STATISTICS set_statistics_value  */
@@ -34252,7 +34281,7 @@ yyreduce:
 					n->def = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 34256 "gram.c"
+#line 34285 "gram.c"
     break;
 
   case 320: /* alter_table_cmd: ALTER opt_column ColId SET reloptions  */
@@ -34265,7 +34294,7 @@ yyreduce:
 					n->def = (Node *) (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 34269 "gram.c"
+#line 34298 "gram.c"
     break;
 
   case 321: /* alter_table_cmd: ALTER opt_column ColId RESET reloptions  */
@@ -34278,7 +34307,7 @@ yyreduce:
 					n->def = (Node *) (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 34282 "gram.c"
+#line 34311 "gram.c"
     break;
 
   case 322: /* alter_table_cmd: ALTER opt_column ColId SET column_storage  */
@@ -34291,7 +34320,7 @@ yyreduce:
 					n->def = (Node *) makeString((yyvsp[0].str));
 					(yyval.node) = (Node *) n;
 				}
-#line 34295 "gram.c"
+#line 34324 "gram.c"
     break;
 
   case 323: /* alter_table_cmd: ALTER opt_column ColId SET column_compression  */
@@ -34304,7 +34333,7 @@ yyreduce:
 					n->def = (Node *) makeString((yyvsp[0].str));
 					(yyval.node) = (Node *) n;
 				}
-#line 34308 "gram.c"
+#line 34337 "gram.c"
     break;
 
   case 324: /* alter_table_cmd: ALTER opt_column ColId ADD_P GENERATED generated_when AS IDENTITY_P OptParenthesizedSeqOptList  */
@@ -34324,7 +34353,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) n;
 				}
-#line 34328 "gram.c"
+#line 34357 "gram.c"
     break;
 
   case 325: /* alter_table_cmd: ALTER opt_column ColId alter_identity_column_option_list  */
@@ -34337,7 +34366,7 @@ yyreduce:
 					n->def = (Node *) (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 34341 "gram.c"
+#line 34370 "gram.c"
     break;
 
   case 326: /* alter_table_cmd: ALTER opt_column ColId DROP IDENTITY_P  */
@@ -34350,7 +34379,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 34354 "gram.c"
+#line 34383 "gram.c"
     break;
 
   case 327: /* alter_table_cmd: ALTER opt_column ColId DROP IDENTITY_P IF_P EXISTS  */
@@ -34363,7 +34392,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 34367 "gram.c"
+#line 34396 "gram.c"
     break;
 
   case 328: /* alter_table_cmd: DROP opt_column IF_P EXISTS ColId opt_drop_behavior  */
@@ -34377,7 +34406,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 34381 "gram.c"
+#line 34410 "gram.c"
     break;
 
   case 329: /* alter_table_cmd: DROP opt_column ColId opt_drop_behavior  */
@@ -34391,7 +34420,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 34395 "gram.c"
+#line 34424 "gram.c"
     break;
 
   case 330: /* alter_table_cmd: ALTER opt_column ColId opt_set_data TYPE_P Typename opt_collate_clause alter_using  */
@@ -34410,7 +34439,7 @@ yyreduce:
 					def->location = (yylsp[-5]);
 					(yyval.node) = (Node *) n;
 				}
-#line 34414 "gram.c"
+#line 34443 "gram.c"
     break;
 
   case 331: /* alter_table_cmd: ALTER opt_column ColId alter_generic_options  */
@@ -34422,7 +34451,7 @@ yyreduce:
 					n->def = (Node *) (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 34426 "gram.c"
+#line 34455 "gram.c"
     break;
 
   case 332: /* alter_table_cmd: ADD_P TableConstraint  */
@@ -34434,7 +34463,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 34438 "gram.c"
+#line 34467 "gram.c"
     break;
 
   case 333: /* alter_table_cmd: ALTER CONSTRAINT name ConstraintAttributeSpec  */
@@ -34468,7 +34497,7 @@ yyreduce:
 									yyscanner);
 					(yyval.node) = (Node *) n;
 				}
-#line 34472 "gram.c"
+#line 34501 "gram.c"
     break;
 
   case 334: /* alter_table_cmd: ALTER CONSTRAINT name INHERIT  */
@@ -34485,7 +34514,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) n;
 				}
-#line 34489 "gram.c"
+#line 34518 "gram.c"
     break;
 
   case 335: /* alter_table_cmd: VALIDATE CONSTRAINT name  */
@@ -34497,7 +34526,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34501 "gram.c"
+#line 34530 "gram.c"
     break;
 
   case 336: /* alter_table_cmd: DROP CONSTRAINT IF_P EXISTS name opt_drop_behavior  */
@@ -34511,7 +34540,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 34515 "gram.c"
+#line 34544 "gram.c"
     break;
 
   case 337: /* alter_table_cmd: DROP CONSTRAINT name opt_drop_behavior  */
@@ -34525,7 +34554,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 34529 "gram.c"
+#line 34558 "gram.c"
     break;
 
   case 338: /* alter_table_cmd: SET WITHOUT OIDS  */
@@ -34536,7 +34565,7 @@ yyreduce:
 					n->subtype = AT_DropOids;
 					(yyval.node) = (Node *) n;
 				}
-#line 34540 "gram.c"
+#line 34569 "gram.c"
     break;
 
   case 339: /* alter_table_cmd: CLUSTER ON name  */
@@ -34548,7 +34577,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34552 "gram.c"
+#line 34581 "gram.c"
     break;
 
   case 340: /* alter_table_cmd: SET WITHOUT CLUSTER  */
@@ -34560,7 +34589,7 @@ yyreduce:
 					n->name = NULL;
 					(yyval.node) = (Node *) n;
 				}
-#line 34564 "gram.c"
+#line 34593 "gram.c"
     break;
 
   case 341: /* alter_table_cmd: SET LOGGED  */
@@ -34571,7 +34600,7 @@ yyreduce:
 					n->subtype = AT_SetLogged;
 					(yyval.node) = (Node *) n;
 				}
-#line 34575 "gram.c"
+#line 34604 "gram.c"
     break;
 
   case 342: /* alter_table_cmd: SET UNLOGGED  */
@@ -34582,7 +34611,7 @@ yyreduce:
 					n->subtype = AT_SetUnLogged;
 					(yyval.node) = (Node *) n;
 				}
-#line 34586 "gram.c"
+#line 34615 "gram.c"
     break;
 
   case 343: /* alter_table_cmd: ENABLE_P TRIGGER name  */
@@ -34594,7 +34623,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34598 "gram.c"
+#line 34627 "gram.c"
     break;
 
   case 344: /* alter_table_cmd: ENABLE_P ALWAYS TRIGGER name  */
@@ -34606,7 +34635,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34610 "gram.c"
+#line 34639 "gram.c"
     break;
 
   case 345: /* alter_table_cmd: ENABLE_P REPLICA TRIGGER name  */
@@ -34618,7 +34647,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34622 "gram.c"
+#line 34651 "gram.c"
     break;
 
   case 346: /* alter_table_cmd: ENABLE_P TRIGGER ALL  */
@@ -34629,7 +34658,7 @@ yyreduce:
 					n->subtype = AT_EnableTrigAll;
 					(yyval.node) = (Node *) n;
 				}
-#line 34633 "gram.c"
+#line 34662 "gram.c"
     break;
 
   case 347: /* alter_table_cmd: ENABLE_P TRIGGER USER  */
@@ -34640,7 +34669,7 @@ yyreduce:
 					n->subtype = AT_EnableTrigUser;
 					(yyval.node) = (Node *) n;
 				}
-#line 34644 "gram.c"
+#line 34673 "gram.c"
     break;
 
   case 348: /* alter_table_cmd: DISABLE_P TRIGGER name  */
@@ -34652,7 +34681,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34656 "gram.c"
+#line 34685 "gram.c"
     break;
 
   case 349: /* alter_table_cmd: DISABLE_P TRIGGER ALL  */
@@ -34663,7 +34692,7 @@ yyreduce:
 					n->subtype = AT_DisableTrigAll;
 					(yyval.node) = (Node *) n;
 				}
-#line 34667 "gram.c"
+#line 34696 "gram.c"
     break;
 
   case 350: /* alter_table_cmd: DISABLE_P TRIGGER USER  */
@@ -34674,7 +34703,7 @@ yyreduce:
 					n->subtype = AT_DisableTrigUser;
 					(yyval.node) = (Node *) n;
 				}
-#line 34678 "gram.c"
+#line 34707 "gram.c"
     break;
 
   case 351: /* alter_table_cmd: ENABLE_P RULE name  */
@@ -34686,7 +34715,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34690 "gram.c"
+#line 34719 "gram.c"
     break;
 
   case 352: /* alter_table_cmd: ENABLE_P ALWAYS RULE name  */
@@ -34698,7 +34727,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34702 "gram.c"
+#line 34731 "gram.c"
     break;
 
   case 353: /* alter_table_cmd: ENABLE_P REPLICA RULE name  */
@@ -34710,7 +34739,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34714 "gram.c"
+#line 34743 "gram.c"
     break;
 
   case 354: /* alter_table_cmd: DISABLE_P RULE name  */
@@ -34722,7 +34751,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34726 "gram.c"
+#line 34755 "gram.c"
     break;
 
   case 355: /* alter_table_cmd: INHERIT qualified_name  */
@@ -34734,7 +34763,7 @@ yyreduce:
 					n->def = (Node *) (yyvsp[0].range);
 					(yyval.node) = (Node *) n;
 				}
-#line 34738 "gram.c"
+#line 34767 "gram.c"
     break;
 
   case 356: /* alter_table_cmd: NO INHERIT qualified_name  */
@@ -34746,7 +34775,7 @@ yyreduce:
 					n->def = (Node *) (yyvsp[0].range);
 					(yyval.node) = (Node *) n;
 				}
-#line 34750 "gram.c"
+#line 34779 "gram.c"
     break;
 
   case 357: /* alter_table_cmd: OF any_name  */
@@ -34760,7 +34789,7 @@ yyreduce:
 					n->def = (Node *) def;
 					(yyval.node) = (Node *) n;
 				}
-#line 34764 "gram.c"
+#line 34793 "gram.c"
     break;
 
   case 358: /* alter_table_cmd: NOT OF  */
@@ -34771,7 +34800,7 @@ yyreduce:
 					n->subtype = AT_DropOf;
 					(yyval.node) = (Node *) n;
 				}
-#line 34775 "gram.c"
+#line 34804 "gram.c"
     break;
 
   case 359: /* alter_table_cmd: OWNER TO RoleSpec  */
@@ -34783,7 +34812,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 34787 "gram.c"
+#line 34816 "gram.c"
     break;
 
   case 360: /* alter_table_cmd: SET ACCESS METHOD set_access_method_name  */
@@ -34795,7 +34824,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34799 "gram.c"
+#line 34828 "gram.c"
     break;
 
   case 361: /* alter_table_cmd: SET TABLESPACE name  */
@@ -34807,7 +34836,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34811 "gram.c"
+#line 34840 "gram.c"
     break;
 
   case 362: /* alter_table_cmd: SET reloptions  */
@@ -34819,7 +34848,7 @@ yyreduce:
 					n->def = (Node *) (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 34823 "gram.c"
+#line 34852 "gram.c"
     break;
 
   case 363: /* alter_table_cmd: RESET reloptions  */
@@ -34831,7 +34860,7 @@ yyreduce:
 					n->def = (Node *) (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 34835 "gram.c"
+#line 34864 "gram.c"
     break;
 
   case 364: /* alter_table_cmd: REPLICA IDENTITY_P replica_identity  */
@@ -34843,7 +34872,7 @@ yyreduce:
 					n->def = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 34847 "gram.c"
+#line 34876 "gram.c"
     break;
 
   case 365: /* alter_table_cmd: ENABLE_P ROW LEVEL SECURITY  */
@@ -34854,7 +34883,7 @@ yyreduce:
 					n->subtype = AT_EnableRowSecurity;
 					(yyval.node) = (Node *) n;
 				}
-#line 34858 "gram.c"
+#line 34887 "gram.c"
     break;
 
   case 366: /* alter_table_cmd: DISABLE_P ROW LEVEL SECURITY  */
@@ -34865,7 +34894,7 @@ yyreduce:
 					n->subtype = AT_DisableRowSecurity;
 					(yyval.node) = (Node *) n;
 				}
-#line 34869 "gram.c"
+#line 34898 "gram.c"
     break;
 
   case 367: /* alter_table_cmd: FORCE ROW LEVEL SECURITY  */
@@ -34876,7 +34905,7 @@ yyreduce:
 					n->subtype = AT_ForceRowSecurity;
 					(yyval.node) = (Node *) n;
 				}
-#line 34880 "gram.c"
+#line 34909 "gram.c"
     break;
 
   case 368: /* alter_table_cmd: NO FORCE ROW LEVEL SECURITY  */
@@ -34887,7 +34916,7 @@ yyreduce:
 					n->subtype = AT_NoForceRowSecurity;
 					(yyval.node) = (Node *) n;
 				}
-#line 34891 "gram.c"
+#line 34920 "gram.c"
     break;
 
   case 369: /* alter_table_cmd: alter_generic_options  */
@@ -34899,19 +34928,19 @@ yyreduce:
 					n->def = (Node *) (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 34903 "gram.c"
+#line 34932 "gram.c"
     break;
 
   case 370: /* alter_column_default: SET DEFAULT a_expr  */
 #line 3089 "gram.y"
                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 34909 "gram.c"
+#line 34938 "gram.c"
     break;
 
   case 371: /* alter_column_default: DROP DEFAULT  */
 #line 3090 "gram.y"
                                                                 { (yyval.node) = NULL; }
-#line 34915 "gram.c"
+#line 34944 "gram.c"
     break;
 
   case 372: /* opt_collate_clause: COLLATE any_name  */
@@ -34924,25 +34953,25 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 34928 "gram.c"
+#line 34957 "gram.c"
     break;
 
   case 373: /* opt_collate_clause: %empty  */
 #line 3103 "gram.y"
                                                                 { (yyval.node) = NULL; }
-#line 34934 "gram.c"
+#line 34963 "gram.c"
     break;
 
   case 374: /* alter_using: USING a_expr  */
 #line 3107 "gram.y"
                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 34940 "gram.c"
+#line 34969 "gram.c"
     break;
 
   case 375: /* alter_using: %empty  */
 #line 3108 "gram.y"
                                                                 { (yyval.node) = NULL; }
-#line 34946 "gram.c"
+#line 34975 "gram.c"
     break;
 
   case 376: /* replica_identity: NOTHING  */
@@ -34954,7 +34983,7 @@ yyreduce:
 					n->name = NULL;
 					(yyval.node) = (Node *) n;
 				}
-#line 34958 "gram.c"
+#line 34987 "gram.c"
     break;
 
   case 377: /* replica_identity: FULL  */
@@ -34966,7 +34995,7 @@ yyreduce:
 					n->name = NULL;
 					(yyval.node) = (Node *) n;
 				}
-#line 34970 "gram.c"
+#line 34999 "gram.c"
     break;
 
   case 378: /* replica_identity: DEFAULT  */
@@ -34978,7 +35007,7 @@ yyreduce:
 					n->name = NULL;
 					(yyval.node) = (Node *) n;
 				}
-#line 34982 "gram.c"
+#line 35011 "gram.c"
     break;
 
   case 379: /* replica_identity: USING INDEX name  */
@@ -34990,37 +35019,37 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 34994 "gram.c"
+#line 35023 "gram.c"
     break;
 
   case 380: /* reloptions: '(' reloption_list ')'  */
 #line 3147 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 35000 "gram.c"
+#line 35029 "gram.c"
     break;
 
   case 381: /* opt_reloptions: WITH reloptions  */
 #line 3150 "gram.y"
                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 35006 "gram.c"
+#line 35035 "gram.c"
     break;
 
   case 382: /* opt_reloptions: %empty  */
 #line 3151 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 35012 "gram.c"
+#line 35041 "gram.c"
     break;
 
   case 383: /* reloption_list: reloption_elem  */
 #line 3155 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 35018 "gram.c"
+#line 35047 "gram.c"
     break;
 
   case 384: /* reloption_list: reloption_list ',' reloption_elem  */
 #line 3156 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt)); }
-#line 35024 "gram.c"
+#line 35053 "gram.c"
     break;
 
   case 385: /* reloption_elem: ColLabel '=' def_arg  */
@@ -35028,7 +35057,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[-2].str), (Node *) (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 35032 "gram.c"
+#line 35061 "gram.c"
     break;
 
   case 386: /* reloption_elem: ColLabel  */
@@ -35036,7 +35065,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[0].str), NULL, (yylsp[0]));
 				}
-#line 35040 "gram.c"
+#line 35069 "gram.c"
     break;
 
   case 387: /* reloption_elem: ColLabel '.' ColLabel '=' def_arg  */
@@ -35045,7 +35074,7 @@ yyreduce:
 					(yyval.defelt) = makeDefElemExtended((yyvsp[-4].str), (yyvsp[-2].str), (Node *) (yyvsp[0].node),
 											 DEFELEM_UNSPEC, (yylsp[-4]));
 				}
-#line 35049 "gram.c"
+#line 35078 "gram.c"
     break;
 
   case 388: /* reloption_elem: ColLabel '.' ColLabel  */
@@ -35053,19 +35082,19 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElemExtended((yyvsp[-2].str), (yyvsp[0].str), NULL, DEFELEM_UNSPEC, (yylsp[-2]));
 				}
-#line 35057 "gram.c"
+#line 35086 "gram.c"
     break;
 
   case 389: /* alter_identity_column_option_list: alter_identity_column_option  */
 #line 3182 "gram.y"
                                 { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 35063 "gram.c"
+#line 35092 "gram.c"
     break;
 
   case 390: /* alter_identity_column_option_list: alter_identity_column_option_list alter_identity_column_option  */
 #line 3184 "gram.y"
                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 35069 "gram.c"
+#line 35098 "gram.c"
     break;
 
   case 391: /* alter_identity_column_option: RESTART  */
@@ -35073,7 +35102,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("restart", NULL, (yylsp[0]));
 				}
-#line 35077 "gram.c"
+#line 35106 "gram.c"
     break;
 
   case 392: /* alter_identity_column_option: RESTART opt_with NumericOnly  */
@@ -35081,7 +35110,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("restart", (Node *) (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 35085 "gram.c"
+#line 35114 "gram.c"
     break;
 
   case 393: /* alter_identity_column_option: SET SeqOptElem  */
@@ -35096,7 +35125,7 @@ yyreduce:
 								 parser_errposition((yylsp[0]))));
 					(yyval.defelt) = (yyvsp[0].defelt);
 				}
-#line 35100 "gram.c"
+#line 35129 "gram.c"
     break;
 
   case 394: /* alter_identity_column_option: SET GENERATED generated_when  */
@@ -35104,31 +35133,31 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("generated", (Node *) makeInteger((yyvsp[0].ival)), (yylsp[-2]));
 				}
-#line 35108 "gram.c"
+#line 35137 "gram.c"
     break;
 
   case 395: /* set_statistics_value: SignedIconst  */
 #line 3214 "gram.y"
                                                                         { (yyval.node) = (Node *) makeInteger((yyvsp[0].ival)); }
-#line 35114 "gram.c"
+#line 35143 "gram.c"
     break;
 
   case 396: /* set_statistics_value: DEFAULT  */
 #line 3215 "gram.y"
                                                                                 { (yyval.node) = NULL; }
-#line 35120 "gram.c"
+#line 35149 "gram.c"
     break;
 
   case 397: /* set_access_method_name: ColId  */
 #line 3219 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 35126 "gram.c"
+#line 35155 "gram.c"
     break;
 
   case 398: /* set_access_method_name: DEFAULT  */
 #line 3220 "gram.y"
                                                                                 { (yyval.str) = NULL; }
-#line 35132 "gram.c"
+#line 35161 "gram.c"
     break;
 
   case 399: /* PartitionBoundSpec: FOR VALUES WITH '(' hash_partbound ')'  */
@@ -35185,7 +35214,7 @@ yyreduce:
 
 					(yyval.partboundspec) = n;
 				}
-#line 35189 "gram.c"
+#line 35218 "gram.c"
     break;
 
   case 400: /* PartitionBoundSpec: FOR VALUES IN_P '(' expr_list ')'  */
@@ -35200,7 +35229,7 @@ yyreduce:
 
 					(yyval.partboundspec) = n;
 				}
-#line 35204 "gram.c"
+#line 35233 "gram.c"
     break;
 
   case 401: /* PartitionBoundSpec: FOR VALUES FROM '(' expr_list ')' TO '(' expr_list ')'  */
@@ -35216,7 +35245,7 @@ yyreduce:
 
 					(yyval.partboundspec) = n;
 				}
-#line 35220 "gram.c"
+#line 35249 "gram.c"
     break;
 
   case 402: /* PartitionBoundSpec: DEFAULT  */
@@ -35229,7 +35258,7 @@ yyreduce:
 
 					(yyval.partboundspec) = n;
 				}
-#line 35233 "gram.c"
+#line 35262 "gram.c"
     break;
 
   case 403: /* hash_partbound_elem: NonReservedWord Iconst  */
@@ -35237,7 +35266,7 @@ yyreduce:
                         {
 				(yyval.defelt) = makeDefElem((yyvsp[-1].str), (Node *) makeInteger((yyvsp[0].ival)), (yylsp[-1]));
 			}
-#line 35241 "gram.c"
+#line 35270 "gram.c"
     break;
 
   case 404: /* hash_partbound: hash_partbound_elem  */
@@ -35245,7 +35274,7 @@ yyreduce:
                         {
 				(yyval.list) = list_make1((yyvsp[0].defelt));
 			}
-#line 35249 "gram.c"
+#line 35278 "gram.c"
     break;
 
   case 405: /* hash_partbound: hash_partbound ',' hash_partbound_elem  */
@@ -35253,7 +35282,7 @@ yyreduce:
                         {
 				(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt));
 			}
-#line 35257 "gram.c"
+#line 35286 "gram.c"
     break;
 
   case 406: /* AlterCompositeTypeStmt: ALTER TYPE_P any_name alter_type_cmds  */
@@ -35267,19 +35296,19 @@ yyreduce:
 					n->objtype = OBJECT_TYPE;
 					(yyval.node) = (Node *) n;
 				}
-#line 35271 "gram.c"
+#line 35300 "gram.c"
     break;
 
   case 407: /* alter_type_cmds: alter_type_cmd  */
 #line 3357 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 35277 "gram.c"
+#line 35306 "gram.c"
     break;
 
   case 408: /* alter_type_cmds: alter_type_cmds ',' alter_type_cmd  */
 #line 3358 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 35283 "gram.c"
+#line 35312 "gram.c"
     break;
 
   case 409: /* alter_type_cmd: ADD_P ATTRIBUTE TableFuncElement opt_drop_behavior  */
@@ -35292,7 +35321,7 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 35296 "gram.c"
+#line 35325 "gram.c"
     break;
 
   case 410: /* alter_type_cmd: DROP ATTRIBUTE IF_P EXISTS ColId opt_drop_behavior  */
@@ -35306,7 +35335,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 35310 "gram.c"
+#line 35339 "gram.c"
     break;
 
   case 411: /* alter_type_cmd: DROP ATTRIBUTE ColId opt_drop_behavior  */
@@ -35320,7 +35349,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 35324 "gram.c"
+#line 35353 "gram.c"
     break;
 
   case 412: /* alter_type_cmd: ALTER ATTRIBUTE ColId opt_set_data TYPE_P Typename opt_collate_clause opt_drop_behavior  */
@@ -35340,7 +35369,7 @@ yyreduce:
 					def->location = (yylsp[-5]);
 					(yyval.node) = (Node *) n;
 				}
-#line 35344 "gram.c"
+#line 35373 "gram.c"
     break;
 
   case 413: /* ClosePortalStmt: CLOSE cursor_name  */
@@ -35351,7 +35380,7 @@ yyreduce:
 					n->portalname = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 35355 "gram.c"
+#line 35384 "gram.c"
     break;
 
   case 414: /* ClosePortalStmt: CLOSE ALL  */
@@ -35362,7 +35391,7 @@ yyreduce:
 					n->portalname = NULL;
 					(yyval.node) = (Node *) n;
 				}
-#line 35366 "gram.c"
+#line 35395 "gram.c"
     break;
 
   case 415: /* CopyStmt: COPY opt_binary qualified_name opt_column_list copy_from opt_program copy_file_name copy_delimiter opt_with copy_options where_clause  */
@@ -35400,7 +35429,7 @@ yyreduce:
 						n->options = list_concat(n->options, (yyvsp[-1].list));
 					(yyval.node) = (Node *) n;
 				}
-#line 35404 "gram.c"
+#line 35433 "gram.c"
     break;
 
   case 416: /* CopyStmt: COPY '(' PreparableStmt ')' TO opt_program copy_file_name opt_with copy_options  */
@@ -35424,73 +35453,73 @@ yyreduce:
 
 					(yyval.node) = (Node *) n;
 				}
-#line 35428 "gram.c"
+#line 35457 "gram.c"
     break;
 
   case 417: /* copy_from: FROM  */
 #line 3522 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 35434 "gram.c"
+#line 35463 "gram.c"
     break;
 
   case 418: /* copy_from: TO  */
 #line 3523 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 35440 "gram.c"
+#line 35469 "gram.c"
     break;
 
   case 419: /* opt_program: PROGRAM  */
 #line 3527 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 35446 "gram.c"
+#line 35475 "gram.c"
     break;
 
   case 420: /* opt_program: %empty  */
 #line 3528 "gram.y"
                                                                                         { (yyval.boolean) = false; }
-#line 35452 "gram.c"
+#line 35481 "gram.c"
     break;
 
   case 421: /* copy_file_name: Sconst  */
 #line 3537 "gram.y"
                                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 35458 "gram.c"
+#line 35487 "gram.c"
     break;
 
   case 422: /* copy_file_name: STDIN  */
 #line 3538 "gram.y"
                                                                                                 { (yyval.str) = NULL; }
-#line 35464 "gram.c"
+#line 35493 "gram.c"
     break;
 
   case 423: /* copy_file_name: STDOUT  */
 #line 3539 "gram.y"
                                                                                                 { (yyval.str) = NULL; }
-#line 35470 "gram.c"
+#line 35499 "gram.c"
     break;
 
   case 424: /* copy_options: copy_opt_list  */
 #line 3542 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 35476 "gram.c"
+#line 35505 "gram.c"
     break;
 
   case 425: /* copy_options: '(' copy_generic_opt_list ')'  */
 #line 3543 "gram.y"
                                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 35482 "gram.c"
+#line 35511 "gram.c"
     break;
 
   case 426: /* copy_opt_list: copy_opt_list copy_opt_item  */
 #line 3548 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 35488 "gram.c"
+#line 35517 "gram.c"
     break;
 
   case 427: /* copy_opt_list: %empty  */
 #line 3549 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 35494 "gram.c"
+#line 35523 "gram.c"
     break;
 
   case 428: /* copy_opt_item: BINARY  */
@@ -35498,7 +35527,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("format", (Node *) makeString("binary"), (yylsp[0]));
 				}
-#line 35502 "gram.c"
+#line 35531 "gram.c"
     break;
 
   case 429: /* copy_opt_item: FREEZE  */
@@ -35506,7 +35535,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("freeze", (Node *) makeBoolean(true), (yylsp[0]));
 				}
-#line 35510 "gram.c"
+#line 35539 "gram.c"
     break;
 
   case 430: /* copy_opt_item: DELIMITER opt_as Sconst  */
@@ -35514,7 +35543,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("delimiter", (Node *) makeString((yyvsp[0].str)), (yylsp[-2]));
 				}
-#line 35518 "gram.c"
+#line 35547 "gram.c"
     break;
 
   case 431: /* copy_opt_item: NULL_P opt_as Sconst  */
@@ -35522,7 +35551,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("null", (Node *) makeString((yyvsp[0].str)), (yylsp[-2]));
 				}
-#line 35526 "gram.c"
+#line 35555 "gram.c"
     break;
 
   case 432: /* copy_opt_item: CSV  */
@@ -35530,7 +35559,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("format", (Node *) makeString("csv"), (yylsp[0]));
 				}
-#line 35534 "gram.c"
+#line 35563 "gram.c"
     break;
 
   case 433: /* copy_opt_item: HEADER_P  */
@@ -35538,7 +35567,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("header", (Node *) makeBoolean(true), (yylsp[0]));
 				}
-#line 35542 "gram.c"
+#line 35571 "gram.c"
     break;
 
   case 434: /* copy_opt_item: QUOTE opt_as Sconst  */
@@ -35546,7 +35575,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("quote", (Node *) makeString((yyvsp[0].str)), (yylsp[-2]));
 				}
-#line 35550 "gram.c"
+#line 35579 "gram.c"
     break;
 
   case 435: /* copy_opt_item: ESCAPE opt_as Sconst  */
@@ -35554,7 +35583,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("escape", (Node *) makeString((yyvsp[0].str)), (yylsp[-2]));
 				}
-#line 35558 "gram.c"
+#line 35587 "gram.c"
     break;
 
   case 436: /* copy_opt_item: FORCE QUOTE columnList  */
@@ -35562,7 +35591,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("force_quote", (Node *) (yyvsp[0].list), (yylsp[-2]));
 				}
-#line 35566 "gram.c"
+#line 35595 "gram.c"
     break;
 
   case 437: /* copy_opt_item: FORCE QUOTE '*'  */
@@ -35570,7 +35599,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("force_quote", (Node *) makeNode(A_Star), (yylsp[-2]));
 				}
-#line 35574 "gram.c"
+#line 35603 "gram.c"
     break;
 
   case 438: /* copy_opt_item: FORCE NOT NULL_P columnList  */
@@ -35578,7 +35607,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("force_not_null", (Node *) (yyvsp[0].list), (yylsp[-3]));
 				}
-#line 35582 "gram.c"
+#line 35611 "gram.c"
     break;
 
   case 439: /* copy_opt_item: FORCE NOT NULL_P '*'  */
@@ -35586,7 +35615,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("force_not_null", (Node *) makeNode(A_Star), (yylsp[-3]));
 				}
-#line 35590 "gram.c"
+#line 35619 "gram.c"
     break;
 
   case 440: /* copy_opt_item: FORCE NULL_P columnList  */
@@ -35594,7 +35623,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("force_null", (Node *) (yyvsp[0].list), (yylsp[-2]));
 				}
-#line 35598 "gram.c"
+#line 35627 "gram.c"
     break;
 
   case 441: /* copy_opt_item: FORCE NULL_P '*'  */
@@ -35602,7 +35631,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("force_null", (Node *) makeNode(A_Star), (yylsp[-2]));
 				}
-#line 35606 "gram.c"
+#line 35635 "gram.c"
     break;
 
   case 442: /* copy_opt_item: ENCODING Sconst  */
@@ -35610,7 +35639,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("encoding", (Node *) makeString((yyvsp[0].str)), (yylsp[-1]));
 				}
-#line 35614 "gram.c"
+#line 35643 "gram.c"
     break;
 
   case 443: /* opt_binary: BINARY  */
@@ -35618,13 +35647,13 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("format", (Node *) makeString("binary"), (yylsp[0]));
 				}
-#line 35622 "gram.c"
+#line 35651 "gram.c"
     break;
 
   case 444: /* opt_binary: %empty  */
 #line 3622 "gram.y"
                                                                                                 { (yyval.defelt) = NULL; }
-#line 35628 "gram.c"
+#line 35657 "gram.c"
     break;
 
   case 445: /* copy_delimiter: opt_using DELIMITERS Sconst  */
@@ -35632,13 +35661,13 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("delimiter", (Node *) makeString((yyvsp[0].str)), (yylsp[-1]));
 				}
-#line 35636 "gram.c"
+#line 35665 "gram.c"
     break;
 
   case 446: /* copy_delimiter: %empty  */
 #line 3630 "gram.y"
                                                                                                 { (yyval.defelt) = NULL; }
-#line 35642 "gram.c"
+#line 35671 "gram.c"
     break;
 
   case 449: /* copy_generic_opt_list: copy_generic_opt_elem  */
@@ -35646,7 +35675,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].defelt));
 				}
-#line 35650 "gram.c"
+#line 35679 "gram.c"
     break;
 
   case 450: /* copy_generic_opt_list: copy_generic_opt_list ',' copy_generic_opt_elem  */
@@ -35654,7 +35683,7 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt));
 				}
-#line 35658 "gram.c"
+#line 35687 "gram.c"
     break;
 
   case 451: /* copy_generic_opt_elem: ColLabel copy_generic_opt_arg  */
@@ -35662,43 +35691,43 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[-1].str), (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 35666 "gram.c"
+#line 35695 "gram.c"
     break;
 
   case 452: /* copy_generic_opt_arg: opt_boolean_or_string  */
 #line 3658 "gram.y"
                                                                 { (yyval.node) = (Node *) makeString((yyvsp[0].str)); }
-#line 35672 "gram.c"
+#line 35701 "gram.c"
     break;
 
   case 453: /* copy_generic_opt_arg: NumericOnly  */
 #line 3659 "gram.y"
                                                                         { (yyval.node) = (Node *) (yyvsp[0].node); }
-#line 35678 "gram.c"
+#line 35707 "gram.c"
     break;
 
   case 454: /* copy_generic_opt_arg: '*'  */
 #line 3660 "gram.y"
                                                                                 { (yyval.node) = (Node *) makeNode(A_Star); }
-#line 35684 "gram.c"
+#line 35713 "gram.c"
     break;
 
   case 455: /* copy_generic_opt_arg: DEFAULT  */
 #line 3661 "gram.y"
                                                         { (yyval.node) = (Node *) makeString("default"); }
-#line 35690 "gram.c"
+#line 35719 "gram.c"
     break;
 
   case 456: /* copy_generic_opt_arg: '(' copy_generic_opt_arg_list ')'  */
 #line 3662 "gram.y"
                                                                         { (yyval.node) = (Node *) (yyvsp[-1].list); }
-#line 35696 "gram.c"
+#line 35725 "gram.c"
     break;
 
   case 457: /* copy_generic_opt_arg: %empty  */
 #line 3663 "gram.y"
                                                                         { (yyval.node) = NULL; }
-#line 35702 "gram.c"
+#line 35731 "gram.c"
     break;
 
   case 458: /* copy_generic_opt_arg_list: copy_generic_opt_arg_list_item  */
@@ -35706,7 +35735,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].node));
 				}
-#line 35710 "gram.c"
+#line 35739 "gram.c"
     break;
 
   case 459: /* copy_generic_opt_arg_list: copy_generic_opt_arg_list ',' copy_generic_opt_arg_list_item  */
@@ -35714,13 +35743,13 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node));
 				}
-#line 35718 "gram.c"
+#line 35747 "gram.c"
     break;
 
   case 460: /* copy_generic_opt_arg_list_item: opt_boolean_or_string  */
 #line 3679 "gram.y"
                                                 { (yyval.node) = (Node *) makeString((yyvsp[0].str)); }
-#line 35724 "gram.c"
+#line 35753 "gram.c"
     break;
 
   case 461: /* CreateStmt: CREATE OptTemp TABLE qualified_name '(' OptTableElementList ')' OptInherit OptPartitionSpec table_access_method_clause OptWith OnCommitOption OptTableSpace  */
@@ -35742,7 +35771,7 @@ yyreduce:
 					n->if_not_exists = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 35746 "gram.c"
+#line 35775 "gram.c"
     break;
 
   case 462: /* CreateStmt: CREATE OptTemp TABLE IF_P NOT EXISTS qualified_name '(' OptTableElementList ')' OptInherit OptPartitionSpec table_access_method_clause OptWith OnCommitOption OptTableSpace  */
@@ -35764,7 +35793,7 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 35768 "gram.c"
+#line 35797 "gram.c"
     break;
 
   case 463: /* CreateStmt: CREATE OptTemp TABLE qualified_name OF any_name OptTypedTableElementList OptPartitionSpec table_access_method_clause OptWith OnCommitOption OptTableSpace  */
@@ -35787,7 +35816,7 @@ yyreduce:
 					n->if_not_exists = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 35791 "gram.c"
+#line 35820 "gram.c"
     break;
 
   case 464: /* CreateStmt: CREATE OptTemp TABLE IF_P NOT EXISTS qualified_name OF any_name OptTypedTableElementList OptPartitionSpec table_access_method_clause OptWith OnCommitOption OptTableSpace  */
@@ -35810,7 +35839,7 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 35814 "gram.c"
+#line 35843 "gram.c"
     break;
 
   case 465: /* CreateStmt: CREATE OptTemp TABLE qualified_name PARTITION OF qualified_name OptTypedTableElementList PartitionBoundSpec OptPartitionSpec table_access_method_clause OptWith OnCommitOption OptTableSpace  */
@@ -35833,7 +35862,7 @@ yyreduce:
 					n->if_not_exists = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 35837 "gram.c"
+#line 35866 "gram.c"
     break;
 
   case 466: /* CreateStmt: CREATE OptTemp TABLE IF_P NOT EXISTS qualified_name PARTITION OF qualified_name OptTypedTableElementList PartitionBoundSpec OptPartitionSpec table_access_method_clause OptWith OnCommitOption OptTableSpace  */
@@ -35856,31 +35885,31 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 35860 "gram.c"
+#line 35889 "gram.c"
     break;
 
   case 467: /* OptTemp: TEMPORARY  */
 #line 3827 "gram.y"
                                                                 { (yyval.ival) = RELPERSISTENCE_TEMP; }
-#line 35866 "gram.c"
+#line 35895 "gram.c"
     break;
 
   case 468: /* OptTemp: TEMP  */
 #line 3828 "gram.y"
                                                                         { (yyval.ival) = RELPERSISTENCE_TEMP; }
-#line 35872 "gram.c"
+#line 35901 "gram.c"
     break;
 
   case 469: /* OptTemp: LOCAL TEMPORARY  */
 #line 3829 "gram.y"
                                                                 { (yyval.ival) = RELPERSISTENCE_TEMP; }
-#line 35878 "gram.c"
+#line 35907 "gram.c"
     break;
 
   case 470: /* OptTemp: LOCAL TEMP  */
 #line 3830 "gram.y"
                                                                 { (yyval.ival) = RELPERSISTENCE_TEMP; }
-#line 35884 "gram.c"
+#line 35913 "gram.c"
     break;
 
   case 471: /* OptTemp: GLOBAL TEMPORARY  */
@@ -35891,7 +35920,7 @@ yyreduce:
 							 parser_errposition((yylsp[-1]))));
 					(yyval.ival) = RELPERSISTENCE_TEMP;
 				}
-#line 35895 "gram.c"
+#line 35924 "gram.c"
     break;
 
   case 472: /* OptTemp: GLOBAL TEMP  */
@@ -35902,43 +35931,43 @@ yyreduce:
 							 parser_errposition((yylsp[-1]))));
 					(yyval.ival) = RELPERSISTENCE_TEMP;
 				}
-#line 35906 "gram.c"
+#line 35935 "gram.c"
     break;
 
   case 473: /* OptTemp: UNLOGGED  */
 #line 3845 "gram.y"
                                                                         { (yyval.ival) = RELPERSISTENCE_UNLOGGED; }
-#line 35912 "gram.c"
+#line 35941 "gram.c"
     break;
 
   case 474: /* OptTemp: %empty  */
 #line 3846 "gram.y"
                                                                         { (yyval.ival) = RELPERSISTENCE_PERMANENT; }
-#line 35918 "gram.c"
+#line 35947 "gram.c"
     break;
 
   case 475: /* OptTableElementList: TableElementList  */
 #line 3850 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 35924 "gram.c"
+#line 35953 "gram.c"
     break;
 
   case 476: /* OptTableElementList: %empty  */
 #line 3851 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 35930 "gram.c"
+#line 35959 "gram.c"
     break;
 
   case 477: /* OptTypedTableElementList: '(' TypedTableElementList ')'  */
 #line 3855 "gram.y"
                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 35936 "gram.c"
+#line 35965 "gram.c"
     break;
 
   case 478: /* OptTypedTableElementList: %empty  */
 #line 3856 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 35942 "gram.c"
+#line 35971 "gram.c"
     break;
 
   case 479: /* TableElementList: TableElement  */
@@ -35946,7 +35975,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].node));
 				}
-#line 35950 "gram.c"
+#line 35979 "gram.c"
     break;
 
   case 480: /* TableElementList: TableElementList ',' TableElement  */
@@ -35954,7 +35983,7 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node));
 				}
-#line 35958 "gram.c"
+#line 35987 "gram.c"
     break;
 
   case 481: /* TypedTableElementList: TypedTableElement  */
@@ -35962,7 +35991,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].node));
 				}
-#line 35966 "gram.c"
+#line 35995 "gram.c"
     break;
 
   case 482: /* TypedTableElementList: TypedTableElementList ',' TypedTableElement  */
@@ -35970,37 +35999,37 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node));
 				}
-#line 35974 "gram.c"
+#line 36003 "gram.c"
     break;
 
   case 483: /* TableElement: columnDef  */
 #line 3882 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 35980 "gram.c"
+#line 36009 "gram.c"
     break;
 
   case 484: /* TableElement: TableLikeClause  */
 #line 3883 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 35986 "gram.c"
+#line 36015 "gram.c"
     break;
 
   case 485: /* TableElement: TableConstraint  */
 #line 3884 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 35992 "gram.c"
+#line 36021 "gram.c"
     break;
 
   case 486: /* TypedTableElement: columnOptions  */
 #line 3888 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 35998 "gram.c"
+#line 36027 "gram.c"
     break;
 
   case 487: /* TypedTableElement: TableConstraint  */
 #line 3889 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 36004 "gram.c"
+#line 36033 "gram.c"
     break;
 
   case 488: /* columnDef: ColId Typename opt_column_storage opt_column_compression create_generic_options ColQualList  */
@@ -36026,7 +36055,7 @@ yyreduce:
 					n->location = (yylsp[-5]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36030 "gram.c"
+#line 36059 "gram.c"
     break;
 
   case 489: /* columnOptions: ColId ColQualList  */
@@ -36049,7 +36078,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36053 "gram.c"
+#line 36082 "gram.c"
     break;
 
   case 490: /* columnOptions: ColId WITH OPTIONS ColQualList  */
@@ -36072,67 +36101,67 @@ yyreduce:
 					n->location = (yylsp[-3]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36076 "gram.c"
+#line 36105 "gram.c"
     break;
 
   case 491: /* column_compression: COMPRESSION ColId  */
 #line 3957 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 36082 "gram.c"
+#line 36111 "gram.c"
     break;
 
   case 492: /* column_compression: COMPRESSION DEFAULT  */
 #line 3958 "gram.y"
                                                                                 { (yyval.str) = pstrdup("default"); }
-#line 36088 "gram.c"
+#line 36117 "gram.c"
     break;
 
   case 493: /* opt_column_compression: column_compression  */
 #line 3962 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 36094 "gram.c"
+#line 36123 "gram.c"
     break;
 
   case 494: /* opt_column_compression: %empty  */
 #line 3963 "gram.y"
                                                                                                 { (yyval.str) = NULL; }
-#line 36100 "gram.c"
+#line 36129 "gram.c"
     break;
 
   case 495: /* column_storage: STORAGE ColId  */
 #line 3967 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 36106 "gram.c"
+#line 36135 "gram.c"
     break;
 
   case 496: /* column_storage: STORAGE DEFAULT  */
 #line 3968 "gram.y"
                                                                                         { (yyval.str) = pstrdup("default"); }
-#line 36112 "gram.c"
+#line 36141 "gram.c"
     break;
 
   case 497: /* opt_column_storage: column_storage  */
 #line 3972 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 36118 "gram.c"
+#line 36147 "gram.c"
     break;
 
   case 498: /* opt_column_storage: %empty  */
 #line 3973 "gram.y"
                                                                                                 { (yyval.str) = NULL; }
-#line 36124 "gram.c"
+#line 36153 "gram.c"
     break;
 
   case 499: /* ColQualList: ColQualList ColConstraint  */
 #line 3977 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].node)); }
-#line 36130 "gram.c"
+#line 36159 "gram.c"
     break;
 
   case 500: /* ColQualList: %empty  */
 #line 3978 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 36136 "gram.c"
+#line 36165 "gram.c"
     break;
 
   case 501: /* ColConstraint: CONSTRAINT name ColConstraintElem  */
@@ -36144,19 +36173,19 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36148 "gram.c"
+#line 36177 "gram.c"
     break;
 
   case 502: /* ColConstraint: ColConstraintElem  */
 #line 3990 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 36154 "gram.c"
+#line 36183 "gram.c"
     break;
 
   case 503: /* ColConstraint: ConstraintAttr  */
 #line 3991 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 36160 "gram.c"
+#line 36189 "gram.c"
     break;
 
   case 504: /* ColConstraint: COLLATE any_name  */
@@ -36174,7 +36203,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36178 "gram.c"
+#line 36207 "gram.c"
     break;
 
   case 505: /* ColConstraintElem: NOT NULL_P opt_no_inherit  */
@@ -36190,7 +36219,7 @@ yyreduce:
 					n->initially_valid = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 36194 "gram.c"
+#line 36223 "gram.c"
     break;
 
   case 506: /* ColConstraintElem: NULL_P  */
@@ -36202,7 +36231,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36206 "gram.c"
+#line 36235 "gram.c"
     break;
 
   case 507: /* ColConstraintElem: UNIQUE opt_unique_null_treatment opt_definition OptConsTableSpace  */
@@ -36219,7 +36248,7 @@ yyreduce:
 					n->indexspace = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 36223 "gram.c"
+#line 36252 "gram.c"
     break;
 
   case 508: /* ColConstraintElem: PRIMARY KEY opt_definition OptConsTableSpace  */
@@ -36235,7 +36264,7 @@ yyreduce:
 					n->indexspace = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 36239 "gram.c"
+#line 36268 "gram.c"
     break;
 
   case 509: /* ColConstraintElem: CHECK '(' a_expr ')' opt_no_inherit  */
@@ -36253,7 +36282,7 @@ yyreduce:
 					n->initially_valid = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 36257 "gram.c"
+#line 36286 "gram.c"
     break;
 
   case 510: /* ColConstraintElem: DEFAULT b_expr  */
@@ -36269,7 +36298,7 @@ yyreduce:
 					n->initially_valid = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 36273 "gram.c"
+#line 36302 "gram.c"
     break;
 
   case 511: /* ColConstraintElem: GENERATED generated_when AS IDENTITY_P OptParenthesizedSeqOptList  */
@@ -36283,7 +36312,7 @@ yyreduce:
 					n->location = (yylsp[-4]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36287 "gram.c"
+#line 36316 "gram.c"
     break;
 
   case 512: /* ColConstraintElem: GENERATED generated_when AS '(' a_expr ')' opt_virtual_or_stored  */
@@ -36312,7 +36341,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) n;
 				}
-#line 36316 "gram.c"
+#line 36345 "gram.c"
     break;
 
   case 513: /* ColConstraintElem: REFERENCES qualified_name opt_column_list key_match key_actions  */
@@ -36334,55 +36363,55 @@ yyreduce:
 					n->initially_valid = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 36338 "gram.c"
+#line 36367 "gram.c"
     break;
 
   case 514: /* opt_unique_null_treatment: NULLS_P DISTINCT  */
 #line 4151 "gram.y"
                                                         { (yyval.boolean) = true; }
-#line 36344 "gram.c"
+#line 36373 "gram.c"
     break;
 
   case 515: /* opt_unique_null_treatment: NULLS_P NOT DISTINCT  */
 #line 4152 "gram.y"
                                                 { (yyval.boolean) = false; }
-#line 36350 "gram.c"
+#line 36379 "gram.c"
     break;
 
   case 516: /* opt_unique_null_treatment: %empty  */
 #line 4153 "gram.y"
                                                                 { (yyval.boolean) = true; }
-#line 36356 "gram.c"
+#line 36385 "gram.c"
     break;
 
   case 517: /* generated_when: ALWAYS  */
 #line 4157 "gram.y"
                                                 { (yyval.ival) = ATTRIBUTE_IDENTITY_ALWAYS; }
-#line 36362 "gram.c"
+#line 36391 "gram.c"
     break;
 
   case 518: /* generated_when: BY DEFAULT  */
 #line 4158 "gram.y"
                                         { (yyval.ival) = ATTRIBUTE_IDENTITY_BY_DEFAULT; }
-#line 36368 "gram.c"
+#line 36397 "gram.c"
     break;
 
   case 519: /* opt_virtual_or_stored: STORED  */
 #line 4162 "gram.y"
                                                 { (yyval.ival) = ATTRIBUTE_GENERATED_STORED; }
-#line 36374 "gram.c"
+#line 36403 "gram.c"
     break;
 
   case 520: /* opt_virtual_or_stored: VIRTUAL  */
 #line 4163 "gram.y"
                                                 { (yyval.ival) = ATTRIBUTE_GENERATED_VIRTUAL; }
-#line 36380 "gram.c"
+#line 36409 "gram.c"
     break;
 
   case 521: /* opt_virtual_or_stored: %empty  */
 #line 4164 "gram.y"
                                                 { (yyval.ival) = ATTRIBUTE_GENERATED_VIRTUAL; }
-#line 36386 "gram.c"
+#line 36415 "gram.c"
     break;
 
   case 522: /* ConstraintAttr: DEFERRABLE  */
@@ -36394,7 +36423,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36398 "gram.c"
+#line 36427 "gram.c"
     break;
 
   case 523: /* ConstraintAttr: NOT DEFERRABLE  */
@@ -36406,7 +36435,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36410 "gram.c"
+#line 36439 "gram.c"
     break;
 
   case 524: /* ConstraintAttr: INITIALLY DEFERRED  */
@@ -36418,7 +36447,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36422 "gram.c"
+#line 36451 "gram.c"
     break;
 
   case 525: /* ConstraintAttr: INITIALLY IMMEDIATE  */
@@ -36430,7 +36459,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36434 "gram.c"
+#line 36463 "gram.c"
     break;
 
   case 526: /* ConstraintAttr: ENFORCED  */
@@ -36442,7 +36471,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36446 "gram.c"
+#line 36475 "gram.c"
     break;
 
   case 527: /* ConstraintAttr: NOT ENFORCED  */
@@ -36454,7 +36483,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36458 "gram.c"
+#line 36487 "gram.c"
     break;
 
   case 528: /* TableLikeClause: LIKE qualified_name TableLikeOptionList  */
@@ -36467,85 +36496,85 @@ yyreduce:
 					n->relationOid = InvalidOid;
 					(yyval.node) = (Node *) n;
 				}
-#line 36471 "gram.c"
+#line 36500 "gram.c"
     break;
 
   case 529: /* TableLikeOptionList: TableLikeOptionList INCLUDING TableLikeOption  */
 #line 4247 "gram.y"
                                                                                 { (yyval.ival) = (yyvsp[-2].ival) | (yyvsp[0].ival); }
-#line 36477 "gram.c"
+#line 36506 "gram.c"
     break;
 
   case 530: /* TableLikeOptionList: TableLikeOptionList EXCLUDING TableLikeOption  */
 #line 4248 "gram.y"
                                                                                 { (yyval.ival) = (yyvsp[-2].ival) & ~(yyvsp[0].ival); }
-#line 36483 "gram.c"
+#line 36512 "gram.c"
     break;
 
   case 531: /* TableLikeOptionList: %empty  */
 #line 4249 "gram.y"
                                                                                         { (yyval.ival) = 0; }
-#line 36489 "gram.c"
+#line 36518 "gram.c"
     break;
 
   case 532: /* TableLikeOption: COMMENTS  */
 #line 4253 "gram.y"
                                                                 { (yyval.ival) = CREATE_TABLE_LIKE_COMMENTS; }
-#line 36495 "gram.c"
+#line 36524 "gram.c"
     break;
 
   case 533: /* TableLikeOption: COMPRESSION  */
 #line 4254 "gram.y"
                                                         { (yyval.ival) = CREATE_TABLE_LIKE_COMPRESSION; }
-#line 36501 "gram.c"
+#line 36530 "gram.c"
     break;
 
   case 534: /* TableLikeOption: CONSTRAINTS  */
 #line 4255 "gram.y"
                                                         { (yyval.ival) = CREATE_TABLE_LIKE_CONSTRAINTS; }
-#line 36507 "gram.c"
+#line 36536 "gram.c"
     break;
 
   case 535: /* TableLikeOption: DEFAULTS  */
 #line 4256 "gram.y"
                                                                 { (yyval.ival) = CREATE_TABLE_LIKE_DEFAULTS; }
-#line 36513 "gram.c"
+#line 36542 "gram.c"
     break;
 
   case 536: /* TableLikeOption: IDENTITY_P  */
 #line 4257 "gram.y"
                                                         { (yyval.ival) = CREATE_TABLE_LIKE_IDENTITY; }
-#line 36519 "gram.c"
+#line 36548 "gram.c"
     break;
 
   case 537: /* TableLikeOption: GENERATED  */
 #line 4258 "gram.y"
                                                                 { (yyval.ival) = CREATE_TABLE_LIKE_GENERATED; }
-#line 36525 "gram.c"
+#line 36554 "gram.c"
     break;
 
   case 538: /* TableLikeOption: INDEXES  */
 #line 4259 "gram.y"
                                                                 { (yyval.ival) = CREATE_TABLE_LIKE_INDEXES; }
-#line 36531 "gram.c"
+#line 36560 "gram.c"
     break;
 
   case 539: /* TableLikeOption: STATISTICS  */
 #line 4260 "gram.y"
                                                         { (yyval.ival) = CREATE_TABLE_LIKE_STATISTICS; }
-#line 36537 "gram.c"
+#line 36566 "gram.c"
     break;
 
   case 540: /* TableLikeOption: STORAGE  */
 #line 4261 "gram.y"
                                                                 { (yyval.ival) = CREATE_TABLE_LIKE_STORAGE; }
-#line 36543 "gram.c"
+#line 36572 "gram.c"
     break;
 
   case 541: /* TableLikeOption: ALL  */
 #line 4262 "gram.y"
                                                                 { (yyval.ival) = CREATE_TABLE_LIKE_ALL; }
-#line 36549 "gram.c"
+#line 36578 "gram.c"
     break;
 
   case 542: /* TableConstraint: CONSTRAINT name ConstraintElem  */
@@ -36557,13 +36586,13 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36561 "gram.c"
+#line 36590 "gram.c"
     break;
 
   case 543: /* TableConstraint: ConstraintElem  */
 #line 4279 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 36567 "gram.c"
+#line 36596 "gram.c"
     break;
 
   case 544: /* ConstraintElem: CHECK '(' a_expr ')' ConstraintAttributeSpec  */
@@ -36581,7 +36610,7 @@ yyreduce:
 					n->initially_valid = !n->skip_validation;
 					(yyval.node) = (Node *) n;
 				}
-#line 36585 "gram.c"
+#line 36614 "gram.c"
     break;
 
   case 545: /* ConstraintElem: NOT NULL_P ColId ConstraintAttributeSpec  */
@@ -36598,7 +36627,7 @@ yyreduce:
 					n->initially_valid = !n->skip_validation;
 					(yyval.node) = (Node *) n;
 				}
-#line 36602 "gram.c"
+#line 36631 "gram.c"
     break;
 
   case 546: /* ConstraintElem: UNIQUE opt_unique_null_treatment '(' columnList opt_without_overlaps ')' opt_c_include opt_definition OptConsTableSpace ConstraintAttributeSpec  */
@@ -36620,7 +36649,7 @@ yyreduce:
 								   NULL, NULL, yyscanner);
 					(yyval.node) = (Node *) n;
 				}
-#line 36624 "gram.c"
+#line 36653 "gram.c"
     break;
 
   case 547: /* ConstraintElem: UNIQUE ExistingIndex ConstraintAttributeSpec  */
@@ -36640,7 +36669,7 @@ yyreduce:
 								   NULL, NULL, yyscanner);
 					(yyval.node) = (Node *) n;
 				}
-#line 36644 "gram.c"
+#line 36673 "gram.c"
     break;
 
   case 548: /* ConstraintElem: PRIMARY KEY '(' columnList opt_without_overlaps ')' opt_c_include opt_definition OptConsTableSpace ConstraintAttributeSpec  */
@@ -36661,7 +36690,7 @@ yyreduce:
 								   NULL, NULL, yyscanner);
 					(yyval.node) = (Node *) n;
 				}
-#line 36665 "gram.c"
+#line 36694 "gram.c"
     break;
 
   case 549: /* ConstraintElem: PRIMARY KEY ExistingIndex ConstraintAttributeSpec  */
@@ -36681,7 +36710,7 @@ yyreduce:
 								   NULL, NULL, yyscanner);
 					(yyval.node) = (Node *) n;
 				}
-#line 36685 "gram.c"
+#line 36714 "gram.c"
     break;
 
   case 550: /* ConstraintElem: EXCLUDE access_method_clause '(' ExclusionConstraintList ')' opt_c_include opt_definition OptConsTableSpace OptWhereClause ConstraintAttributeSpec  */
@@ -36703,7 +36732,7 @@ yyreduce:
 								   NULL, NULL, yyscanner);
 					(yyval.node) = (Node *) n;
 				}
-#line 36707 "gram.c"
+#line 36736 "gram.c"
     break;
 
   case 551: /* ConstraintElem: FOREIGN KEY '(' columnList optionalPeriodName ')' REFERENCES qualified_name opt_column_and_period_list key_match key_actions ConstraintAttributeSpec  */
@@ -36737,7 +36766,7 @@ yyreduce:
 					n->initially_valid = !n->skip_validation;
 					(yyval.node) = (Node *) n;
 				}
-#line 36741 "gram.c"
+#line 36770 "gram.c"
     break;
 
   case 552: /* DomainConstraint: CONSTRAINT name DomainConstraintElem  */
@@ -36749,13 +36778,13 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.node) = (Node *) n;
 				}
-#line 36753 "gram.c"
+#line 36782 "gram.c"
     break;
 
   case 553: /* DomainConstraint: DomainConstraintElem  */
 #line 4452 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 36759 "gram.c"
+#line 36788 "gram.c"
     break;
 
   case 554: /* DomainConstraintElem: CHECK '(' a_expr ')' ConstraintAttributeSpec  */
@@ -36774,7 +36803,7 @@ yyreduce:
 					n->initially_valid = !n->skip_validation;
 					(yyval.node) = (Node *) n;
 				}
-#line 36778 "gram.c"
+#line 36807 "gram.c"
     break;
 
   case 555: /* DomainConstraintElem: NOT NULL_P ConstraintAttributeSpec  */
@@ -36792,79 +36821,79 @@ yyreduce:
 					n->initially_valid = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 36796 "gram.c"
+#line 36825 "gram.c"
     break;
 
   case 556: /* opt_no_inherit: NO INHERIT  */
 #line 4487 "gram.y"
                                                                                 {  (yyval.boolean) = true; }
-#line 36802 "gram.c"
+#line 36831 "gram.c"
     break;
 
   case 557: /* opt_no_inherit: %empty  */
 #line 4488 "gram.y"
                                                                                         {  (yyval.boolean) = false; }
-#line 36808 "gram.c"
+#line 36837 "gram.c"
     break;
 
   case 558: /* opt_without_overlaps: WITHOUT OVERLAPS  */
 #line 4492 "gram.y"
                                                                                         { (yyval.boolean) = true; }
-#line 36814 "gram.c"
+#line 36843 "gram.c"
     break;
 
   case 559: /* opt_without_overlaps: %empty  */
 #line 4493 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 36820 "gram.c"
+#line 36849 "gram.c"
     break;
 
   case 560: /* opt_column_list: '(' columnList ')'  */
 #line 4497 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 36826 "gram.c"
+#line 36855 "gram.c"
     break;
 
   case 561: /* opt_column_list: %empty  */
 #line 4498 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 36832 "gram.c"
+#line 36861 "gram.c"
     break;
 
   case 562: /* columnList: columnElem  */
 #line 4502 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 36838 "gram.c"
+#line 36867 "gram.c"
     break;
 
   case 563: /* columnList: columnList ',' columnElem  */
 #line 4503 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 36844 "gram.c"
+#line 36873 "gram.c"
     break;
 
   case 564: /* optionalPeriodName: ',' PERIOD columnElem  */
 #line 4507 "gram.y"
                                               { (yyval.node) = (yyvsp[0].node); }
-#line 36850 "gram.c"
+#line 36879 "gram.c"
     break;
 
   case 565: /* optionalPeriodName: %empty  */
 #line 4508 "gram.y"
                                                   { (yyval.node) = NULL; }
-#line 36856 "gram.c"
+#line 36885 "gram.c"
     break;
 
   case 566: /* opt_column_and_period_list: '(' columnList optionalPeriodName ')'  */
 #line 4512 "gram.y"
                                                                                 { (yyval.list) = list_make2((yyvsp[-2].list), (yyvsp[-1].node)); }
-#line 36862 "gram.c"
+#line 36891 "gram.c"
     break;
 
   case 567: /* opt_column_and_period_list: %empty  */
 #line 4513 "gram.y"
                                                                                                 { (yyval.list) = list_make2(NIL, NULL); }
-#line 36868 "gram.c"
+#line 36897 "gram.c"
     break;
 
   case 568: /* columnElem: ColId  */
@@ -36872,19 +36901,19 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeString((yyvsp[0].str));
 				}
-#line 36876 "gram.c"
+#line 36905 "gram.c"
     break;
 
   case 569: /* opt_c_include: INCLUDE '(' columnList ')'  */
 #line 4522 "gram.y"
                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 36882 "gram.c"
+#line 36911 "gram.c"
     break;
 
   case 570: /* opt_c_include: %empty  */
 #line 4523 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 36888 "gram.c"
+#line 36917 "gram.c"
     break;
 
   case 571: /* key_match: MATCH FULL  */
@@ -36892,7 +36921,7 @@ yyreduce:
                         {
 				(yyval.ival) = FKCONSTR_MATCH_FULL;
 			}
-#line 36896 "gram.c"
+#line 36925 "gram.c"
     break;
 
   case 572: /* key_match: MATCH PARTIAL  */
@@ -36904,7 +36933,7 @@ yyreduce:
 						 parser_errposition((yylsp[-1]))));
 				(yyval.ival) = FKCONSTR_MATCH_PARTIAL;
 			}
-#line 36908 "gram.c"
+#line 36937 "gram.c"
     break;
 
   case 573: /* key_match: MATCH SIMPLE  */
@@ -36912,7 +36941,7 @@ yyreduce:
                         {
 				(yyval.ival) = FKCONSTR_MATCH_SIMPLE;
 			}
-#line 36916 "gram.c"
+#line 36945 "gram.c"
     break;
 
   case 574: /* key_match: %empty  */
@@ -36920,19 +36949,19 @@ yyreduce:
                         {
 				(yyval.ival) = FKCONSTR_MATCH_SIMPLE;
 			}
-#line 36924 "gram.c"
+#line 36953 "gram.c"
     break;
 
   case 575: /* ExclusionConstraintList: ExclusionConstraintElem  */
 #line 4549 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].list)); }
-#line 36930 "gram.c"
+#line 36959 "gram.c"
     break;
 
   case 576: /* ExclusionConstraintList: ExclusionConstraintList ',' ExclusionConstraintElem  */
 #line 4551 "gram.y"
                                                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].list)); }
-#line 36936 "gram.c"
+#line 36965 "gram.c"
     break;
 
   case 577: /* ExclusionConstraintElem: index_elem WITH any_operator  */
@@ -36940,7 +36969,7 @@ yyreduce:
                         {
 				(yyval.list) = list_make2((yyvsp[-2].ielem), (yyvsp[0].list));
 			}
-#line 36944 "gram.c"
+#line 36973 "gram.c"
     break;
 
   case 578: /* ExclusionConstraintElem: index_elem WITH OPERATOR '(' any_operator ')'  */
@@ -36948,19 +36977,19 @@ yyreduce:
                         {
 				(yyval.list) = list_make2((yyvsp[-5].ielem), (yyvsp[-1].list));
 			}
-#line 36952 "gram.c"
+#line 36981 "gram.c"
     break;
 
   case 579: /* OptWhereClause: WHERE '(' a_expr ')'  */
 #line 4566 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[-1].node); }
-#line 36958 "gram.c"
+#line 36987 "gram.c"
     break;
 
   case 580: /* OptWhereClause: %empty  */
 #line 4567 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 36964 "gram.c"
+#line 36993 "gram.c"
     break;
 
   case 581: /* key_actions: key_update  */
@@ -36974,7 +37003,7 @@ yyreduce:
 					n->deleteAction->cols = NIL;
 					(yyval.keyactions) = n;
 				}
-#line 36978 "gram.c"
+#line 37007 "gram.c"
     break;
 
   case 582: /* key_actions: key_delete  */
@@ -36988,7 +37017,7 @@ yyreduce:
 					n->deleteAction = (yyvsp[0].keyaction);
 					(yyval.keyactions) = n;
 				}
-#line 36992 "gram.c"
+#line 37021 "gram.c"
     break;
 
   case 583: /* key_actions: key_update key_delete  */
@@ -37000,7 +37029,7 @@ yyreduce:
 					n->deleteAction = (yyvsp[0].keyaction);
 					(yyval.keyactions) = n;
 				}
-#line 37004 "gram.c"
+#line 37033 "gram.c"
     break;
 
   case 584: /* key_actions: key_delete key_update  */
@@ -37012,7 +37041,7 @@ yyreduce:
 					n->deleteAction = (yyvsp[-1].keyaction);
 					(yyval.keyactions) = n;
 				}
-#line 37016 "gram.c"
+#line 37045 "gram.c"
     break;
 
   case 585: /* key_actions: %empty  */
@@ -37028,7 +37057,7 @@ yyreduce:
 					n->deleteAction->cols = NIL;
 					(yyval.keyactions) = n;
 				}
-#line 37032 "gram.c"
+#line 37061 "gram.c"
     break;
 
   case 586: /* key_update: ON UPDATE key_action  */
@@ -37042,7 +37071,7 @@ yyreduce:
 								 parser_errposition((yylsp[-2]))));
 					(yyval.keyaction) = (yyvsp[0].keyaction);
 				}
-#line 37046 "gram.c"
+#line 37075 "gram.c"
     break;
 
   case 587: /* key_delete: ON DELETE_P key_action  */
@@ -37050,7 +37079,7 @@ yyreduce:
                                 {
 					(yyval.keyaction) = (yyvsp[0].keyaction);
 				}
-#line 37054 "gram.c"
+#line 37083 "gram.c"
     break;
 
   case 588: /* key_action: NO ACTION  */
@@ -37062,7 +37091,7 @@ yyreduce:
 					n->cols = NIL;
 					(yyval.keyaction) = n;
 				}
-#line 37066 "gram.c"
+#line 37095 "gram.c"
     break;
 
   case 589: /* key_action: RESTRICT  */
@@ -37074,7 +37103,7 @@ yyreduce:
 					n->cols = NIL;
 					(yyval.keyaction) = n;
 				}
-#line 37078 "gram.c"
+#line 37107 "gram.c"
     break;
 
   case 590: /* key_action: CASCADE  */
@@ -37086,7 +37115,7 @@ yyreduce:
 					n->cols = NIL;
 					(yyval.keyaction) = n;
 				}
-#line 37090 "gram.c"
+#line 37119 "gram.c"
     break;
 
   case 591: /* key_action: SET NULL_P opt_column_list  */
@@ -37098,7 +37127,7 @@ yyreduce:
 					n->cols = (yyvsp[0].list);
 					(yyval.keyaction) = n;
 				}
-#line 37102 "gram.c"
+#line 37131 "gram.c"
     break;
 
   case 592: /* key_action: SET DEFAULT opt_column_list  */
@@ -37110,31 +37139,31 @@ yyreduce:
 					n->cols = (yyvsp[0].list);
 					(yyval.keyaction) = n;
 				}
-#line 37114 "gram.c"
+#line 37143 "gram.c"
     break;
 
   case 593: /* OptInherit: INHERITS '(' qualified_name_list ')'  */
 #line 4682 "gram.y"
                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 37120 "gram.c"
+#line 37149 "gram.c"
     break;
 
   case 594: /* OptInherit: %empty  */
 #line 4683 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 37126 "gram.c"
+#line 37155 "gram.c"
     break;
 
   case 595: /* OptPartitionSpec: PartitionSpec  */
 #line 4687 "gram.y"
                                 { (yyval.partspec) = (yyvsp[0].partspec); }
-#line 37132 "gram.c"
+#line 37161 "gram.c"
     break;
 
   case 596: /* OptPartitionSpec: %empty  */
 #line 4688 "gram.y"
                                                         { (yyval.partspec) = NULL; }
-#line 37138 "gram.c"
+#line 37167 "gram.c"
     break;
 
   case 597: /* PartitionSpec: PARTITION BY ColId '(' part_params ')'  */
@@ -37148,19 +37177,19 @@ yyreduce:
 
 					(yyval.partspec) = n;
 				}
-#line 37152 "gram.c"
+#line 37181 "gram.c"
     break;
 
   case 598: /* part_params: part_elem  */
 #line 4703 "gram.y"
                                                                         { (yyval.list) = list_make1((yyvsp[0].partelem)); }
-#line 37158 "gram.c"
+#line 37187 "gram.c"
     break;
 
   case 599: /* part_params: part_params ',' part_elem  */
 #line 4704 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].partelem)); }
-#line 37164 "gram.c"
+#line 37193 "gram.c"
     break;
 
   case 600: /* part_elem: ColId opt_collate opt_qualified_name  */
@@ -37175,7 +37204,7 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.partelem) = n;
 				}
-#line 37179 "gram.c"
+#line 37208 "gram.c"
     break;
 
   case 601: /* part_elem: func_expr_windowless opt_collate opt_qualified_name  */
@@ -37190,7 +37219,7 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.partelem) = n;
 				}
-#line 37194 "gram.c"
+#line 37223 "gram.c"
     break;
 
   case 602: /* part_elem: '(' a_expr ')' opt_collate opt_qualified_name  */
@@ -37205,91 +37234,91 @@ yyreduce:
 					n->location = (yylsp[-4]);
 					(yyval.partelem) = n;
 				}
-#line 37209 "gram.c"
+#line 37238 "gram.c"
     break;
 
   case 603: /* table_access_method_clause: USING name  */
 #line 4743 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 37215 "gram.c"
+#line 37244 "gram.c"
     break;
 
   case 604: /* table_access_method_clause: %empty  */
 #line 4744 "gram.y"
                                                                                         { (yyval.str) = NULL; }
-#line 37221 "gram.c"
+#line 37250 "gram.c"
     break;
 
   case 605: /* OptWith: WITH reloptions  */
 #line 4749 "gram.y"
                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 37227 "gram.c"
+#line 37256 "gram.c"
     break;
 
   case 606: /* OptWith: WITHOUT OIDS  */
 #line 4750 "gram.y"
                                                                 { (yyval.list) = NIL; }
-#line 37233 "gram.c"
+#line 37262 "gram.c"
     break;
 
   case 607: /* OptWith: %empty  */
 #line 4751 "gram.y"
                                                                         { (yyval.list) = NIL; }
-#line 37239 "gram.c"
+#line 37268 "gram.c"
     break;
 
   case 608: /* OnCommitOption: ON COMMIT DROP  */
 #line 4754 "gram.y"
                                                         { (yyval.oncommit) = ONCOMMIT_DROP; }
-#line 37245 "gram.c"
+#line 37274 "gram.c"
     break;
 
   case 609: /* OnCommitOption: ON COMMIT DELETE_P ROWS  */
 #line 4755 "gram.y"
                                                                 { (yyval.oncommit) = ONCOMMIT_DELETE_ROWS; }
-#line 37251 "gram.c"
+#line 37280 "gram.c"
     break;
 
   case 610: /* OnCommitOption: ON COMMIT PRESERVE ROWS  */
 #line 4756 "gram.y"
                                                                 { (yyval.oncommit) = ONCOMMIT_PRESERVE_ROWS; }
-#line 37257 "gram.c"
+#line 37286 "gram.c"
     break;
 
   case 611: /* OnCommitOption: %empty  */
 #line 4757 "gram.y"
                                                                                 { (yyval.oncommit) = ONCOMMIT_NOOP; }
-#line 37263 "gram.c"
+#line 37292 "gram.c"
     break;
 
   case 612: /* OptTableSpace: TABLESPACE name  */
 #line 4760 "gram.y"
                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 37269 "gram.c"
+#line 37298 "gram.c"
     break;
 
   case 613: /* OptTableSpace: %empty  */
 #line 4761 "gram.y"
                                                                                                 { (yyval.str) = NULL; }
-#line 37275 "gram.c"
+#line 37304 "gram.c"
     break;
 
   case 614: /* OptConsTableSpace: USING INDEX TABLESPACE name  */
 #line 4764 "gram.y"
                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 37281 "gram.c"
+#line 37310 "gram.c"
     break;
 
   case 615: /* OptConsTableSpace: %empty  */
 #line 4765 "gram.y"
                                                                                                 { (yyval.str) = NULL; }
-#line 37287 "gram.c"
+#line 37316 "gram.c"
     break;
 
   case 616: /* ExistingIndex: USING INDEX name  */
 #line 4768 "gram.y"
                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 37293 "gram.c"
+#line 37322 "gram.c"
     break;
 
   case 617: /* CreateStatsStmt: CREATE STATISTICS opt_qualified_name opt_name_list ON stats_params FROM from_list  */
@@ -37305,7 +37334,7 @@ yyreduce:
 					n->if_not_exists = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 37309 "gram.c"
+#line 37338 "gram.c"
     break;
 
   case 618: /* CreateStatsStmt: CREATE STATISTICS IF_P NOT EXISTS any_name opt_name_list ON stats_params FROM from_list  */
@@ -37321,19 +37350,19 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 37325 "gram.c"
+#line 37354 "gram.c"
     break;
 
   case 619: /* stats_params: stats_param  */
 #line 4823 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].selem)); }
-#line 37331 "gram.c"
+#line 37360 "gram.c"
     break;
 
   case 620: /* stats_params: stats_params ',' stats_param  */
 #line 4824 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].selem)); }
-#line 37337 "gram.c"
+#line 37366 "gram.c"
     break;
 
   case 621: /* stats_param: ColId  */
@@ -37343,7 +37372,7 @@ yyreduce:
 					(yyval.selem)->name = (yyvsp[0].str);
 					(yyval.selem)->expr = NULL;
 				}
-#line 37347 "gram.c"
+#line 37376 "gram.c"
     break;
 
   case 622: /* stats_param: func_expr_windowless  */
@@ -37353,7 +37382,7 @@ yyreduce:
 					(yyval.selem)->name = NULL;
 					(yyval.selem)->expr = (yyvsp[0].node);
 				}
-#line 37357 "gram.c"
+#line 37386 "gram.c"
     break;
 
   case 623: /* stats_param: '(' a_expr ')'  */
@@ -37363,7 +37392,7 @@ yyreduce:
 					(yyval.selem)->name = NULL;
 					(yyval.selem)->expr = (yyvsp[-1].node);
 				}
-#line 37367 "gram.c"
+#line 37396 "gram.c"
     break;
 
   case 624: /* AlterStatsStmt: ALTER STATISTICS any_name SET STATISTICS set_statistics_value  */
@@ -37376,7 +37405,7 @@ yyreduce:
 					n->stxstattarget = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 37380 "gram.c"
+#line 37409 "gram.c"
     break;
 
   case 625: /* AlterStatsStmt: ALTER STATISTICS IF_P EXISTS any_name SET STATISTICS set_statistics_value  */
@@ -37389,7 +37418,7 @@ yyreduce:
 					n->stxstattarget = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 37393 "gram.c"
+#line 37422 "gram.c"
     break;
 
   case 626: /* CreateAsStmt: CREATE OptTemp TABLE create_as_target AS SelectStmt opt_with_data  */
@@ -37407,7 +37436,7 @@ yyreduce:
 					(yyvsp[-3].into)->skipData = !((yyvsp[0].boolean));
 					(yyval.node) = (Node *) ctas;
 				}
-#line 37411 "gram.c"
+#line 37440 "gram.c"
     break;
 
   case 627: /* CreateAsStmt: CREATE OptTemp TABLE IF_P NOT EXISTS create_as_target AS SelectStmt opt_with_data  */
@@ -37425,7 +37454,7 @@ yyreduce:
 					(yyvsp[-3].into)->skipData = !((yyvsp[0].boolean));
 					(yyval.node) = (Node *) ctas;
 				}
-#line 37429 "gram.c"
+#line 37458 "gram.c"
     break;
 
   case 628: /* create_as_target: qualified_name opt_column_list table_access_method_clause OptWith OnCommitOption OptTableSpace  */
@@ -37441,25 +37470,25 @@ yyreduce:
 					(yyval.into)->viewQuery = NULL;
 					(yyval.into)->skipData = false;		/* might get changed later */
 				}
-#line 37445 "gram.c"
+#line 37474 "gram.c"
     break;
 
   case 629: /* opt_with_data: WITH DATA_P  */
 #line 4934 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 37451 "gram.c"
+#line 37480 "gram.c"
     break;
 
   case 630: /* opt_with_data: WITH NO DATA_P  */
 #line 4935 "gram.y"
                                                                                         { (yyval.boolean) = false; }
-#line 37457 "gram.c"
+#line 37486 "gram.c"
     break;
 
   case 631: /* opt_with_data: %empty  */
 #line 4936 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 37463 "gram.c"
+#line 37492 "gram.c"
     break;
 
   case 632: /* CreateMatViewStmt: CREATE OptNoLog MATERIALIZED VIEW create_mv_target AS SelectStmt opt_with_data  */
@@ -37477,7 +37506,7 @@ yyreduce:
 					(yyvsp[-3].into)->skipData = !((yyvsp[0].boolean));
 					(yyval.node) = (Node *) ctas;
 				}
-#line 37481 "gram.c"
+#line 37510 "gram.c"
     break;
 
   case 633: /* CreateMatViewStmt: CREATE OptNoLog MATERIALIZED VIEW IF_P NOT EXISTS create_mv_target AS SelectStmt opt_with_data  */
@@ -37495,7 +37524,7 @@ yyreduce:
 					(yyvsp[-3].into)->skipData = !((yyvsp[0].boolean));
 					(yyval.node) = (Node *) ctas;
 				}
-#line 37499 "gram.c"
+#line 37528 "gram.c"
     break;
 
   case 634: /* create_mv_target: qualified_name opt_column_list table_access_method_clause opt_reloptions OptTableSpace  */
@@ -37511,19 +37540,19 @@ yyreduce:
 					(yyval.into)->viewQuery = NULL;		/* filled at analysis time */
 					(yyval.into)->skipData = false;		/* might get changed later */
 				}
-#line 37515 "gram.c"
+#line 37544 "gram.c"
     break;
 
   case 635: /* OptNoLog: UNLOGGED  */
 #line 4993 "gram.y"
                                                                 { (yyval.ival) = RELPERSISTENCE_UNLOGGED; }
-#line 37521 "gram.c"
+#line 37550 "gram.c"
     break;
 
   case 636: /* OptNoLog: %empty  */
 #line 4994 "gram.y"
                                                                         { (yyval.ival) = RELPERSISTENCE_PERMANENT; }
-#line 37527 "gram.c"
+#line 37556 "gram.c"
     break;
 
   case 637: /* RefreshMatViewStmt: REFRESH MATERIALIZED VIEW opt_concurrently qualified_name opt_with_data  */
@@ -37536,7 +37565,7 @@ yyreduce:
 					n->skipData = !((yyvsp[0].boolean));
 					(yyval.node) = (Node *) n;
 				}
-#line 37540 "gram.c"
+#line 37569 "gram.c"
     break;
 
   case 638: /* CreateSeqStmt: CREATE OptTemp SEQUENCE qualified_name OptSeqOptList  */
@@ -37551,7 +37580,7 @@ yyreduce:
 					n->if_not_exists = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 37555 "gram.c"
+#line 37584 "gram.c"
     break;
 
   case 639: /* CreateSeqStmt: CREATE OptTemp SEQUENCE IF_P NOT EXISTS qualified_name OptSeqOptList  */
@@ -37566,7 +37595,7 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 37570 "gram.c"
+#line 37599 "gram.c"
     break;
 
   case 640: /* AlterSeqStmt: ALTER SEQUENCE qualified_name SeqOptList  */
@@ -37579,7 +37608,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 37583 "gram.c"
+#line 37612 "gram.c"
     break;
 
   case 641: /* AlterSeqStmt: ALTER SEQUENCE IF_P EXISTS qualified_name SeqOptList  */
@@ -37592,43 +37621,43 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 37596 "gram.c"
+#line 37625 "gram.c"
     break;
 
   case 642: /* OptSeqOptList: SeqOptList  */
 #line 5073 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 37602 "gram.c"
+#line 37631 "gram.c"
     break;
 
   case 643: /* OptSeqOptList: %empty  */
 #line 5074 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 37608 "gram.c"
+#line 37637 "gram.c"
     break;
 
   case 644: /* OptParenthesizedSeqOptList: '(' SeqOptList ')'  */
 #line 5077 "gram.y"
                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 37614 "gram.c"
+#line 37643 "gram.c"
     break;
 
   case 645: /* OptParenthesizedSeqOptList: %empty  */
 #line 5078 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 37620 "gram.c"
+#line 37649 "gram.c"
     break;
 
   case 646: /* SeqOptList: SeqOptElem  */
 #line 5081 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 37626 "gram.c"
+#line 37655 "gram.c"
     break;
 
   case 647: /* SeqOptList: SeqOptList SeqOptElem  */
 #line 5082 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 37632 "gram.c"
+#line 37661 "gram.c"
     break;
 
   case 648: /* SeqOptElem: AS SimpleTypename  */
@@ -37636,7 +37665,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("as", (Node *) (yyvsp[0].typnam), (yylsp[-1]));
 				}
-#line 37640 "gram.c"
+#line 37669 "gram.c"
     break;
 
   case 649: /* SeqOptElem: CACHE NumericOnly  */
@@ -37644,7 +37673,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("cache", (Node *) (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 37648 "gram.c"
+#line 37677 "gram.c"
     break;
 
   case 650: /* SeqOptElem: CYCLE  */
@@ -37652,7 +37681,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("cycle", (Node *) makeBoolean(true), (yylsp[0]));
 				}
-#line 37656 "gram.c"
+#line 37685 "gram.c"
     break;
 
   case 651: /* SeqOptElem: NO CYCLE  */
@@ -37660,7 +37689,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("cycle", (Node *) makeBoolean(false), (yylsp[-1]));
 				}
-#line 37664 "gram.c"
+#line 37693 "gram.c"
     break;
 
   case 652: /* SeqOptElem: INCREMENT opt_by NumericOnly  */
@@ -37668,7 +37697,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("increment", (Node *) (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 37672 "gram.c"
+#line 37701 "gram.c"
     break;
 
   case 653: /* SeqOptElem: LOGGED  */
@@ -37676,7 +37705,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("logged", NULL, (yylsp[0]));
 				}
-#line 37680 "gram.c"
+#line 37709 "gram.c"
     break;
 
   case 654: /* SeqOptElem: MAXVALUE NumericOnly  */
@@ -37684,7 +37713,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("maxvalue", (Node *) (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 37688 "gram.c"
+#line 37717 "gram.c"
     break;
 
   case 655: /* SeqOptElem: MINVALUE NumericOnly  */
@@ -37692,7 +37721,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("minvalue", (Node *) (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 37696 "gram.c"
+#line 37725 "gram.c"
     break;
 
   case 656: /* SeqOptElem: NO MAXVALUE  */
@@ -37700,7 +37729,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("maxvalue", NULL, (yylsp[-1]));
 				}
-#line 37704 "gram.c"
+#line 37733 "gram.c"
     break;
 
   case 657: /* SeqOptElem: NO MINVALUE  */
@@ -37708,7 +37737,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("minvalue", NULL, (yylsp[-1]));
 				}
-#line 37712 "gram.c"
+#line 37741 "gram.c"
     break;
 
   case 658: /* SeqOptElem: OWNED BY any_name  */
@@ -37716,7 +37745,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("owned_by", (Node *) (yyvsp[0].list), (yylsp[-2]));
 				}
-#line 37720 "gram.c"
+#line 37749 "gram.c"
     break;
 
   case 659: /* SeqOptElem: SEQUENCE NAME_P any_name  */
@@ -37724,7 +37753,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("sequence_name", (Node *) (yyvsp[0].list), (yylsp[-2]));
 				}
-#line 37728 "gram.c"
+#line 37757 "gram.c"
     break;
 
   case 660: /* SeqOptElem: START opt_with NumericOnly  */
@@ -37732,7 +37761,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("start", (Node *) (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 37736 "gram.c"
+#line 37765 "gram.c"
     break;
 
   case 661: /* SeqOptElem: RESTART  */
@@ -37740,7 +37769,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("restart", NULL, (yylsp[0]));
 				}
-#line 37744 "gram.c"
+#line 37773 "gram.c"
     break;
 
   case 662: /* SeqOptElem: RESTART opt_with NumericOnly  */
@@ -37748,7 +37777,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("restart", (Node *) (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 37752 "gram.c"
+#line 37781 "gram.c"
     break;
 
   case 663: /* SeqOptElem: UNLOGGED  */
@@ -37756,19 +37785,19 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("unlogged", NULL, (yylsp[0]));
 				}
-#line 37760 "gram.c"
+#line 37789 "gram.c"
     break;
 
   case 666: /* NumericOnly: FCONST  */
 #line 5156 "gram.y"
                                                                                         { (yyval.node) = (Node *) makeFloat((yyvsp[0].str)); }
-#line 37766 "gram.c"
+#line 37795 "gram.c"
     break;
 
   case 667: /* NumericOnly: '+' FCONST  */
 #line 5157 "gram.y"
                                                                                 { (yyval.node) = (Node *) makeFloat((yyvsp[0].str)); }
-#line 37772 "gram.c"
+#line 37801 "gram.c"
     break;
 
   case 668: /* NumericOnly: '-' FCONST  */
@@ -37779,25 +37808,25 @@ yyreduce:
 					doNegateFloat(f);
 					(yyval.node) = (Node *) f;
 				}
-#line 37783 "gram.c"
+#line 37812 "gram.c"
     break;
 
   case 669: /* NumericOnly: SignedIconst  */
 #line 5165 "gram.y"
                                                                                 { (yyval.node) = (Node *) makeInteger((yyvsp[0].ival)); }
-#line 37789 "gram.c"
+#line 37818 "gram.c"
     break;
 
   case 670: /* NumericOnly_list: NumericOnly  */
 #line 5168 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 37795 "gram.c"
+#line 37824 "gram.c"
     break;
 
   case 671: /* NumericOnly_list: NumericOnly_list ',' NumericOnly  */
 #line 5169 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 37801 "gram.c"
+#line 37830 "gram.c"
     break;
 
   case 672: /* CreatePLangStmt: CREATE opt_or_replace opt_trusted opt_procedural LANGUAGE name  */
@@ -37817,7 +37846,7 @@ yyreduce:
 				n->options = NIL;
 				(yyval.node) = (Node *) n;
 			}
-#line 37821 "gram.c"
+#line 37850 "gram.c"
     break;
 
   case 673: /* CreatePLangStmt: CREATE opt_or_replace opt_trusted opt_procedural LANGUAGE name HANDLER handler_name opt_inline_handler opt_validator  */
@@ -37833,67 +37862,67 @@ yyreduce:
 				n->pltrusted = (yyvsp[-7].boolean);
 				(yyval.node) = (Node *) n;
 			}
-#line 37837 "gram.c"
+#line 37866 "gram.c"
     break;
 
   case 674: /* opt_trusted: TRUSTED  */
 #line 5213 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 37843 "gram.c"
+#line 37872 "gram.c"
     break;
 
   case 675: /* opt_trusted: %empty  */
 #line 5214 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 37849 "gram.c"
+#line 37878 "gram.c"
     break;
 
   case 676: /* handler_name: name  */
 #line 5222 "gram.y"
                                                                         { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 37855 "gram.c"
+#line 37884 "gram.c"
     break;
 
   case 677: /* handler_name: name attrs  */
 #line 5223 "gram.y"
                                                                 { (yyval.list) = lcons(makeString((yyvsp[-1].str)), (yyvsp[0].list)); }
-#line 37861 "gram.c"
+#line 37890 "gram.c"
     break;
 
   case 678: /* opt_inline_handler: INLINE_P handler_name  */
 #line 5227 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 37867 "gram.c"
+#line 37896 "gram.c"
     break;
 
   case 679: /* opt_inline_handler: %empty  */
 #line 5228 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 37873 "gram.c"
+#line 37902 "gram.c"
     break;
 
   case 680: /* validator_clause: VALIDATOR handler_name  */
 #line 5232 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 37879 "gram.c"
+#line 37908 "gram.c"
     break;
 
   case 681: /* validator_clause: NO VALIDATOR  */
 #line 5233 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 37885 "gram.c"
+#line 37914 "gram.c"
     break;
 
   case 682: /* opt_validator: validator_clause  */
 #line 5237 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 37891 "gram.c"
+#line 37920 "gram.c"
     break;
 
   case 683: /* opt_validator: %empty  */
 #line 5238 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 37897 "gram.c"
+#line 37926 "gram.c"
     break;
 
   case 686: /* CreateTableSpaceStmt: CREATE TABLESPACE name OptTableSpaceOwner LOCATION Sconst opt_reloptions  */
@@ -37907,19 +37936,19 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 37911 "gram.c"
+#line 37940 "gram.c"
     break;
 
   case 687: /* OptTableSpaceOwner: OWNER RoleSpec  */
 #line 5265 "gram.y"
                                                 { (yyval.rolespec) = (yyvsp[0].rolespec); }
-#line 37917 "gram.c"
+#line 37946 "gram.c"
     break;
 
   case 688: /* OptTableSpaceOwner: %empty  */
 #line 5266 "gram.y"
                                                                 { (yyval.rolespec) = NULL; }
-#line 37923 "gram.c"
+#line 37952 "gram.c"
     break;
 
   case 689: /* DropTableSpaceStmt: DROP TABLESPACE name  */
@@ -37931,7 +37960,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 37935 "gram.c"
+#line 37964 "gram.c"
     break;
 
   case 690: /* DropTableSpaceStmt: DROP TABLESPACE IF_P EXISTS name  */
@@ -37943,7 +37972,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 37947 "gram.c"
+#line 37976 "gram.c"
     break;
 
   case 691: /* CreateExtensionStmt: CREATE EXTENSION name opt_with create_extension_opt_list  */
@@ -37956,7 +37985,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 37960 "gram.c"
+#line 37989 "gram.c"
     break;
 
   case 692: /* CreateExtensionStmt: CREATE EXTENSION IF_P NOT EXISTS name opt_with create_extension_opt_list  */
@@ -37969,19 +37998,19 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 37973 "gram.c"
+#line 38002 "gram.c"
     break;
 
   case 693: /* create_extension_opt_list: create_extension_opt_list create_extension_opt_item  */
 #line 5327 "gram.y"
                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 37979 "gram.c"
+#line 38008 "gram.c"
     break;
 
   case 694: /* create_extension_opt_list: %empty  */
 #line 5329 "gram.y"
                                 { (yyval.list) = NIL; }
-#line 37985 "gram.c"
+#line 38014 "gram.c"
     break;
 
   case 695: /* create_extension_opt_item: SCHEMA name  */
@@ -37989,7 +38018,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("schema", (Node *) makeString((yyvsp[0].str)), (yylsp[-1]));
 				}
-#line 37993 "gram.c"
+#line 38022 "gram.c"
     break;
 
   case 696: /* create_extension_opt_item: VERSION_P NonReservedWord_or_Sconst  */
@@ -37997,7 +38026,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("new_version", (Node *) makeString((yyvsp[0].str)), (yylsp[-1]));
 				}
-#line 38001 "gram.c"
+#line 38030 "gram.c"
     break;
 
   case 697: /* create_extension_opt_item: FROM NonReservedWord_or_Sconst  */
@@ -38008,7 +38037,7 @@ yyreduce:
 							 errmsg("CREATE EXTENSION ... FROM is no longer supported"),
 							 parser_errposition((yylsp[-1]))));
 				}
-#line 38012 "gram.c"
+#line 38041 "gram.c"
     break;
 
   case 698: /* create_extension_opt_item: CASCADE  */
@@ -38016,7 +38045,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("cascade", (Node *) makeBoolean(true), (yylsp[0]));
 				}
-#line 38020 "gram.c"
+#line 38049 "gram.c"
     break;
 
   case 699: /* AlterExtensionStmt: ALTER EXTENSION name UPDATE alter_extension_opt_list  */
@@ -38028,19 +38057,19 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38032 "gram.c"
+#line 38061 "gram.c"
     break;
 
   case 700: /* alter_extension_opt_list: alter_extension_opt_list alter_extension_opt_item  */
 #line 5372 "gram.y"
                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 38038 "gram.c"
+#line 38067 "gram.c"
     break;
 
   case 701: /* alter_extension_opt_list: %empty  */
 #line 5374 "gram.y"
                                 { (yyval.list) = NIL; }
-#line 38044 "gram.c"
+#line 38073 "gram.c"
     break;
 
   case 702: /* alter_extension_opt_item: TO NonReservedWord_or_Sconst  */
@@ -38048,7 +38077,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("new_version", (Node *) makeString((yyvsp[0].str)), (yylsp[-1]));
 				}
-#line 38052 "gram.c"
+#line 38081 "gram.c"
     break;
 
   case 703: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop object_type_name name  */
@@ -38062,7 +38091,7 @@ yyreduce:
 					n->object = (Node *) makeString((yyvsp[0].str));
 					(yyval.node) = (Node *) n;
 				}
-#line 38066 "gram.c"
+#line 38095 "gram.c"
     break;
 
   case 704: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop object_type_any_name any_name  */
@@ -38076,7 +38105,7 @@ yyreduce:
 					n->object = (Node *) (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38080 "gram.c"
+#line 38109 "gram.c"
     break;
 
   case 705: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop AGGREGATE aggregate_with_argtypes  */
@@ -38090,7 +38119,7 @@ yyreduce:
 					n->object = (Node *) (yyvsp[0].objwithargs);
 					(yyval.node) = (Node *) n;
 				}
-#line 38094 "gram.c"
+#line 38123 "gram.c"
     break;
 
   case 706: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop CAST '(' Typename AS Typename ')'  */
@@ -38104,7 +38133,7 @@ yyreduce:
 					n->object = (Node *) list_make2((yyvsp[-3].typnam), (yyvsp[-1].typnam));
 					(yyval.node) = (Node *) n;
 				}
-#line 38108 "gram.c"
+#line 38137 "gram.c"
     break;
 
   case 707: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop DOMAIN_P Typename  */
@@ -38118,7 +38147,7 @@ yyreduce:
 					n->object = (Node *) (yyvsp[0].typnam);
 					(yyval.node) = (Node *) n;
 				}
-#line 38122 "gram.c"
+#line 38151 "gram.c"
     break;
 
   case 708: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop FUNCTION function_with_argtypes  */
@@ -38132,7 +38161,7 @@ yyreduce:
 					n->object = (Node *) (yyvsp[0].objwithargs);
 					(yyval.node) = (Node *) n;
 				}
-#line 38136 "gram.c"
+#line 38165 "gram.c"
     break;
 
   case 709: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop OPERATOR operator_with_argtypes  */
@@ -38146,7 +38175,7 @@ yyreduce:
 					n->object = (Node *) (yyvsp[0].objwithargs);
 					(yyval.node) = (Node *) n;
 				}
-#line 38150 "gram.c"
+#line 38179 "gram.c"
     break;
 
   case 710: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop OPERATOR CLASS any_name USING name  */
@@ -38160,7 +38189,7 @@ yyreduce:
 					n->object = (Node *) lcons(makeString((yyvsp[0].str)), (yyvsp[-2].list));
 					(yyval.node) = (Node *) n;
 				}
-#line 38164 "gram.c"
+#line 38193 "gram.c"
     break;
 
   case 711: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop OPERATOR FAMILY any_name USING name  */
@@ -38174,7 +38203,7 @@ yyreduce:
 					n->object = (Node *) lcons(makeString((yyvsp[0].str)), (yyvsp[-2].list));
 					(yyval.node) = (Node *) n;
 				}
-#line 38178 "gram.c"
+#line 38207 "gram.c"
     break;
 
   case 712: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop PROCEDURE function_with_argtypes  */
@@ -38188,7 +38217,7 @@ yyreduce:
 					n->object = (Node *) (yyvsp[0].objwithargs);
 					(yyval.node) = (Node *) n;
 				}
-#line 38192 "gram.c"
+#line 38221 "gram.c"
     break;
 
   case 713: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop ROUTINE function_with_argtypes  */
@@ -38202,7 +38231,7 @@ yyreduce:
 					n->object = (Node *) (yyvsp[0].objwithargs);
 					(yyval.node) = (Node *) n;
 				}
-#line 38206 "gram.c"
+#line 38235 "gram.c"
     break;
 
   case 714: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop TRANSFORM FOR Typename LANGUAGE name  */
@@ -38216,7 +38245,7 @@ yyreduce:
 					n->object = (Node *) list_make2((yyvsp[-2].typnam), makeString((yyvsp[0].str)));
 					(yyval.node) = (Node *) n;
 				}
-#line 38220 "gram.c"
+#line 38249 "gram.c"
     break;
 
   case 715: /* AlterExtensionContentsStmt: ALTER EXTENSION name add_drop TYPE_P Typename  */
@@ -38230,7 +38259,7 @@ yyreduce:
 					n->object = (Node *) (yyvsp[0].typnam);
 					(yyval.node) = (Node *) n;
 				}
-#line 38234 "gram.c"
+#line 38263 "gram.c"
     break;
 
   case 716: /* CreateFdwStmt: CREATE FOREIGN DATA_P WRAPPER name opt_fdw_options create_generic_options  */
@@ -38243,55 +38272,55 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38247 "gram.c"
+#line 38276 "gram.c"
     break;
 
   case 717: /* fdw_option: HANDLER handler_name  */
 #line 5542 "gram.y"
                                                                         { (yyval.defelt) = makeDefElem("handler", (Node *) (yyvsp[0].list), (yylsp[-1])); }
-#line 38253 "gram.c"
+#line 38282 "gram.c"
     break;
 
   case 718: /* fdw_option: NO HANDLER  */
 #line 5543 "gram.y"
                                                                                 { (yyval.defelt) = makeDefElem("handler", NULL, (yylsp[-1])); }
-#line 38259 "gram.c"
+#line 38288 "gram.c"
     break;
 
   case 719: /* fdw_option: VALIDATOR handler_name  */
 #line 5544 "gram.y"
                                                                         { (yyval.defelt) = makeDefElem("validator", (Node *) (yyvsp[0].list), (yylsp[-1])); }
-#line 38265 "gram.c"
+#line 38294 "gram.c"
     break;
 
   case 720: /* fdw_option: NO VALIDATOR  */
 #line 5545 "gram.y"
                                                                                 { (yyval.defelt) = makeDefElem("validator", NULL, (yylsp[-1])); }
-#line 38271 "gram.c"
+#line 38300 "gram.c"
     break;
 
   case 721: /* fdw_options: fdw_option  */
 #line 5549 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 38277 "gram.c"
+#line 38306 "gram.c"
     break;
 
   case 722: /* fdw_options: fdw_options fdw_option  */
 #line 5550 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 38283 "gram.c"
+#line 38312 "gram.c"
     break;
 
   case 723: /* opt_fdw_options: fdw_options  */
 #line 5554 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 38289 "gram.c"
+#line 38318 "gram.c"
     break;
 
   case 724: /* opt_fdw_options: %empty  */
 #line 5555 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 38295 "gram.c"
+#line 38324 "gram.c"
     break;
 
   case 725: /* AlterFdwStmt: ALTER FOREIGN DATA_P WRAPPER name opt_fdw_options alter_generic_options  */
@@ -38304,7 +38333,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38308 "gram.c"
+#line 38337 "gram.c"
     break;
 
   case 726: /* AlterFdwStmt: ALTER FOREIGN DATA_P WRAPPER name fdw_options  */
@@ -38317,19 +38346,19 @@ yyreduce:
 					n->options = NIL;
 					(yyval.node) = (Node *) n;
 				}
-#line 38321 "gram.c"
+#line 38350 "gram.c"
     break;
 
   case 727: /* create_generic_options: OPTIONS '(' generic_option_list ')'  */
 #line 5587 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 38327 "gram.c"
+#line 38356 "gram.c"
     break;
 
   case 728: /* create_generic_options: %empty  */
 #line 5588 "gram.y"
                                                                                                         { (yyval.list) = NIL; }
-#line 38333 "gram.c"
+#line 38362 "gram.c"
     break;
 
   case 729: /* generic_option_list: generic_option_elem  */
@@ -38337,7 +38366,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].defelt));
 				}
-#line 38341 "gram.c"
+#line 38370 "gram.c"
     break;
 
   case 730: /* generic_option_list: generic_option_list ',' generic_option_elem  */
@@ -38345,13 +38374,13 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt));
 				}
-#line 38349 "gram.c"
+#line 38378 "gram.c"
     break;
 
   case 731: /* alter_generic_options: OPTIONS '(' alter_generic_option_list ')'  */
 #line 5604 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 38355 "gram.c"
+#line 38384 "gram.c"
     break;
 
   case 732: /* alter_generic_option_list: alter_generic_option_elem  */
@@ -38359,7 +38388,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].defelt));
 				}
-#line 38363 "gram.c"
+#line 38392 "gram.c"
     break;
 
   case 733: /* alter_generic_option_list: alter_generic_option_list ',' alter_generic_option_elem  */
@@ -38367,7 +38396,7 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt));
 				}
-#line 38371 "gram.c"
+#line 38400 "gram.c"
     break;
 
   case 734: /* alter_generic_option_elem: generic_option_elem  */
@@ -38375,7 +38404,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = (yyvsp[0].defelt);
 				}
-#line 38379 "gram.c"
+#line 38408 "gram.c"
     break;
 
   case 735: /* alter_generic_option_elem: SET generic_option_elem  */
@@ -38384,7 +38413,7 @@ yyreduce:
 					(yyval.defelt) = (yyvsp[0].defelt);
 					(yyval.defelt)->defaction = DEFELEM_SET;
 				}
-#line 38388 "gram.c"
+#line 38417 "gram.c"
     break;
 
   case 736: /* alter_generic_option_elem: ADD_P generic_option_elem  */
@@ -38393,7 +38422,7 @@ yyreduce:
 					(yyval.defelt) = (yyvsp[0].defelt);
 					(yyval.defelt)->defaction = DEFELEM_ADD;
 				}
-#line 38397 "gram.c"
+#line 38426 "gram.c"
     break;
 
   case 737: /* alter_generic_option_elem: DROP generic_option_name  */
@@ -38401,7 +38430,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElemExtended(NULL, (yyvsp[0].str), NULL, DEFELEM_DROP, (yylsp[0]));
 				}
-#line 38405 "gram.c"
+#line 38434 "gram.c"
     break;
 
   case 738: /* generic_option_elem: generic_option_name generic_option_arg  */
@@ -38409,19 +38438,19 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[-1].str), (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 38413 "gram.c"
+#line 38442 "gram.c"
     break;
 
   case 739: /* generic_option_name: ColLabel  */
 #line 5647 "gram.y"
                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 38419 "gram.c"
+#line 38448 "gram.c"
     break;
 
   case 740: /* generic_option_arg: Sconst  */
 #line 5652 "gram.y"
                                                                 { (yyval.node) = (Node *) makeString((yyvsp[0].str)); }
-#line 38425 "gram.c"
+#line 38454 "gram.c"
     break;
 
   case 741: /* CreateForeignServerStmt: CREATE SERVER name opt_type opt_foreign_server_version FOREIGN DATA_P WRAPPER name create_generic_options  */
@@ -38437,7 +38466,7 @@ yyreduce:
 					n->if_not_exists = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 38441 "gram.c"
+#line 38470 "gram.c"
     break;
 
   case 742: /* CreateForeignServerStmt: CREATE SERVER IF_P NOT EXISTS name opt_type opt_foreign_server_version FOREIGN DATA_P WRAPPER name create_generic_options  */
@@ -38453,43 +38482,43 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 38457 "gram.c"
+#line 38486 "gram.c"
     break;
 
   case 743: /* opt_type: TYPE_P Sconst  */
 #line 5691 "gram.y"
                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 38463 "gram.c"
+#line 38492 "gram.c"
     break;
 
   case 744: /* opt_type: %empty  */
 #line 5692 "gram.y"
                                                                 { (yyval.str) = NULL; }
-#line 38469 "gram.c"
+#line 38498 "gram.c"
     break;
 
   case 745: /* foreign_server_version: VERSION_P Sconst  */
 #line 5697 "gram.y"
                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 38475 "gram.c"
+#line 38504 "gram.c"
     break;
 
   case 746: /* foreign_server_version: VERSION_P NULL_P  */
 #line 5698 "gram.y"
                                                         { (yyval.str) = NULL; }
-#line 38481 "gram.c"
+#line 38510 "gram.c"
     break;
 
   case 747: /* opt_foreign_server_version: foreign_server_version  */
 #line 5702 "gram.y"
                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 38487 "gram.c"
+#line 38516 "gram.c"
     break;
 
   case 748: /* opt_foreign_server_version: %empty  */
 #line 5703 "gram.y"
                                                                 { (yyval.str) = NULL; }
-#line 38493 "gram.c"
+#line 38522 "gram.c"
     break;
 
   case 749: /* AlterForeignServerStmt: ALTER SERVER name foreign_server_version alter_generic_options  */
@@ -38503,7 +38532,7 @@ yyreduce:
 					n->has_version = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 38507 "gram.c"
+#line 38536 "gram.c"
     break;
 
   case 750: /* AlterForeignServerStmt: ALTER SERVER name foreign_server_version  */
@@ -38516,7 +38545,7 @@ yyreduce:
 					n->has_version = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 38520 "gram.c"
+#line 38549 "gram.c"
     break;
 
   case 751: /* AlterForeignServerStmt: ALTER SERVER name alter_generic_options  */
@@ -38528,7 +38557,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38532 "gram.c"
+#line 38561 "gram.c"
     break;
 
   case 752: /* CreateForeignTableStmt: CREATE FOREIGN TABLE qualified_name '(' OptTableElementList ')' OptInherit SERVER name create_generic_options  */
@@ -38551,7 +38580,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38555 "gram.c"
+#line 38584 "gram.c"
     break;
 
   case 753: /* CreateForeignTableStmt: CREATE FOREIGN TABLE IF_P NOT EXISTS qualified_name '(' OptTableElementList ')' OptInherit SERVER name create_generic_options  */
@@ -38574,7 +38603,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38578 "gram.c"
+#line 38607 "gram.c"
     break;
 
   case 754: /* CreateForeignTableStmt: CREATE FOREIGN TABLE qualified_name PARTITION OF qualified_name OptTypedTableElementList PartitionBoundSpec SERVER name create_generic_options  */
@@ -38598,7 +38627,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38602 "gram.c"
+#line 38631 "gram.c"
     break;
 
   case 755: /* CreateForeignTableStmt: CREATE FOREIGN TABLE IF_P NOT EXISTS qualified_name PARTITION OF qualified_name OptTypedTableElementList PartitionBoundSpec SERVER name create_generic_options  */
@@ -38622,7 +38651,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38626 "gram.c"
+#line 38655 "gram.c"
     break;
 
   case 756: /* ImportForeignSchemaStmt: IMPORT_P FOREIGN SCHEMA name import_qualification FROM SERVER name INTO name create_generic_options  */
@@ -38638,19 +38667,19 @@ yyreduce:
 				n->options = (yyvsp[0].list);
 				(yyval.node) = (Node *) n;
 			}
-#line 38642 "gram.c"
+#line 38671 "gram.c"
     break;
 
   case 757: /* import_qualification_type: LIMIT TO  */
 #line 5864 "gram.y"
                                                         { (yyval.ival) = FDW_IMPORT_SCHEMA_LIMIT_TO; }
-#line 38648 "gram.c"
+#line 38677 "gram.c"
     break;
 
   case 758: /* import_qualification_type: EXCEPT  */
 #line 5865 "gram.y"
                                                         { (yyval.ival) = FDW_IMPORT_SCHEMA_EXCEPT; }
-#line 38654 "gram.c"
+#line 38683 "gram.c"
     break;
 
   case 759: /* import_qualification: import_qualification_type '(' relation_expr_list ')'  */
@@ -38662,7 +38691,7 @@ yyreduce:
 				n->table_names = (yyvsp[-1].list);
 				(yyval.importqual) = n;
 			}
-#line 38666 "gram.c"
+#line 38695 "gram.c"
     break;
 
   case 760: /* import_qualification: %empty  */
@@ -38673,7 +38702,7 @@ yyreduce:
 				n->table_names = NIL;
 				(yyval.importqual) = n;
 			}
-#line 38677 "gram.c"
+#line 38706 "gram.c"
     break;
 
   case 761: /* CreateUserMappingStmt: CREATE USER MAPPING FOR auth_ident SERVER name create_generic_options  */
@@ -38687,7 +38716,7 @@ yyreduce:
 					n->if_not_exists = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 38691 "gram.c"
+#line 38720 "gram.c"
     break;
 
   case 762: /* CreateUserMappingStmt: CREATE USER MAPPING IF_P NOT EXISTS FOR auth_ident SERVER name create_generic_options  */
@@ -38701,19 +38730,19 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 38705 "gram.c"
+#line 38734 "gram.c"
     break;
 
   case 763: /* auth_ident: RoleSpec  */
 #line 5916 "gram.y"
                                         { (yyval.rolespec) = (yyvsp[0].rolespec); }
-#line 38711 "gram.c"
+#line 38740 "gram.c"
     break;
 
   case 764: /* auth_ident: USER  */
 #line 5917 "gram.y"
                                                         { (yyval.rolespec) = makeRoleSpec(ROLESPEC_CURRENT_USER, (yylsp[0])); }
-#line 38717 "gram.c"
+#line 38746 "gram.c"
     break;
 
   case 765: /* DropUserMappingStmt: DROP USER MAPPING FOR auth_ident SERVER name  */
@@ -38726,7 +38755,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 38730 "gram.c"
+#line 38759 "gram.c"
     break;
 
   case 766: /* DropUserMappingStmt: DROP USER MAPPING IF_P EXISTS FOR auth_ident SERVER name  */
@@ -38739,7 +38768,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 38743 "gram.c"
+#line 38772 "gram.c"
     break;
 
   case 767: /* AlterUserMappingStmt: ALTER USER MAPPING FOR auth_ident SERVER name alter_generic_options  */
@@ -38752,7 +38781,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 38756 "gram.c"
+#line 38785 "gram.c"
     break;
 
   case 768: /* CreatePolicyStmt: CREATE POLICY name ON qualified_name RowSecurityDefaultPermissive RowSecurityDefaultForCmd RowSecurityDefaultToRole RowSecurityOptionalExpr RowSecurityOptionalWithCheck  */
@@ -38769,7 +38798,7 @@ yyreduce:
 					n->with_check = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 38773 "gram.c"
+#line 38802 "gram.c"
     break;
 
   case 769: /* AlterPolicyStmt: ALTER POLICY name ON qualified_name RowSecurityOptionalToRole RowSecurityOptionalExpr RowSecurityOptionalWithCheck  */
@@ -38784,55 +38813,55 @@ yyreduce:
 					n->with_check = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 38788 "gram.c"
+#line 38817 "gram.c"
     break;
 
   case 770: /* RowSecurityOptionalExpr: USING '(' a_expr ')'  */
 #line 6014 "gram.y"
                                                 { (yyval.node) = (yyvsp[-1].node); }
-#line 38794 "gram.c"
+#line 38823 "gram.c"
     break;
 
   case 771: /* RowSecurityOptionalExpr: %empty  */
 #line 6015 "gram.y"
                                                         { (yyval.node) = NULL; }
-#line 38800 "gram.c"
+#line 38829 "gram.c"
     break;
 
   case 772: /* RowSecurityOptionalWithCheck: WITH CHECK '(' a_expr ')'  */
 #line 6019 "gram.y"
                                                                 { (yyval.node) = (yyvsp[-1].node); }
-#line 38806 "gram.c"
+#line 38835 "gram.c"
     break;
 
   case 773: /* RowSecurityOptionalWithCheck: %empty  */
 #line 6020 "gram.y"
                                                                         { (yyval.node) = NULL; }
-#line 38812 "gram.c"
+#line 38841 "gram.c"
     break;
 
   case 774: /* RowSecurityDefaultToRole: TO role_list  */
 #line 6024 "gram.y"
                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 38818 "gram.c"
+#line 38847 "gram.c"
     break;
 
   case 775: /* RowSecurityDefaultToRole: %empty  */
 #line 6025 "gram.y"
                                                         { (yyval.list) = list_make1(makeRoleSpec(ROLESPEC_PUBLIC, -1)); }
-#line 38824 "gram.c"
+#line 38853 "gram.c"
     break;
 
   case 776: /* RowSecurityOptionalToRole: TO role_list  */
 #line 6029 "gram.y"
                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 38830 "gram.c"
+#line 38859 "gram.c"
     break;
 
   case 777: /* RowSecurityOptionalToRole: %empty  */
 #line 6030 "gram.y"
                                                         { (yyval.list) = NULL; }
-#line 38836 "gram.c"
+#line 38865 "gram.c"
     break;
 
   case 778: /* RowSecurityDefaultPermissive: AS IDENT  */
@@ -38850,55 +38879,55 @@ yyreduce:
 								 parser_errposition((yylsp[0]))));
 
 				}
-#line 38854 "gram.c"
+#line 38883 "gram.c"
     break;
 
   case 779: /* RowSecurityDefaultPermissive: %empty  */
 #line 6048 "gram.y"
                                                         { (yyval.boolean) = true; }
-#line 38860 "gram.c"
+#line 38889 "gram.c"
     break;
 
   case 780: /* RowSecurityDefaultForCmd: FOR row_security_cmd  */
 #line 6052 "gram.y"
                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 38866 "gram.c"
+#line 38895 "gram.c"
     break;
 
   case 781: /* RowSecurityDefaultForCmd: %empty  */
 #line 6053 "gram.y"
                                                         { (yyval.str) = "all"; }
-#line 38872 "gram.c"
+#line 38901 "gram.c"
     break;
 
   case 782: /* row_security_cmd: ALL  */
 #line 6057 "gram.y"
                                                         { (yyval.str) = "all"; }
-#line 38878 "gram.c"
+#line 38907 "gram.c"
     break;
 
   case 783: /* row_security_cmd: SELECT  */
 #line 6058 "gram.y"
                                                 { (yyval.str) = "select"; }
-#line 38884 "gram.c"
+#line 38913 "gram.c"
     break;
 
   case 784: /* row_security_cmd: INSERT  */
 #line 6059 "gram.y"
                                                 { (yyval.str) = "insert"; }
-#line 38890 "gram.c"
+#line 38919 "gram.c"
     break;
 
   case 785: /* row_security_cmd: UPDATE  */
 #line 6060 "gram.y"
                                                 { (yyval.str) = "update"; }
-#line 38896 "gram.c"
+#line 38925 "gram.c"
     break;
 
   case 786: /* row_security_cmd: DELETE_P  */
 #line 6061 "gram.y"
                                                 { (yyval.str) = "delete"; }
-#line 38902 "gram.c"
+#line 38931 "gram.c"
     break;
 
   case 787: /* CreateAmStmt: CREATE ACCESS METHOD name TYPE_P am_type HANDLER handler_name  */
@@ -38911,19 +38940,19 @@ yyreduce:
 					n->amtype = (yyvsp[-2].chr);
 					(yyval.node) = (Node *) n;
 				}
-#line 38915 "gram.c"
+#line 38944 "gram.c"
     break;
 
   case 788: /* am_type: INDEX  */
 #line 6083 "gram.y"
                                                 { (yyval.chr) = AMTYPE_INDEX; }
-#line 38921 "gram.c"
+#line 38950 "gram.c"
     break;
 
   case 789: /* am_type: TABLE  */
 #line 6084 "gram.y"
                                                 { (yyval.chr) = AMTYPE_TABLE; }
-#line 38927 "gram.c"
+#line 38956 "gram.c"
     break;
 
   case 790: /* CreateTrigStmt: CREATE opt_or_replace TRIGGER name TriggerActionTime TriggerEvents ON qualified_name TriggerReferencing TriggerForSpec TriggerWhen EXECUTE FUNCTION_or_PROCEDURE func_name '(' TriggerFuncArgs ')'  */
@@ -38948,7 +38977,7 @@ yyreduce:
 					n->constrrel = NULL;
 					(yyval.node) = (Node *) n;
 				}
-#line 38952 "gram.c"
+#line 38981 "gram.c"
     break;
 
   case 791: /* CreateTrigStmt: CREATE opt_or_replace CONSTRAINT TRIGGER name AFTER TriggerEvents ON qualified_name OptConstrFromTable ConstraintAttributeSpec FOR EACH ROW TriggerWhen EXECUTE FUNCTION_or_PROCEDURE func_name '(' TriggerFuncArgs ')'  */
@@ -38979,31 +39008,31 @@ yyreduce:
 					n->constrrel = (yyvsp[-11].range);
 					(yyval.node) = (Node *) n;
 				}
-#line 38983 "gram.c"
+#line 39012 "gram.c"
     break;
 
   case 792: /* TriggerActionTime: BEFORE  */
 #line 6151 "gram.y"
                                                                                         { (yyval.ival) = TRIGGER_TYPE_BEFORE; }
-#line 38989 "gram.c"
+#line 39018 "gram.c"
     break;
 
   case 793: /* TriggerActionTime: AFTER  */
 #line 6152 "gram.y"
                                                                                         { (yyval.ival) = TRIGGER_TYPE_AFTER; }
-#line 38995 "gram.c"
+#line 39024 "gram.c"
     break;
 
   case 794: /* TriggerActionTime: INSTEAD OF  */
 #line 6153 "gram.y"
                                                                                 { (yyval.ival) = TRIGGER_TYPE_INSTEAD; }
-#line 39001 "gram.c"
+#line 39030 "gram.c"
     break;
 
   case 795: /* TriggerEvents: TriggerOneEvent  */
 #line 6158 "gram.y"
                                 { (yyval.list) = (yyvsp[0].list); }
-#line 39007 "gram.c"
+#line 39036 "gram.c"
     break;
 
   case 796: /* TriggerEvents: TriggerEvents OR TriggerOneEvent  */
@@ -39026,61 +39055,61 @@ yyreduce:
 					(yyval.list) = list_make2(makeInteger(events1 | events2),
 									list_concat(columns1, columns2));
 				}
-#line 39030 "gram.c"
+#line 39059 "gram.c"
     break;
 
   case 797: /* TriggerOneEvent: INSERT  */
 #line 6182 "gram.y"
                                 { (yyval.list) = list_make2(makeInteger(TRIGGER_TYPE_INSERT), NIL); }
-#line 39036 "gram.c"
+#line 39065 "gram.c"
     break;
 
   case 798: /* TriggerOneEvent: DELETE_P  */
 #line 6184 "gram.y"
                                 { (yyval.list) = list_make2(makeInteger(TRIGGER_TYPE_DELETE), NIL); }
-#line 39042 "gram.c"
+#line 39071 "gram.c"
     break;
 
   case 799: /* TriggerOneEvent: UPDATE  */
 #line 6186 "gram.y"
                                 { (yyval.list) = list_make2(makeInteger(TRIGGER_TYPE_UPDATE), NIL); }
-#line 39048 "gram.c"
+#line 39077 "gram.c"
     break;
 
   case 800: /* TriggerOneEvent: UPDATE OF columnList  */
 #line 6188 "gram.y"
                                 { (yyval.list) = list_make2(makeInteger(TRIGGER_TYPE_UPDATE), (yyvsp[0].list)); }
-#line 39054 "gram.c"
+#line 39083 "gram.c"
     break;
 
   case 801: /* TriggerOneEvent: TRUNCATE  */
 #line 6190 "gram.y"
                                 { (yyval.list) = list_make2(makeInteger(TRIGGER_TYPE_TRUNCATE), NIL); }
-#line 39060 "gram.c"
+#line 39089 "gram.c"
     break;
 
   case 802: /* TriggerReferencing: REFERENCING TriggerTransitions  */
 #line 6194 "gram.y"
                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 39066 "gram.c"
+#line 39095 "gram.c"
     break;
 
   case 803: /* TriggerReferencing: %empty  */
 #line 6195 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 39072 "gram.c"
+#line 39101 "gram.c"
     break;
 
   case 804: /* TriggerTransitions: TriggerTransition  */
 #line 6199 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 39078 "gram.c"
+#line 39107 "gram.c"
     break;
 
   case 805: /* TriggerTransitions: TriggerTransitions TriggerTransition  */
 #line 6200 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].node)); }
-#line 39084 "gram.c"
+#line 39113 "gram.c"
     break;
 
   case 806: /* TriggerTransition: TransitionOldOrNew TransitionRowOrTable opt_as TransitionRelName  */
@@ -39093,37 +39122,37 @@ yyreduce:
 					n->isTable = (yyvsp[-2].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 39097 "gram.c"
+#line 39126 "gram.c"
     break;
 
   case 807: /* TransitionOldOrNew: NEW  */
 #line 6216 "gram.y"
                                                                                                         { (yyval.boolean) = true; }
-#line 39103 "gram.c"
+#line 39132 "gram.c"
     break;
 
   case 808: /* TransitionOldOrNew: OLD  */
 #line 6217 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 39109 "gram.c"
+#line 39138 "gram.c"
     break;
 
   case 809: /* TransitionRowOrTable: TABLE  */
 #line 6221 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 39115 "gram.c"
+#line 39144 "gram.c"
     break;
 
   case 810: /* TransitionRowOrTable: ROW  */
 #line 6230 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 39121 "gram.c"
+#line 39150 "gram.c"
     break;
 
   case 811: /* TransitionRelName: ColId  */
 #line 6234 "gram.y"
                                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 39127 "gram.c"
+#line 39156 "gram.c"
     break;
 
   case 812: /* TriggerForSpec: FOR TriggerForOptEach TriggerForType  */
@@ -39131,7 +39160,7 @@ yyreduce:
                                 {
 					(yyval.boolean) = (yyvsp[0].boolean);
 				}
-#line 39135 "gram.c"
+#line 39164 "gram.c"
     break;
 
   case 813: /* TriggerForSpec: %empty  */
@@ -39143,49 +39172,49 @@ yyreduce:
 					 */
 					(yyval.boolean) = false;
 				}
-#line 39147 "gram.c"
+#line 39176 "gram.c"
     break;
 
   case 816: /* TriggerForType: ROW  */
 #line 6258 "gram.y"
                                                                                                         { (yyval.boolean) = true; }
-#line 39153 "gram.c"
+#line 39182 "gram.c"
     break;
 
   case 817: /* TriggerForType: STATEMENT  */
 #line 6259 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 39159 "gram.c"
+#line 39188 "gram.c"
     break;
 
   case 818: /* TriggerWhen: WHEN '(' a_expr ')'  */
 #line 6263 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[-1].node); }
-#line 39165 "gram.c"
+#line 39194 "gram.c"
     break;
 
   case 819: /* TriggerWhen: %empty  */
 #line 6264 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 39171 "gram.c"
+#line 39200 "gram.c"
     break;
 
   case 822: /* TriggerFuncArgs: TriggerFuncArg  */
 #line 6273 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 39177 "gram.c"
+#line 39206 "gram.c"
     break;
 
   case 823: /* TriggerFuncArgs: TriggerFuncArgs ',' TriggerFuncArg  */
 #line 6274 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 39183 "gram.c"
+#line 39212 "gram.c"
     break;
 
   case 824: /* TriggerFuncArgs: %empty  */
 #line 6275 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 39189 "gram.c"
+#line 39218 "gram.c"
     break;
 
   case 825: /* TriggerFuncArg: Iconst  */
@@ -39193,43 +39222,43 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeString(psprintf("%d", (yyvsp[0].ival)));
 				}
-#line 39197 "gram.c"
+#line 39226 "gram.c"
     break;
 
   case 826: /* TriggerFuncArg: FCONST  */
 #line 6283 "gram.y"
                                                                                                 { (yyval.node) = (Node *) makeString((yyvsp[0].str)); }
-#line 39203 "gram.c"
+#line 39232 "gram.c"
     break;
 
   case 827: /* TriggerFuncArg: Sconst  */
 #line 6284 "gram.y"
                                                                                                 { (yyval.node) = (Node *) makeString((yyvsp[0].str)); }
-#line 39209 "gram.c"
+#line 39238 "gram.c"
     break;
 
   case 828: /* TriggerFuncArg: ColLabel  */
 #line 6285 "gram.y"
                                                                                                 { (yyval.node) = (Node *) makeString((yyvsp[0].str)); }
-#line 39215 "gram.c"
+#line 39244 "gram.c"
     break;
 
   case 829: /* OptConstrFromTable: FROM qualified_name  */
 #line 6289 "gram.y"
                                                                                         { (yyval.range) = (yyvsp[0].range); }
-#line 39221 "gram.c"
+#line 39250 "gram.c"
     break;
 
   case 830: /* OptConstrFromTable: %empty  */
 #line 6290 "gram.y"
                                                                                                 { (yyval.range) = NULL; }
-#line 39227 "gram.c"
+#line 39256 "gram.c"
     break;
 
   case 831: /* ConstraintAttributeSpec: %empty  */
 #line 6295 "gram.y"
                                 { (yyval.ival) = 0; }
-#line 39233 "gram.c"
+#line 39262 "gram.c"
     break;
 
   case 832: /* ConstraintAttributeSpec: ConstraintAttributeSpec ConstraintAttributeElem  */
@@ -39258,55 +39287,55 @@ yyreduce:
 								 parser_errposition((yylsp[0]))));
 					(yyval.ival) = newspec;
 				}
-#line 39262 "gram.c"
+#line 39291 "gram.c"
     break;
 
   case 833: /* ConstraintAttributeElem: NOT DEFERRABLE  */
 #line 6324 "gram.y"
                                                                         { (yyval.ival) = CAS_NOT_DEFERRABLE; }
-#line 39268 "gram.c"
+#line 39297 "gram.c"
     break;
 
   case 834: /* ConstraintAttributeElem: DEFERRABLE  */
 #line 6325 "gram.y"
                                                                         { (yyval.ival) = CAS_DEFERRABLE; }
-#line 39274 "gram.c"
+#line 39303 "gram.c"
     break;
 
   case 835: /* ConstraintAttributeElem: INITIALLY IMMEDIATE  */
 #line 6326 "gram.y"
                                                                 { (yyval.ival) = CAS_INITIALLY_IMMEDIATE; }
-#line 39280 "gram.c"
+#line 39309 "gram.c"
     break;
 
   case 836: /* ConstraintAttributeElem: INITIALLY DEFERRED  */
 #line 6327 "gram.y"
                                                                 { (yyval.ival) = CAS_INITIALLY_DEFERRED; }
-#line 39286 "gram.c"
+#line 39315 "gram.c"
     break;
 
   case 837: /* ConstraintAttributeElem: NOT VALID  */
 #line 6328 "gram.y"
                                                                                 { (yyval.ival) = CAS_NOT_VALID; }
-#line 39292 "gram.c"
+#line 39321 "gram.c"
     break;
 
   case 838: /* ConstraintAttributeElem: NO INHERIT  */
 #line 6329 "gram.y"
                                                                         { (yyval.ival) = CAS_NO_INHERIT; }
-#line 39298 "gram.c"
+#line 39327 "gram.c"
     break;
 
   case 839: /* ConstraintAttributeElem: NOT ENFORCED  */
 #line 6330 "gram.y"
                                                                         { (yyval.ival) = CAS_NOT_ENFORCED; }
-#line 39304 "gram.c"
+#line 39333 "gram.c"
     break;
 
   case 840: /* ConstraintAttributeElem: ENFORCED  */
 #line 6331 "gram.y"
                                                                                 { (yyval.ival) = CAS_ENFORCED; }
-#line 39310 "gram.c"
+#line 39339 "gram.c"
     break;
 
   case 841: /* CreateEventTrigStmt: CREATE EVENT TRIGGER name ON ColLabel EXECUTE FUNCTION_or_PROCEDURE func_name '(' ')'  */
@@ -39320,7 +39349,7 @@ yyreduce:
 					n->funcname = (yyvsp[-2].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39324 "gram.c"
+#line 39353 "gram.c"
     break;
 
   case 842: /* CreateEventTrigStmt: CREATE EVENT TRIGGER name ON ColLabel WHEN event_trigger_when_list EXECUTE FUNCTION_or_PROCEDURE func_name '(' ')'  */
@@ -39334,37 +39363,37 @@ yyreduce:
 					n->funcname = (yyvsp[-2].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39338 "gram.c"
+#line 39367 "gram.c"
     break;
 
   case 843: /* event_trigger_when_list: event_trigger_when_item  */
 #line 6371 "gram.y"
                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 39344 "gram.c"
+#line 39373 "gram.c"
     break;
 
   case 844: /* event_trigger_when_list: event_trigger_when_list AND event_trigger_when_item  */
 #line 6373 "gram.y"
                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt)); }
-#line 39350 "gram.c"
+#line 39379 "gram.c"
     break;
 
   case 845: /* event_trigger_when_item: ColId IN_P '(' event_trigger_value_list ')'  */
 #line 6378 "gram.y"
                         { (yyval.defelt) = makeDefElem((yyvsp[-4].str), (Node *) (yyvsp[-1].list), (yylsp[-4])); }
-#line 39356 "gram.c"
+#line 39385 "gram.c"
     break;
 
   case 846: /* event_trigger_value_list: SCONST  */
 #line 6383 "gram.y"
                         { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 39362 "gram.c"
+#line 39391 "gram.c"
     break;
 
   case 847: /* event_trigger_value_list: event_trigger_value_list ',' SCONST  */
 #line 6385 "gram.y"
                         { (yyval.list) = lappend((yyvsp[-2].list), makeString((yyvsp[0].str))); }
-#line 39368 "gram.c"
+#line 39397 "gram.c"
     break;
 
   case 848: /* AlterEventTrigStmt: ALTER EVENT TRIGGER name enable_trigger  */
@@ -39376,31 +39405,31 @@ yyreduce:
 					n->tgenabled = (yyvsp[0].chr);
 					(yyval.node) = (Node *) n;
 				}
-#line 39380 "gram.c"
+#line 39409 "gram.c"
     break;
 
   case 849: /* enable_trigger: ENABLE_P  */
 #line 6400 "gram.y"
                                                                         { (yyval.chr) = TRIGGER_FIRES_ON_ORIGIN; }
-#line 39386 "gram.c"
+#line 39415 "gram.c"
     break;
 
   case 850: /* enable_trigger: ENABLE_P REPLICA  */
 #line 6401 "gram.y"
                                                                 { (yyval.chr) = TRIGGER_FIRES_ON_REPLICA; }
-#line 39392 "gram.c"
+#line 39421 "gram.c"
     break;
 
   case 851: /* enable_trigger: ENABLE_P ALWAYS  */
 #line 6402 "gram.y"
                                                                 { (yyval.chr) = TRIGGER_FIRES_ALWAYS; }
-#line 39398 "gram.c"
+#line 39427 "gram.c"
     break;
 
   case 852: /* enable_trigger: DISABLE_P  */
 #line 6403 "gram.y"
                                                                         { (yyval.chr) = TRIGGER_DISABLED; }
-#line 39404 "gram.c"
+#line 39433 "gram.c"
     break;
 
   case 853: /* CreateAssertionStmt: CREATE ASSERTION any_name CHECK '(' a_expr ')' ConstraintAttributeSpec  */
@@ -39413,7 +39442,7 @@ yyreduce:
 
 					(yyval.node) = NULL;
 				}
-#line 39417 "gram.c"
+#line 39446 "gram.c"
     break;
 
   case 854: /* DefineStmt: CREATE opt_or_replace AGGREGATE func_name aggr_args definition  */
@@ -39429,7 +39458,7 @@ yyreduce:
 					n->definition = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39433 "gram.c"
+#line 39462 "gram.c"
     break;
 
   case 855: /* DefineStmt: CREATE opt_or_replace AGGREGATE func_name old_aggr_definition  */
@@ -39446,7 +39475,7 @@ yyreduce:
 					n->definition = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39450 "gram.c"
+#line 39479 "gram.c"
     break;
 
   case 856: /* DefineStmt: CREATE OPERATOR any_operator definition  */
@@ -39461,7 +39490,7 @@ yyreduce:
 					n->definition = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39465 "gram.c"
+#line 39494 "gram.c"
     break;
 
   case 857: /* DefineStmt: CREATE TYPE_P any_name definition  */
@@ -39476,7 +39505,7 @@ yyreduce:
 					n->definition = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39480 "gram.c"
+#line 39509 "gram.c"
     break;
 
   case 858: /* DefineStmt: CREATE TYPE_P any_name  */
@@ -39492,7 +39521,7 @@ yyreduce:
 					n->definition = NIL;
 					(yyval.node) = (Node *) n;
 				}
-#line 39496 "gram.c"
+#line 39525 "gram.c"
     break;
 
   case 859: /* DefineStmt: CREATE TYPE_P any_name AS '(' OptTableFuncElementList ')'  */
@@ -39505,7 +39534,7 @@ yyreduce:
 					n->coldeflist = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39509 "gram.c"
+#line 39538 "gram.c"
     break;
 
   case 860: /* DefineStmt: CREATE TYPE_P any_name AS ENUM_P '(' opt_enum_val_list ')'  */
@@ -39517,7 +39546,7 @@ yyreduce:
 					n->vals = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39521 "gram.c"
+#line 39550 "gram.c"
     break;
 
   case 861: /* DefineStmt: CREATE TYPE_P any_name AS RANGE definition  */
@@ -39529,7 +39558,7 @@ yyreduce:
 					n->params = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39533 "gram.c"
+#line 39562 "gram.c"
     break;
 
   case 862: /* DefineStmt: CREATE TEXT_P SEARCH PARSER any_name definition  */
@@ -39543,7 +39572,7 @@ yyreduce:
 					n->definition = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39547 "gram.c"
+#line 39576 "gram.c"
     break;
 
   case 863: /* DefineStmt: CREATE TEXT_P SEARCH DICTIONARY any_name definition  */
@@ -39557,7 +39586,7 @@ yyreduce:
 					n->definition = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39561 "gram.c"
+#line 39590 "gram.c"
     break;
 
   case 864: /* DefineStmt: CREATE TEXT_P SEARCH TEMPLATE any_name definition  */
@@ -39571,7 +39600,7 @@ yyreduce:
 					n->definition = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39575 "gram.c"
+#line 39604 "gram.c"
     break;
 
   case 865: /* DefineStmt: CREATE TEXT_P SEARCH CONFIGURATION any_name definition  */
@@ -39585,7 +39614,7 @@ yyreduce:
 					n->definition = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39589 "gram.c"
+#line 39618 "gram.c"
     break;
 
   case 866: /* DefineStmt: CREATE COLLATION any_name definition  */
@@ -39599,7 +39628,7 @@ yyreduce:
 					n->definition = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39603 "gram.c"
+#line 39632 "gram.c"
     break;
 
   case 867: /* DefineStmt: CREATE COLLATION IF_P NOT EXISTS any_name definition  */
@@ -39614,7 +39643,7 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 39618 "gram.c"
+#line 39647 "gram.c"
     break;
 
   case 868: /* DefineStmt: CREATE COLLATION any_name FROM any_name  */
@@ -39628,7 +39657,7 @@ yyreduce:
 					n->definition = list_make1(makeDefElem("from", (Node *) (yyvsp[0].list), (yylsp[0])));
 					(yyval.node) = (Node *) n;
 				}
-#line 39632 "gram.c"
+#line 39661 "gram.c"
     break;
 
   case 869: /* DefineStmt: CREATE COLLATION IF_P NOT EXISTS any_name FROM any_name  */
@@ -39643,25 +39672,25 @@ yyreduce:
 					n->if_not_exists = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 39647 "gram.c"
+#line 39676 "gram.c"
     break;
 
   case 870: /* definition: '(' def_list ')'  */
 #line 6602 "gram.y"
                                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 39653 "gram.c"
+#line 39682 "gram.c"
     break;
 
   case 871: /* def_list: def_elem  */
 #line 6605 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 39659 "gram.c"
+#line 39688 "gram.c"
     break;
 
   case 872: /* def_list: def_list ',' def_elem  */
 #line 6606 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt)); }
-#line 39665 "gram.c"
+#line 39694 "gram.c"
     break;
 
   case 873: /* def_elem: ColLabel '=' def_arg  */
@@ -39669,7 +39698,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[-2].str), (Node *) (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 39673 "gram.c"
+#line 39702 "gram.c"
     break;
 
   case 874: /* def_elem: ColLabel  */
@@ -39677,61 +39706,61 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[0].str), NULL, (yylsp[0]));
 				}
-#line 39681 "gram.c"
+#line 39710 "gram.c"
     break;
 
   case 875: /* def_arg: func_type  */
 #line 6620 "gram.y"
                                                                         { (yyval.node) = (Node *) (yyvsp[0].typnam); }
-#line 39687 "gram.c"
+#line 39716 "gram.c"
     break;
 
   case 876: /* def_arg: reserved_keyword  */
 #line 6621 "gram.y"
                                                                         { (yyval.node) = (Node *) makeString(pstrdup((yyvsp[0].keyword))); }
-#line 39693 "gram.c"
+#line 39722 "gram.c"
     break;
 
   case 877: /* def_arg: qual_all_Op  */
 #line 6622 "gram.y"
                                                                         { (yyval.node) = (Node *) (yyvsp[0].list); }
-#line 39699 "gram.c"
+#line 39728 "gram.c"
     break;
 
   case 878: /* def_arg: NumericOnly  */
 #line 6623 "gram.y"
                                                                         { (yyval.node) = (Node *) (yyvsp[0].node); }
-#line 39705 "gram.c"
+#line 39734 "gram.c"
     break;
 
   case 879: /* def_arg: Sconst  */
 #line 6624 "gram.y"
                                                                                 { (yyval.node) = (Node *) makeString((yyvsp[0].str)); }
-#line 39711 "gram.c"
+#line 39740 "gram.c"
     break;
 
   case 880: /* def_arg: NONE  */
 #line 6625 "gram.y"
                                                                                 { (yyval.node) = (Node *) makeString(pstrdup((yyvsp[0].keyword))); }
-#line 39717 "gram.c"
+#line 39746 "gram.c"
     break;
 
   case 881: /* old_aggr_definition: '(' old_aggr_list ')'  */
 #line 6628 "gram.y"
                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 39723 "gram.c"
+#line 39752 "gram.c"
     break;
 
   case 882: /* old_aggr_list: old_aggr_elem  */
 #line 6631 "gram.y"
                                                                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 39729 "gram.c"
+#line 39758 "gram.c"
     break;
 
   case 883: /* old_aggr_list: old_aggr_list ',' old_aggr_elem  */
 #line 6632 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt)); }
-#line 39735 "gram.c"
+#line 39764 "gram.c"
     break;
 
   case 884: /* old_aggr_elem: IDENT '=' def_arg  */
@@ -39739,31 +39768,31 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[-2].str), (Node *) (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 39743 "gram.c"
+#line 39772 "gram.c"
     break;
 
   case 885: /* opt_enum_val_list: enum_val_list  */
 #line 6647 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 39749 "gram.c"
+#line 39778 "gram.c"
     break;
 
   case 886: /* opt_enum_val_list: %empty  */
 #line 6648 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 39755 "gram.c"
+#line 39784 "gram.c"
     break;
 
   case 887: /* enum_val_list: Sconst  */
 #line 6652 "gram.y"
                                 { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 39761 "gram.c"
+#line 39790 "gram.c"
     break;
 
   case 888: /* enum_val_list: enum_val_list ',' Sconst  */
 #line 6654 "gram.y"
                                 { (yyval.list) = lappend((yyvsp[-2].list), makeString((yyvsp[0].str))); }
-#line 39767 "gram.c"
+#line 39796 "gram.c"
     break;
 
   case 889: /* AlterEnumStmt: ALTER TYPE_P any_name ADD_P VALUE_P opt_if_not_exists Sconst  */
@@ -39779,7 +39808,7 @@ yyreduce:
 				n->skipIfNewValExists = (yyvsp[-1].boolean);
 				(yyval.node) = (Node *) n;
 			}
-#line 39783 "gram.c"
+#line 39812 "gram.c"
     break;
 
   case 890: /* AlterEnumStmt: ALTER TYPE_P any_name ADD_P VALUE_P opt_if_not_exists Sconst BEFORE Sconst  */
@@ -39795,7 +39824,7 @@ yyreduce:
 				n->skipIfNewValExists = (yyvsp[-3].boolean);
 				(yyval.node) = (Node *) n;
 			}
-#line 39799 "gram.c"
+#line 39828 "gram.c"
     break;
 
   case 891: /* AlterEnumStmt: ALTER TYPE_P any_name ADD_P VALUE_P opt_if_not_exists Sconst AFTER Sconst  */
@@ -39811,7 +39840,7 @@ yyreduce:
 				n->skipIfNewValExists = (yyvsp[-3].boolean);
 				(yyval.node) = (Node *) n;
 			}
-#line 39815 "gram.c"
+#line 39844 "gram.c"
     break;
 
   case 892: /* AlterEnumStmt: ALTER TYPE_P any_name RENAME VALUE_P Sconst TO Sconst  */
@@ -39827,7 +39856,7 @@ yyreduce:
 				n->skipIfNewValExists = false;
 				(yyval.node) = (Node *) n;
 			}
-#line 39831 "gram.c"
+#line 39860 "gram.c"
     break;
 
   case 893: /* AlterEnumStmt: ALTER TYPE_P any_name DROP VALUE_P Sconst  */
@@ -39858,19 +39887,19 @@ yyreduce:
 						 errmsg("dropping an enum value is not implemented"),
 						 parser_errposition((yylsp[-2]))));
 			}
-#line 39862 "gram.c"
+#line 39891 "gram.c"
     break;
 
   case 894: /* opt_if_not_exists: IF_P NOT EXISTS  */
 #line 6741 "gram.y"
                                                 { (yyval.boolean) = true; }
-#line 39868 "gram.c"
+#line 39897 "gram.c"
     break;
 
   case 895: /* opt_if_not_exists: %empty  */
 #line 6742 "gram.y"
                                                        { (yyval.boolean) = false; }
-#line 39874 "gram.c"
+#line 39903 "gram.c"
     break;
 
   case 896: /* CreateOpClassStmt: CREATE OPERATOR CLASS any_name opt_default FOR TYPE_P Typename USING name opt_opfamily AS opclass_item_list  */
@@ -39886,19 +39915,19 @@ yyreduce:
 					n->items = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39890 "gram.c"
+#line 39919 "gram.c"
     break;
 
   case 897: /* opclass_item_list: opclass_item  */
 #line 6774 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 39896 "gram.c"
+#line 39925 "gram.c"
     break;
 
   case 898: /* opclass_item_list: opclass_item_list ',' opclass_item  */
 #line 6775 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 39902 "gram.c"
+#line 39931 "gram.c"
     break;
 
   case 899: /* opclass_item: OPERATOR Iconst any_operator opclass_purpose  */
@@ -39915,7 +39944,7 @@ yyreduce:
 					n->order_family = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39919 "gram.c"
+#line 39948 "gram.c"
     break;
 
   case 900: /* opclass_item: OPERATOR Iconst operator_with_argtypes opclass_purpose  */
@@ -39929,7 +39958,7 @@ yyreduce:
 					n->order_family = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39933 "gram.c"
+#line 39962 "gram.c"
     break;
 
   case 901: /* opclass_item: FUNCTION Iconst function_with_argtypes  */
@@ -39942,7 +39971,7 @@ yyreduce:
 					n->number = (yyvsp[-1].ival);
 					(yyval.node) = (Node *) n;
 				}
-#line 39946 "gram.c"
+#line 39975 "gram.c"
     break;
 
   case 902: /* opclass_item: FUNCTION Iconst '(' type_list ')' function_with_argtypes  */
@@ -39956,7 +39985,7 @@ yyreduce:
 					n->class_args = (yyvsp[-2].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 39960 "gram.c"
+#line 39989 "gram.c"
     break;
 
   case 903: /* opclass_item: STORAGE Typename  */
@@ -39968,49 +39997,49 @@ yyreduce:
 					n->storedtype = (yyvsp[0].typnam);
 					(yyval.node) = (Node *) n;
 				}
-#line 39972 "gram.c"
+#line 40001 "gram.c"
     break;
 
   case 904: /* opt_default: DEFAULT  */
 #line 6831 "gram.y"
                                                                 { (yyval.boolean) = true; }
-#line 39978 "gram.c"
+#line 40007 "gram.c"
     break;
 
   case 905: /* opt_default: %empty  */
 #line 6832 "gram.y"
                                                                                 { (yyval.boolean) = false; }
-#line 39984 "gram.c"
+#line 40013 "gram.c"
     break;
 
   case 906: /* opt_opfamily: FAMILY any_name  */
 #line 6835 "gram.y"
                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 39990 "gram.c"
+#line 40019 "gram.c"
     break;
 
   case 907: /* opt_opfamily: %empty  */
 #line 6836 "gram.y"
                                                                                 { (yyval.list) = NIL; }
-#line 39996 "gram.c"
+#line 40025 "gram.c"
     break;
 
   case 908: /* opclass_purpose: FOR SEARCH  */
 #line 6839 "gram.y"
                                                                 { (yyval.list) = NIL; }
-#line 40002 "gram.c"
+#line 40031 "gram.c"
     break;
 
   case 909: /* opclass_purpose: FOR ORDER BY any_name  */
 #line 6840 "gram.y"
                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 40008 "gram.c"
+#line 40037 "gram.c"
     break;
 
   case 910: /* opclass_purpose: %empty  */
 #line 6841 "gram.y"
                                                                                 { (yyval.list) = NIL; }
-#line 40014 "gram.c"
+#line 40043 "gram.c"
     break;
 
   case 911: /* CreateOpFamilyStmt: CREATE OPERATOR FAMILY any_name USING name  */
@@ -40022,7 +40051,7 @@ yyreduce:
 					n->amname = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40026 "gram.c"
+#line 40055 "gram.c"
     break;
 
   case 912: /* AlterOpFamilyStmt: ALTER OPERATOR FAMILY any_name USING name ADD_P opclass_item_list  */
@@ -40036,7 +40065,7 @@ yyreduce:
 					n->items = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 40040 "gram.c"
+#line 40069 "gram.c"
     break;
 
   case 913: /* AlterOpFamilyStmt: ALTER OPERATOR FAMILY any_name USING name DROP opclass_drop_list  */
@@ -40050,19 +40079,19 @@ yyreduce:
 					n->items = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 40054 "gram.c"
+#line 40083 "gram.c"
     break;
 
   case 914: /* opclass_drop_list: opclass_drop  */
 #line 6880 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 40060 "gram.c"
+#line 40089 "gram.c"
     break;
 
   case 915: /* opclass_drop_list: opclass_drop_list ',' opclass_drop  */
 #line 6881 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 40066 "gram.c"
+#line 40095 "gram.c"
     break;
 
   case 916: /* opclass_drop: OPERATOR Iconst '(' type_list ')'  */
@@ -40075,7 +40104,7 @@ yyreduce:
 					n->class_args = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 40079 "gram.c"
+#line 40108 "gram.c"
     break;
 
   case 917: /* opclass_drop: FUNCTION Iconst '(' type_list ')'  */
@@ -40088,7 +40117,7 @@ yyreduce:
 					n->class_args = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 40092 "gram.c"
+#line 40121 "gram.c"
     break;
 
   case 918: /* DropOpClassStmt: DROP OPERATOR CLASS any_name USING name opt_drop_behavior  */
@@ -40103,7 +40132,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40107 "gram.c"
+#line 40136 "gram.c"
     break;
 
   case 919: /* DropOpClassStmt: DROP OPERATOR CLASS IF_P EXISTS any_name USING name opt_drop_behavior  */
@@ -40118,7 +40147,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40122 "gram.c"
+#line 40151 "gram.c"
     break;
 
   case 920: /* DropOpFamilyStmt: DROP OPERATOR FAMILY any_name USING name opt_drop_behavior  */
@@ -40133,7 +40162,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40137 "gram.c"
+#line 40166 "gram.c"
     break;
 
   case 921: /* DropOpFamilyStmt: DROP OPERATOR FAMILY IF_P EXISTS any_name USING name opt_drop_behavior  */
@@ -40148,7 +40177,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40152 "gram.c"
+#line 40181 "gram.c"
     break;
 
   case 922: /* DropOwnedStmt: DROP OWNED BY role_list opt_drop_behavior  */
@@ -40160,7 +40189,7 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 40164 "gram.c"
+#line 40193 "gram.c"
     break;
 
   case 923: /* ReassignOwnedStmt: REASSIGN OWNED BY role_list TO RoleSpec  */
@@ -40172,7 +40201,7 @@ yyreduce:
 					n->newrole = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 40176 "gram.c"
+#line 40205 "gram.c"
     break;
 
   case 924: /* DropStmt: DROP object_type_any_name IF_P EXISTS any_name_list opt_drop_behavior  */
@@ -40187,7 +40216,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40191 "gram.c"
+#line 40220 "gram.c"
     break;
 
   case 925: /* DropStmt: DROP object_type_any_name any_name_list opt_drop_behavior  */
@@ -40202,7 +40231,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40206 "gram.c"
+#line 40235 "gram.c"
     break;
 
   case 926: /* DropStmt: DROP drop_type_name IF_P EXISTS name_list opt_drop_behavior  */
@@ -40217,7 +40246,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40221 "gram.c"
+#line 40250 "gram.c"
     break;
 
   case 927: /* DropStmt: DROP drop_type_name name_list opt_drop_behavior  */
@@ -40232,7 +40261,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40236 "gram.c"
+#line 40265 "gram.c"
     break;
 
   case 928: /* DropStmt: DROP object_type_name_on_any_name name ON any_name opt_drop_behavior  */
@@ -40247,7 +40276,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40251 "gram.c"
+#line 40280 "gram.c"
     break;
 
   case 929: /* DropStmt: DROP object_type_name_on_any_name IF_P EXISTS name ON any_name opt_drop_behavior  */
@@ -40262,7 +40291,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40266 "gram.c"
+#line 40295 "gram.c"
     break;
 
   case 930: /* DropStmt: DROP TYPE_P type_name_list opt_drop_behavior  */
@@ -40277,7 +40306,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40281 "gram.c"
+#line 40310 "gram.c"
     break;
 
   case 931: /* DropStmt: DROP TYPE_P IF_P EXISTS type_name_list opt_drop_behavior  */
@@ -40292,7 +40321,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40296 "gram.c"
+#line 40325 "gram.c"
     break;
 
   case 932: /* DropStmt: DROP DOMAIN_P type_name_list opt_drop_behavior  */
@@ -40307,7 +40336,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40311 "gram.c"
+#line 40340 "gram.c"
     break;
 
   case 933: /* DropStmt: DROP DOMAIN_P IF_P EXISTS type_name_list opt_drop_behavior  */
@@ -40322,7 +40351,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 40326 "gram.c"
+#line 40355 "gram.c"
     break;
 
   case 934: /* DropStmt: DROP INDEX CONCURRENTLY any_name_list opt_drop_behavior  */
@@ -40337,7 +40366,7 @@ yyreduce:
 					n->concurrent = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 40341 "gram.c"
+#line 40370 "gram.c"
     break;
 
   case 935: /* DropStmt: DROP INDEX CONCURRENTLY IF_P EXISTS any_name_list opt_drop_behavior  */
@@ -40352,229 +40381,229 @@ yyreduce:
 					n->concurrent = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 40356 "gram.c"
+#line 40385 "gram.c"
     break;
 
   case 936: /* object_type_any_name: TABLE  */
 #line 7132 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_TABLE; }
-#line 40362 "gram.c"
+#line 40391 "gram.c"
     break;
 
   case 937: /* object_type_any_name: SEQUENCE  */
 #line 7133 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_SEQUENCE; }
-#line 40368 "gram.c"
+#line 40397 "gram.c"
     break;
 
   case 938: /* object_type_any_name: VIEW  */
 #line 7134 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_VIEW; }
-#line 40374 "gram.c"
+#line 40403 "gram.c"
     break;
 
   case 939: /* object_type_any_name: MATERIALIZED VIEW  */
 #line 7135 "gram.y"
                                                                                         { (yyval.objtype) = OBJECT_MATVIEW; }
-#line 40380 "gram.c"
+#line 40409 "gram.c"
     break;
 
   case 940: /* object_type_any_name: INDEX  */
 #line 7136 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_INDEX; }
-#line 40386 "gram.c"
+#line 40415 "gram.c"
     break;
 
   case 941: /* object_type_any_name: FOREIGN TABLE  */
 #line 7137 "gram.y"
                                                                                         { (yyval.objtype) = OBJECT_FOREIGN_TABLE; }
-#line 40392 "gram.c"
+#line 40421 "gram.c"
     break;
 
   case 942: /* object_type_any_name: COLLATION  */
 #line 7138 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_COLLATION; }
-#line 40398 "gram.c"
+#line 40427 "gram.c"
     break;
 
   case 943: /* object_type_any_name: CONVERSION_P  */
 #line 7139 "gram.y"
                                                                                         { (yyval.objtype) = OBJECT_CONVERSION; }
-#line 40404 "gram.c"
+#line 40433 "gram.c"
     break;
 
   case 944: /* object_type_any_name: STATISTICS  */
 #line 7140 "gram.y"
                                                                                         { (yyval.objtype) = OBJECT_STATISTIC_EXT; }
-#line 40410 "gram.c"
+#line 40439 "gram.c"
     break;
 
   case 945: /* object_type_any_name: TEXT_P SEARCH PARSER  */
 #line 7141 "gram.y"
                                                                                 { (yyval.objtype) = OBJECT_TSPARSER; }
-#line 40416 "gram.c"
+#line 40445 "gram.c"
     break;
 
   case 946: /* object_type_any_name: TEXT_P SEARCH DICTIONARY  */
 #line 7142 "gram.y"
                                                                                 { (yyval.objtype) = OBJECT_TSDICTIONARY; }
-#line 40422 "gram.c"
+#line 40451 "gram.c"
     break;
 
   case 947: /* object_type_any_name: TEXT_P SEARCH TEMPLATE  */
 #line 7143 "gram.y"
                                                                                 { (yyval.objtype) = OBJECT_TSTEMPLATE; }
-#line 40428 "gram.c"
+#line 40457 "gram.c"
     break;
 
   case 948: /* object_type_any_name: TEXT_P SEARCH CONFIGURATION  */
 #line 7144 "gram.y"
                                                                         { (yyval.objtype) = OBJECT_TSCONFIGURATION; }
-#line 40434 "gram.c"
+#line 40463 "gram.c"
     break;
 
   case 949: /* object_type_name: drop_type_name  */
 #line 7154 "gram.y"
                                                                                         { (yyval.objtype) = (yyvsp[0].objtype); }
-#line 40440 "gram.c"
+#line 40469 "gram.c"
     break;
 
   case 950: /* object_type_name: DATABASE  */
 #line 7155 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_DATABASE; }
-#line 40446 "gram.c"
+#line 40475 "gram.c"
     break;
 
   case 951: /* object_type_name: ROLE  */
 #line 7156 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_ROLE; }
-#line 40452 "gram.c"
+#line 40481 "gram.c"
     break;
 
   case 952: /* object_type_name: SUBSCRIPTION  */
 #line 7157 "gram.y"
                                                                                         { (yyval.objtype) = OBJECT_SUBSCRIPTION; }
-#line 40458 "gram.c"
+#line 40487 "gram.c"
     break;
 
   case 953: /* object_type_name: TABLESPACE  */
 #line 7158 "gram.y"
                                                                                         { (yyval.objtype) = OBJECT_TABLESPACE; }
-#line 40464 "gram.c"
+#line 40493 "gram.c"
     break;
 
   case 954: /* drop_type_name: ACCESS METHOD  */
 #line 7162 "gram.y"
                                                                                         { (yyval.objtype) = OBJECT_ACCESS_METHOD; }
-#line 40470 "gram.c"
+#line 40499 "gram.c"
     break;
 
   case 955: /* drop_type_name: EVENT TRIGGER  */
 #line 7163 "gram.y"
                                                                                         { (yyval.objtype) = OBJECT_EVENT_TRIGGER; }
-#line 40476 "gram.c"
+#line 40505 "gram.c"
     break;
 
   case 956: /* drop_type_name: EXTENSION  */
 #line 7164 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_EXTENSION; }
-#line 40482 "gram.c"
+#line 40511 "gram.c"
     break;
 
   case 957: /* drop_type_name: FOREIGN DATA_P WRAPPER  */
 #line 7165 "gram.y"
                                                                                 { (yyval.objtype) = OBJECT_FDW; }
-#line 40488 "gram.c"
+#line 40517 "gram.c"
     break;
 
   case 958: /* drop_type_name: opt_procedural LANGUAGE  */
 #line 7166 "gram.y"
                                                                                 { (yyval.objtype) = OBJECT_LANGUAGE; }
-#line 40494 "gram.c"
+#line 40523 "gram.c"
     break;
 
   case 959: /* drop_type_name: PUBLICATION  */
 #line 7167 "gram.y"
                                                                                         { (yyval.objtype) = OBJECT_PUBLICATION; }
-#line 40500 "gram.c"
+#line 40529 "gram.c"
     break;
 
   case 960: /* drop_type_name: SCHEMA  */
 #line 7168 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_SCHEMA; }
-#line 40506 "gram.c"
+#line 40535 "gram.c"
     break;
 
   case 961: /* drop_type_name: SERVER  */
 #line 7169 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_FOREIGN_SERVER; }
-#line 40512 "gram.c"
+#line 40541 "gram.c"
     break;
 
   case 962: /* object_type_name_on_any_name: POLICY  */
 #line 7174 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_POLICY; }
-#line 40518 "gram.c"
+#line 40547 "gram.c"
     break;
 
   case 963: /* object_type_name_on_any_name: RULE  */
 #line 7175 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_RULE; }
-#line 40524 "gram.c"
+#line 40553 "gram.c"
     break;
 
   case 964: /* object_type_name_on_any_name: TRIGGER  */
 #line 7176 "gram.y"
                                                                                                 { (yyval.objtype) = OBJECT_TRIGGER; }
-#line 40530 "gram.c"
+#line 40559 "gram.c"
     break;
 
   case 965: /* any_name_list: any_name  */
 #line 7180 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].list)); }
-#line 40536 "gram.c"
+#line 40565 "gram.c"
     break;
 
   case 966: /* any_name_list: any_name_list ',' any_name  */
 #line 7181 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].list)); }
-#line 40542 "gram.c"
+#line 40571 "gram.c"
     break;
 
   case 967: /* any_name: ColId  */
 #line 7184 "gram.y"
                                                                 { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 40548 "gram.c"
+#line 40577 "gram.c"
     break;
 
   case 968: /* any_name: ColId attrs  */
 #line 7185 "gram.y"
                                                                 { (yyval.list) = lcons(makeString((yyvsp[-1].str)), (yyvsp[0].list)); }
-#line 40554 "gram.c"
+#line 40583 "gram.c"
     break;
 
   case 969: /* attrs: '.' attr_name  */
 #line 7189 "gram.y"
                                         { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 40560 "gram.c"
+#line 40589 "gram.c"
     break;
 
   case 970: /* attrs: attrs '.' attr_name  */
 #line 7191 "gram.y"
                                         { (yyval.list) = lappend((yyvsp[-2].list), makeString((yyvsp[0].str))); }
-#line 40566 "gram.c"
+#line 40595 "gram.c"
     break;
 
   case 971: /* type_name_list: Typename  */
 #line 7195 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].typnam)); }
-#line 40572 "gram.c"
+#line 40601 "gram.c"
     break;
 
   case 972: /* type_name_list: type_name_list ',' Typename  */
 #line 7196 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].typnam)); }
-#line 40578 "gram.c"
+#line 40607 "gram.c"
     break;
 
   case 973: /* TruncateStmt: TRUNCATE opt_table relation_expr_list opt_restart_seqs opt_drop_behavior  */
@@ -40587,25 +40616,25 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 40591 "gram.c"
+#line 40620 "gram.c"
     break;
 
   case 974: /* opt_restart_seqs: CONTINUE_P IDENTITY_P  */
 #line 7219 "gram.y"
                                                         { (yyval.boolean) = false; }
-#line 40597 "gram.c"
+#line 40626 "gram.c"
     break;
 
   case 975: /* opt_restart_seqs: RESTART IDENTITY_P  */
 #line 7220 "gram.y"
                                                         { (yyval.boolean) = true; }
-#line 40603 "gram.c"
+#line 40632 "gram.c"
     break;
 
   case 976: /* opt_restart_seqs: %empty  */
 #line 7221 "gram.y"
                                                                 { (yyval.boolean) = false; }
-#line 40609 "gram.c"
+#line 40638 "gram.c"
     break;
 
   case 977: /* CommentStmt: COMMENT ON object_type_any_name any_name IS comment_text  */
@@ -40618,7 +40647,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40622 "gram.c"
+#line 40651 "gram.c"
     break;
 
   case 978: /* CommentStmt: COMMENT ON COLUMN any_name IS comment_text  */
@@ -40631,7 +40660,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40635 "gram.c"
+#line 40664 "gram.c"
     break;
 
   case 979: /* CommentStmt: COMMENT ON object_type_name name IS comment_text  */
@@ -40644,7 +40673,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40648 "gram.c"
+#line 40677 "gram.c"
     break;
 
   case 980: /* CommentStmt: COMMENT ON TYPE_P Typename IS comment_text  */
@@ -40657,7 +40686,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40661 "gram.c"
+#line 40690 "gram.c"
     break;
 
   case 981: /* CommentStmt: COMMENT ON DOMAIN_P Typename IS comment_text  */
@@ -40670,7 +40699,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40674 "gram.c"
+#line 40703 "gram.c"
     break;
 
   case 982: /* CommentStmt: COMMENT ON AGGREGATE aggregate_with_argtypes IS comment_text  */
@@ -40683,7 +40712,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40687 "gram.c"
+#line 40716 "gram.c"
     break;
 
   case 983: /* CommentStmt: COMMENT ON FUNCTION function_with_argtypes IS comment_text  */
@@ -40696,7 +40725,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40700 "gram.c"
+#line 40729 "gram.c"
     break;
 
   case 984: /* CommentStmt: COMMENT ON OPERATOR operator_with_argtypes IS comment_text  */
@@ -40709,7 +40738,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40713 "gram.c"
+#line 40742 "gram.c"
     break;
 
   case 985: /* CommentStmt: COMMENT ON CONSTRAINT name ON any_name IS comment_text  */
@@ -40722,7 +40751,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40726 "gram.c"
+#line 40755 "gram.c"
     break;
 
   case 986: /* CommentStmt: COMMENT ON CONSTRAINT name ON DOMAIN_P any_name IS comment_text  */
@@ -40740,7 +40769,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40744 "gram.c"
+#line 40773 "gram.c"
     break;
 
   case 987: /* CommentStmt: COMMENT ON object_type_name_on_any_name name ON any_name IS comment_text  */
@@ -40753,7 +40782,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40757 "gram.c"
+#line 40786 "gram.c"
     break;
 
   case 988: /* CommentStmt: COMMENT ON PROCEDURE function_with_argtypes IS comment_text  */
@@ -40766,7 +40795,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40770 "gram.c"
+#line 40799 "gram.c"
     break;
 
   case 989: /* CommentStmt: COMMENT ON ROUTINE function_with_argtypes IS comment_text  */
@@ -40779,7 +40808,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40783 "gram.c"
+#line 40812 "gram.c"
     break;
 
   case 990: /* CommentStmt: COMMENT ON TRANSFORM FOR Typename LANGUAGE name IS comment_text  */
@@ -40792,7 +40821,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40796 "gram.c"
+#line 40825 "gram.c"
     break;
 
   case 991: /* CommentStmt: COMMENT ON OPERATOR CLASS any_name USING name IS comment_text  */
@@ -40805,7 +40834,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40809 "gram.c"
+#line 40838 "gram.c"
     break;
 
   case 992: /* CommentStmt: COMMENT ON OPERATOR FAMILY any_name USING name IS comment_text  */
@@ -40818,7 +40847,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40822 "gram.c"
+#line 40851 "gram.c"
     break;
 
   case 993: /* CommentStmt: COMMENT ON LARGE_P OBJECT_P NumericOnly IS comment_text  */
@@ -40831,7 +40860,7 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40835 "gram.c"
+#line 40864 "gram.c"
     break;
 
   case 994: /* CommentStmt: COMMENT ON CAST '(' Typename AS Typename ')' IS comment_text  */
@@ -40844,19 +40873,19 @@ yyreduce:
 					n->comment = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40848 "gram.c"
+#line 40877 "gram.c"
     break;
 
   case 995: /* comment_text: Sconst  */
 #line 7401 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 40854 "gram.c"
+#line 40883 "gram.c"
     break;
 
   case 996: /* comment_text: NULL_P  */
 #line 7402 "gram.y"
                                                                                         { (yyval.str) = NULL; }
-#line 40860 "gram.c"
+#line 40889 "gram.c"
     break;
 
   case 997: /* SecLabelStmt: SECURITY LABEL opt_provider ON object_type_any_name any_name IS security_label  */
@@ -40870,7 +40899,7 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40874 "gram.c"
+#line 40903 "gram.c"
     break;
 
   case 998: /* SecLabelStmt: SECURITY LABEL opt_provider ON COLUMN any_name IS security_label  */
@@ -40884,7 +40913,7 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40888 "gram.c"
+#line 40917 "gram.c"
     break;
 
   case 999: /* SecLabelStmt: SECURITY LABEL opt_provider ON object_type_name name IS security_label  */
@@ -40898,7 +40927,7 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40902 "gram.c"
+#line 40931 "gram.c"
     break;
 
   case 1000: /* SecLabelStmt: SECURITY LABEL opt_provider ON TYPE_P Typename IS security_label  */
@@ -40912,7 +40941,7 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40916 "gram.c"
+#line 40945 "gram.c"
     break;
 
   case 1001: /* SecLabelStmt: SECURITY LABEL opt_provider ON DOMAIN_P Typename IS security_label  */
@@ -40926,7 +40955,7 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40930 "gram.c"
+#line 40959 "gram.c"
     break;
 
   case 1002: /* SecLabelStmt: SECURITY LABEL opt_provider ON AGGREGATE aggregate_with_argtypes IS security_label  */
@@ -40940,7 +40969,7 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40944 "gram.c"
+#line 40973 "gram.c"
     break;
 
   case 1003: /* SecLabelStmt: SECURITY LABEL opt_provider ON FUNCTION function_with_argtypes IS security_label  */
@@ -40954,7 +40983,7 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40958 "gram.c"
+#line 40987 "gram.c"
     break;
 
   case 1004: /* SecLabelStmt: SECURITY LABEL opt_provider ON LARGE_P OBJECT_P NumericOnly IS security_label  */
@@ -40968,7 +40997,7 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40972 "gram.c"
+#line 41001 "gram.c"
     break;
 
   case 1005: /* SecLabelStmt: SECURITY LABEL opt_provider ON PROCEDURE function_with_argtypes IS security_label  */
@@ -40982,7 +41011,7 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 40986 "gram.c"
+#line 41015 "gram.c"
     break;
 
   case 1006: /* SecLabelStmt: SECURITY LABEL opt_provider ON ROUTINE function_with_argtypes IS security_label  */
@@ -40996,31 +41025,31 @@ yyreduce:
 					n->label = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 41000 "gram.c"
+#line 41029 "gram.c"
     break;
 
   case 1007: /* opt_provider: FOR NonReservedWord_or_Sconst  */
 #line 7528 "gram.y"
                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 41006 "gram.c"
+#line 41035 "gram.c"
     break;
 
   case 1008: /* opt_provider: %empty  */
 #line 7529 "gram.y"
                                                                                 { (yyval.str) = NULL; }
-#line 41012 "gram.c"
+#line 41041 "gram.c"
     break;
 
   case 1009: /* security_label: Sconst  */
 #line 7532 "gram.y"
                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 41018 "gram.c"
+#line 41047 "gram.c"
     break;
 
   case 1010: /* security_label: NULL_P  */
 #line 7533 "gram.y"
                                                                 { (yyval.str) = NULL; }
-#line 41024 "gram.c"
+#line 41053 "gram.c"
     break;
 
   case 1011: /* FetchStmt: FETCH fetch_args  */
@@ -41031,7 +41060,7 @@ yyreduce:
 					n->ismove = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 41035 "gram.c"
+#line 41064 "gram.c"
     break;
 
   case 1012: /* FetchStmt: MOVE fetch_args  */
@@ -41042,7 +41071,7 @@ yyreduce:
 					n->ismove = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 41046 "gram.c"
+#line 41075 "gram.c"
     break;
 
   case 1013: /* fetch_args: cursor_name  */
@@ -41055,7 +41084,7 @@ yyreduce:
 					n->howMany = 1;
 					(yyval.node) = (Node *) n;
 				}
-#line 41059 "gram.c"
+#line 41088 "gram.c"
     break;
 
   case 1014: /* fetch_args: from_in cursor_name  */
@@ -41068,7 +41097,7 @@ yyreduce:
 					n->howMany = 1;
 					(yyval.node) = (Node *) n;
 				}
-#line 41072 "gram.c"
+#line 41101 "gram.c"
     break;
 
   case 1015: /* fetch_args: NEXT opt_from_in cursor_name  */
@@ -41081,7 +41110,7 @@ yyreduce:
 					n->howMany = 1;
 					(yyval.node) = (Node *) n;
 				}
-#line 41085 "gram.c"
+#line 41114 "gram.c"
     break;
 
   case 1016: /* fetch_args: PRIOR opt_from_in cursor_name  */
@@ -41094,7 +41123,7 @@ yyreduce:
 					n->howMany = 1;
 					(yyval.node) = (Node *) n;
 				}
-#line 41098 "gram.c"
+#line 41127 "gram.c"
     break;
 
   case 1017: /* fetch_args: FIRST_P opt_from_in cursor_name  */
@@ -41107,7 +41136,7 @@ yyreduce:
 					n->howMany = 1;
 					(yyval.node) = (Node *) n;
 				}
-#line 41111 "gram.c"
+#line 41140 "gram.c"
     break;
 
   case 1018: /* fetch_args: LAST_P opt_from_in cursor_name  */
@@ -41120,7 +41149,7 @@ yyreduce:
 					n->howMany = -1;
 					(yyval.node) = (Node *) n;
 				}
-#line 41124 "gram.c"
+#line 41153 "gram.c"
     break;
 
   case 1019: /* fetch_args: ABSOLUTE_P SignedIconst opt_from_in cursor_name  */
@@ -41133,7 +41162,7 @@ yyreduce:
 					n->howMany = (yyvsp[-2].ival);
 					(yyval.node) = (Node *) n;
 				}
-#line 41137 "gram.c"
+#line 41166 "gram.c"
     break;
 
   case 1020: /* fetch_args: RELATIVE_P SignedIconst opt_from_in cursor_name  */
@@ -41146,7 +41175,7 @@ yyreduce:
 					n->howMany = (yyvsp[-2].ival);
 					(yyval.node) = (Node *) n;
 				}
-#line 41150 "gram.c"
+#line 41179 "gram.c"
     break;
 
   case 1021: /* fetch_args: SignedIconst opt_from_in cursor_name  */
@@ -41159,7 +41188,7 @@ yyreduce:
 					n->howMany = (yyvsp[-2].ival);
 					(yyval.node) = (Node *) n;
 				}
-#line 41163 "gram.c"
+#line 41192 "gram.c"
     break;
 
   case 1022: /* fetch_args: ALL opt_from_in cursor_name  */
@@ -41172,7 +41201,7 @@ yyreduce:
 					n->howMany = FETCH_ALL;
 					(yyval.node) = (Node *) n;
 				}
-#line 41176 "gram.c"
+#line 41205 "gram.c"
     break;
 
   case 1023: /* fetch_args: FORWARD opt_from_in cursor_name  */
@@ -41185,7 +41214,7 @@ yyreduce:
 					n->howMany = 1;
 					(yyval.node) = (Node *) n;
 				}
-#line 41189 "gram.c"
+#line 41218 "gram.c"
     break;
 
   case 1024: /* fetch_args: FORWARD SignedIconst opt_from_in cursor_name  */
@@ -41198,7 +41227,7 @@ yyreduce:
 					n->howMany = (yyvsp[-2].ival);
 					(yyval.node) = (Node *) n;
 				}
-#line 41202 "gram.c"
+#line 41231 "gram.c"
     break;
 
   case 1025: /* fetch_args: FORWARD ALL opt_from_in cursor_name  */
@@ -41211,7 +41240,7 @@ yyreduce:
 					n->howMany = FETCH_ALL;
 					(yyval.node) = (Node *) n;
 				}
-#line 41215 "gram.c"
+#line 41244 "gram.c"
     break;
 
   case 1026: /* fetch_args: BACKWARD opt_from_in cursor_name  */
@@ -41224,7 +41253,7 @@ yyreduce:
 					n->howMany = 1;
 					(yyval.node) = (Node *) n;
 				}
-#line 41228 "gram.c"
+#line 41257 "gram.c"
     break;
 
   case 1027: /* fetch_args: BACKWARD SignedIconst opt_from_in cursor_name  */
@@ -41237,7 +41266,7 @@ yyreduce:
 					n->howMany = (yyvsp[-2].ival);
 					(yyval.node) = (Node *) n;
 				}
-#line 41241 "gram.c"
+#line 41270 "gram.c"
     break;
 
   case 1028: /* fetch_args: BACKWARD ALL opt_from_in cursor_name  */
@@ -41250,7 +41279,7 @@ yyreduce:
 					n->howMany = FETCH_ALL;
 					(yyval.node) = (Node *) n;
 				}
-#line 41254 "gram.c"
+#line 41283 "gram.c"
     break;
 
   case 1033: /* GrantStmt: GRANT privileges ON privilege_target TO grantee_list opt_grant_grant_option opt_granted_by  */
@@ -41268,7 +41297,7 @@ yyreduce:
 					n->grantor = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 41272 "gram.c"
+#line 41301 "gram.c"
     break;
 
   case 1034: /* RevokeStmt: REVOKE privileges ON privilege_target FROM grantee_list opt_granted_by opt_drop_behavior  */
@@ -41287,7 +41316,7 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 41291 "gram.c"
+#line 41320 "gram.c"
     break;
 
   case 1035: /* RevokeStmt: REVOKE GRANT OPTION FOR privileges ON privilege_target FROM grantee_list opt_granted_by opt_drop_behavior  */
@@ -41306,25 +41335,25 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 41310 "gram.c"
+#line 41339 "gram.c"
     break;
 
   case 1036: /* privileges: privilege_list  */
 #line 7783 "gram.y"
                                 { (yyval.list) = (yyvsp[0].list); }
-#line 41316 "gram.c"
+#line 41345 "gram.c"
     break;
 
   case 1037: /* privileges: ALL  */
 #line 7785 "gram.y"
                                 { (yyval.list) = NIL; }
-#line 41322 "gram.c"
+#line 41351 "gram.c"
     break;
 
   case 1038: /* privileges: ALL PRIVILEGES  */
 #line 7787 "gram.y"
                                 { (yyval.list) = NIL; }
-#line 41328 "gram.c"
+#line 41357 "gram.c"
     break;
 
   case 1039: /* privileges: ALL '(' columnList ')'  */
@@ -41336,7 +41365,7 @@ yyreduce:
 					n->cols = (yyvsp[-1].list);
 					(yyval.list) = list_make1(n);
 				}
-#line 41340 "gram.c"
+#line 41369 "gram.c"
     break;
 
   case 1040: /* privileges: ALL PRIVILEGES '(' columnList ')'  */
@@ -41348,19 +41377,19 @@ yyreduce:
 					n->cols = (yyvsp[-1].list);
 					(yyval.list) = list_make1(n);
 				}
-#line 41352 "gram.c"
+#line 41381 "gram.c"
     break;
 
   case 1041: /* privilege_list: privilege  */
 #line 7806 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].accesspriv)); }
-#line 41358 "gram.c"
+#line 41387 "gram.c"
     break;
 
   case 1042: /* privilege_list: privilege_list ',' privilege  */
 #line 7807 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].accesspriv)); }
-#line 41364 "gram.c"
+#line 41393 "gram.c"
     break;
 
   case 1043: /* privilege: SELECT opt_column_list  */
@@ -41372,7 +41401,7 @@ yyreduce:
 				n->cols = (yyvsp[0].list);
 				(yyval.accesspriv) = n;
 			}
-#line 41376 "gram.c"
+#line 41405 "gram.c"
     break;
 
   case 1044: /* privilege: REFERENCES opt_column_list  */
@@ -41384,7 +41413,7 @@ yyreduce:
 				n->cols = (yyvsp[0].list);
 				(yyval.accesspriv) = n;
 			}
-#line 41388 "gram.c"
+#line 41417 "gram.c"
     break;
 
   case 1045: /* privilege: CREATE opt_column_list  */
@@ -41396,7 +41425,7 @@ yyreduce:
 				n->cols = (yyvsp[0].list);
 				(yyval.accesspriv) = n;
 			}
-#line 41400 "gram.c"
+#line 41429 "gram.c"
     break;
 
   case 1046: /* privilege: ALTER SYSTEM_P  */
@@ -41407,7 +41436,7 @@ yyreduce:
 				n->cols = NIL;
 				(yyval.accesspriv) = n;
 			}
-#line 41411 "gram.c"
+#line 41440 "gram.c"
     break;
 
   case 1047: /* privilege: ColId opt_column_list  */
@@ -41419,7 +41448,7 @@ yyreduce:
 				n->cols = (yyvsp[0].list);
 				(yyval.accesspriv) = n;
 			}
-#line 41423 "gram.c"
+#line 41452 "gram.c"
     break;
 
   case 1048: /* parameter_name_list: parameter_name  */
@@ -41427,7 +41456,7 @@ yyreduce:
                         {
 				(yyval.list) = list_make1(makeString((yyvsp[0].str)));
 			}
-#line 41431 "gram.c"
+#line 41460 "gram.c"
     break;
 
   case 1049: /* parameter_name_list: parameter_name_list ',' parameter_name  */
@@ -41435,7 +41464,7 @@ yyreduce:
                         {
 				(yyval.list) = lappend((yyvsp[-2].list), makeString((yyvsp[0].str)));
 			}
-#line 41439 "gram.c"
+#line 41468 "gram.c"
     break;
 
   case 1050: /* parameter_name: ColId  */
@@ -41443,7 +41472,7 @@ yyreduce:
                         {
 				(yyval.str) = (yyvsp[0].str);
 			}
-#line 41447 "gram.c"
+#line 41476 "gram.c"
     break;
 
   case 1051: /* parameter_name: parameter_name '.' ColId  */
@@ -41451,7 +41480,7 @@ yyreduce:
                         {
 				(yyval.str) = psprintf("%s.%s", (yyvsp[-2].str), (yyvsp[0].str));
 			}
-#line 41455 "gram.c"
+#line 41484 "gram.c"
     break;
 
   case 1052: /* privilege_target: qualified_name_list  */
@@ -41464,7 +41493,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41468 "gram.c"
+#line 41497 "gram.c"
     break;
 
   case 1053: /* privilege_target: TABLE qualified_name_list  */
@@ -41477,7 +41506,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41481 "gram.c"
+#line 41510 "gram.c"
     break;
 
   case 1054: /* privilege_target: SEQUENCE qualified_name_list  */
@@ -41490,7 +41519,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41494 "gram.c"
+#line 41523 "gram.c"
     break;
 
   case 1055: /* privilege_target: FOREIGN DATA_P WRAPPER name_list  */
@@ -41503,7 +41532,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41507 "gram.c"
+#line 41536 "gram.c"
     break;
 
   case 1056: /* privilege_target: FOREIGN SERVER name_list  */
@@ -41516,7 +41545,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41520 "gram.c"
+#line 41549 "gram.c"
     break;
 
   case 1057: /* privilege_target: FUNCTION function_with_argtypes_list  */
@@ -41529,7 +41558,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41533 "gram.c"
+#line 41562 "gram.c"
     break;
 
   case 1058: /* privilege_target: PROCEDURE function_with_argtypes_list  */
@@ -41542,7 +41571,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41546 "gram.c"
+#line 41575 "gram.c"
     break;
 
   case 1059: /* privilege_target: ROUTINE function_with_argtypes_list  */
@@ -41555,7 +41584,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41559 "gram.c"
+#line 41588 "gram.c"
     break;
 
   case 1060: /* privilege_target: DATABASE name_list  */
@@ -41568,7 +41597,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41572 "gram.c"
+#line 41601 "gram.c"
     break;
 
   case 1061: /* privilege_target: DOMAIN_P any_name_list  */
@@ -41581,7 +41610,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41585 "gram.c"
+#line 41614 "gram.c"
     break;
 
   case 1062: /* privilege_target: LANGUAGE name_list  */
@@ -41594,7 +41623,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41598 "gram.c"
+#line 41627 "gram.c"
     break;
 
   case 1063: /* privilege_target: LARGE_P OBJECT_P NumericOnly_list  */
@@ -41607,7 +41636,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41611 "gram.c"
+#line 41640 "gram.c"
     break;
 
   case 1064: /* privilege_target: PARAMETER parameter_name_list  */
@@ -41619,7 +41648,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41623 "gram.c"
+#line 41652 "gram.c"
     break;
 
   case 1065: /* privilege_target: SCHEMA name_list  */
@@ -41632,7 +41661,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41636 "gram.c"
+#line 41665 "gram.c"
     break;
 
   case 1066: /* privilege_target: TABLESPACE name_list  */
@@ -41645,7 +41674,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41649 "gram.c"
+#line 41678 "gram.c"
     break;
 
   case 1067: /* privilege_target: TYPE_P any_name_list  */
@@ -41658,7 +41687,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41662 "gram.c"
+#line 41691 "gram.c"
     break;
 
   case 1068: /* privilege_target: ALL TABLES IN_P SCHEMA name_list  */
@@ -41671,7 +41700,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41675 "gram.c"
+#line 41704 "gram.c"
     break;
 
   case 1069: /* privilege_target: ALL SEQUENCES IN_P SCHEMA name_list  */
@@ -41684,7 +41713,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41688 "gram.c"
+#line 41717 "gram.c"
     break;
 
   case 1070: /* privilege_target: ALL FUNCTIONS IN_P SCHEMA name_list  */
@@ -41697,7 +41726,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41701 "gram.c"
+#line 41730 "gram.c"
     break;
 
   case 1071: /* privilege_target: ALL PROCEDURES IN_P SCHEMA name_list  */
@@ -41710,7 +41739,7 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41714 "gram.c"
+#line 41743 "gram.c"
     break;
 
   case 1072: /* privilege_target: ALL ROUTINES IN_P SCHEMA name_list  */
@@ -41723,43 +41752,43 @@ yyreduce:
 					n->objs = (yyvsp[0].list);
 					(yyval.privtarget) = n;
 				}
-#line 41727 "gram.c"
+#line 41756 "gram.c"
     break;
 
   case 1073: /* grantee_list: grantee  */
 #line 8070 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].rolespec)); }
-#line 41733 "gram.c"
+#line 41762 "gram.c"
     break;
 
   case 1074: /* grantee_list: grantee_list ',' grantee  */
 #line 8071 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].rolespec)); }
-#line 41739 "gram.c"
+#line 41768 "gram.c"
     break;
 
   case 1075: /* grantee: RoleSpec  */
 #line 8075 "gram.y"
                                                                                                 { (yyval.rolespec) = (yyvsp[0].rolespec); }
-#line 41745 "gram.c"
+#line 41774 "gram.c"
     break;
 
   case 1076: /* grantee: GROUP_P RoleSpec  */
 #line 8076 "gram.y"
                                                                                         { (yyval.rolespec) = (yyvsp[0].rolespec); }
-#line 41751 "gram.c"
+#line 41780 "gram.c"
     break;
 
   case 1077: /* opt_grant_grant_option: WITH GRANT OPTION  */
 #line 8081 "gram.y"
                                           { (yyval.boolean) = true; }
-#line 41757 "gram.c"
+#line 41786 "gram.c"
     break;
 
   case 1078: /* opt_grant_grant_option: %empty  */
 #line 8082 "gram.y"
                                     { (yyval.boolean) = false; }
-#line 41763 "gram.c"
+#line 41792 "gram.c"
     break;
 
   case 1079: /* GrantRoleStmt: GRANT privilege_list TO role_list opt_granted_by  */
@@ -41774,7 +41803,7 @@ yyreduce:
 					n->grantor = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 41778 "gram.c"
+#line 41807 "gram.c"
     break;
 
   case 1080: /* GrantRoleStmt: GRANT privilege_list TO role_list WITH grant_role_opt_list opt_granted_by  */
@@ -41789,7 +41818,7 @@ yyreduce:
 					n->grantor = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 41793 "gram.c"
+#line 41822 "gram.c"
     break;
 
   case 1081: /* RevokeRoleStmt: REVOKE privilege_list FROM role_list opt_granted_by opt_drop_behavior  */
@@ -41805,7 +41834,7 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 41809 "gram.c"
+#line 41838 "gram.c"
     break;
 
   case 1082: /* RevokeRoleStmt: REVOKE ColId OPTION FOR privilege_list FROM role_list opt_granted_by opt_drop_behavior  */
@@ -41824,19 +41853,19 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 41828 "gram.c"
+#line 41857 "gram.c"
     break;
 
   case 1083: /* grant_role_opt_list: grant_role_opt_list ',' grant_role_opt  */
 #line 8147 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt)); }
-#line 41834 "gram.c"
+#line 41863 "gram.c"
     break;
 
   case 1084: /* grant_role_opt_list: grant_role_opt  */
 #line 8148 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 41840 "gram.c"
+#line 41869 "gram.c"
     break;
 
   case 1085: /* grant_role_opt: ColLabel grant_role_opt_value  */
@@ -41844,37 +41873,37 @@ yyreduce:
                         {
 				(yyval.defelt) = makeDefElem(pstrdup((yyvsp[-1].str)), (yyvsp[0].node), (yylsp[-1]));
 			}
-#line 41848 "gram.c"
+#line 41877 "gram.c"
     break;
 
   case 1086: /* grant_role_opt_value: OPTION  */
 #line 8159 "gram.y"
                                         { (yyval.node) = (Node *) makeBoolean(true); }
-#line 41854 "gram.c"
+#line 41883 "gram.c"
     break;
 
   case 1087: /* grant_role_opt_value: TRUE_P  */
 #line 8160 "gram.y"
                                         { (yyval.node) = (Node *) makeBoolean(true); }
-#line 41860 "gram.c"
+#line 41889 "gram.c"
     break;
 
   case 1088: /* grant_role_opt_value: FALSE_P  */
 #line 8161 "gram.y"
                                         { (yyval.node) = (Node *) makeBoolean(false); }
-#line 41866 "gram.c"
+#line 41895 "gram.c"
     break;
 
   case 1089: /* opt_granted_by: GRANTED BY RoleSpec  */
 #line 8164 "gram.y"
                                                                                 { (yyval.rolespec) = (yyvsp[0].rolespec); }
-#line 41872 "gram.c"
+#line 41901 "gram.c"
     break;
 
   case 1090: /* opt_granted_by: %empty  */
 #line 8165 "gram.y"
                                                                                                         { (yyval.rolespec) = NULL; }
-#line 41878 "gram.c"
+#line 41907 "gram.c"
     break;
 
   case 1091: /* AlterDefaultPrivilegesStmt: ALTER DEFAULT PRIVILEGES DefACLOptionList DefACLAction  */
@@ -41886,19 +41915,19 @@ yyreduce:
 					n->action = (GrantStmt *) (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 41890 "gram.c"
+#line 41919 "gram.c"
     break;
 
   case 1092: /* DefACLOptionList: DefACLOptionList DefACLOption  */
 #line 8186 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 41896 "gram.c"
+#line 41925 "gram.c"
     break;
 
   case 1093: /* DefACLOptionList: %empty  */
 #line 8187 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 41902 "gram.c"
+#line 41931 "gram.c"
     break;
 
   case 1094: /* DefACLOption: IN_P SCHEMA name_list  */
@@ -41906,7 +41935,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("schemas", (Node *) (yyvsp[0].list), (yylsp[-2]));
 				}
-#line 41910 "gram.c"
+#line 41939 "gram.c"
     break;
 
   case 1095: /* DefACLOption: FOR ROLE role_list  */
@@ -41914,7 +41943,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("roles", (Node *) (yyvsp[0].list), (yylsp[-2]));
 				}
-#line 41918 "gram.c"
+#line 41947 "gram.c"
     break;
 
   case 1096: /* DefACLOption: FOR USER role_list  */
@@ -41922,7 +41951,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("roles", (Node *) (yyvsp[0].list), (yylsp[-2]));
 				}
-#line 41926 "gram.c"
+#line 41955 "gram.c"
     break;
 
   case 1097: /* DefACLAction: GRANT privileges ON defacl_privilege_target TO grantee_list opt_grant_grant_option  */
@@ -41939,7 +41968,7 @@ yyreduce:
 					n->grant_option = (yyvsp[0].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 41943 "gram.c"
+#line 41972 "gram.c"
     break;
 
   case 1098: /* DefACLAction: REVOKE privileges ON defacl_privilege_target FROM grantee_list opt_drop_behavior  */
@@ -41957,7 +41986,7 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 41961 "gram.c"
+#line 41990 "gram.c"
     break;
 
   case 1099: /* DefACLAction: REVOKE GRANT OPTION FOR privileges ON defacl_privilege_target FROM grantee_list opt_drop_behavior  */
@@ -41975,49 +42004,49 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 41979 "gram.c"
+#line 42008 "gram.c"
     break;
 
   case 1100: /* defacl_privilege_target: TABLES  */
 #line 8257 "gram.y"
                                                 { (yyval.ival) = OBJECT_TABLE; }
-#line 41985 "gram.c"
+#line 42014 "gram.c"
     break;
 
   case 1101: /* defacl_privilege_target: FUNCTIONS  */
 #line 8258 "gram.y"
                                                 { (yyval.ival) = OBJECT_FUNCTION; }
-#line 41991 "gram.c"
+#line 42020 "gram.c"
     break;
 
   case 1102: /* defacl_privilege_target: ROUTINES  */
 #line 8259 "gram.y"
                                                 { (yyval.ival) = OBJECT_FUNCTION; }
-#line 41997 "gram.c"
+#line 42026 "gram.c"
     break;
 
   case 1103: /* defacl_privilege_target: SEQUENCES  */
 #line 8260 "gram.y"
                                                 { (yyval.ival) = OBJECT_SEQUENCE; }
-#line 42003 "gram.c"
+#line 42032 "gram.c"
     break;
 
   case 1104: /* defacl_privilege_target: TYPES_P  */
 #line 8261 "gram.y"
                                                 { (yyval.ival) = OBJECT_TYPE; }
-#line 42009 "gram.c"
+#line 42038 "gram.c"
     break;
 
   case 1105: /* defacl_privilege_target: SCHEMAS  */
 #line 8262 "gram.y"
                                                 { (yyval.ival) = OBJECT_SCHEMA; }
-#line 42015 "gram.c"
+#line 42044 "gram.c"
     break;
 
   case 1106: /* defacl_privilege_target: LARGE_P OBJECTS_P  */
 #line 8263 "gram.y"
                                                 { (yyval.ival) = OBJECT_LARGEOBJECT; }
-#line 42021 "gram.c"
+#line 42050 "gram.c"
     break;
 
   case 1107: /* IndexStmt: CREATE opt_unique INDEX opt_concurrently opt_single_name ON relation_expr access_method_clause '(' index_params ')' opt_include opt_unique_null_treatment opt_reloptions OptTableSpace where_clause  */
@@ -42051,7 +42080,7 @@ yyreduce:
 					n->reset_default_tblspc = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 42055 "gram.c"
+#line 42084 "gram.c"
     break;
 
   case 1108: /* IndexStmt: CREATE opt_unique INDEX opt_concurrently IF_P NOT EXISTS name ON relation_expr access_method_clause '(' index_params ')' opt_include opt_unique_null_treatment opt_reloptions OptTableSpace where_clause  */
@@ -42085,43 +42114,43 @@ yyreduce:
 					n->reset_default_tblspc = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 42089 "gram.c"
+#line 42118 "gram.c"
     break;
 
   case 1109: /* opt_unique: UNIQUE  */
 #line 8342 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 42095 "gram.c"
+#line 42124 "gram.c"
     break;
 
   case 1110: /* opt_unique: %empty  */
 #line 8343 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 42101 "gram.c"
+#line 42130 "gram.c"
     break;
 
   case 1111: /* access_method_clause: USING name  */
 #line 8347 "gram.y"
                                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 42107 "gram.c"
+#line 42136 "gram.c"
     break;
 
   case 1112: /* access_method_clause: %empty  */
 #line 8348 "gram.y"
                                                                                                 { (yyval.str) = DEFAULT_INDEX_TYPE; }
-#line 42113 "gram.c"
+#line 42142 "gram.c"
     break;
 
   case 1113: /* index_params: index_elem  */
 #line 8351 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].ielem)); }
-#line 42119 "gram.c"
+#line 42148 "gram.c"
     break;
 
   case 1114: /* index_params: index_params ',' index_elem  */
 #line 8352 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].ielem)); }
-#line 42125 "gram.c"
+#line 42154 "gram.c"
     break;
 
   case 1115: /* index_elem_options: opt_collate opt_qualified_name opt_asc_desc opt_nulls_order  */
@@ -42137,7 +42166,7 @@ yyreduce:
 			(yyval.ielem)->ordering = (yyvsp[-1].ival);
 			(yyval.ielem)->nulls_ordering = (yyvsp[0].ival);
 		}
-#line 42141 "gram.c"
+#line 42170 "gram.c"
     break;
 
   case 1116: /* index_elem_options: opt_collate any_name reloptions opt_asc_desc opt_nulls_order  */
@@ -42153,7 +42182,7 @@ yyreduce:
 			(yyval.ielem)->ordering = (yyvsp[-1].ival);
 			(yyval.ielem)->nulls_ordering = (yyvsp[0].ival);
 		}
-#line 42157 "gram.c"
+#line 42186 "gram.c"
     break;
 
   case 1117: /* index_elem: ColId index_elem_options  */
@@ -42162,7 +42191,7 @@ yyreduce:
 					(yyval.ielem) = (yyvsp[0].ielem);
 					(yyval.ielem)->name = (yyvsp[-1].str);
 				}
-#line 42166 "gram.c"
+#line 42195 "gram.c"
     break;
 
   case 1118: /* index_elem: func_expr_windowless index_elem_options  */
@@ -42171,7 +42200,7 @@ yyreduce:
 					(yyval.ielem) = (yyvsp[0].ielem);
 					(yyval.ielem)->expr = (yyvsp[-1].node);
 				}
-#line 42175 "gram.c"
+#line 42204 "gram.c"
     break;
 
   case 1119: /* index_elem: '(' a_expr ')' index_elem_options  */
@@ -42180,79 +42209,79 @@ yyreduce:
 					(yyval.ielem) = (yyvsp[0].ielem);
 					(yyval.ielem)->expr = (yyvsp[-2].node);
 				}
-#line 42184 "gram.c"
+#line 42213 "gram.c"
     break;
 
   case 1120: /* opt_include: INCLUDE '(' index_including_params ')'  */
 #line 8405 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 42190 "gram.c"
+#line 42219 "gram.c"
     break;
 
   case 1121: /* opt_include: %empty  */
 #line 8406 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 42196 "gram.c"
+#line 42225 "gram.c"
     break;
 
   case 1122: /* index_including_params: index_elem  */
 #line 8409 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].ielem)); }
-#line 42202 "gram.c"
+#line 42231 "gram.c"
     break;
 
   case 1123: /* index_including_params: index_including_params ',' index_elem  */
 #line 8410 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].ielem)); }
-#line 42208 "gram.c"
+#line 42237 "gram.c"
     break;
 
   case 1124: /* opt_collate: COLLATE any_name  */
 #line 8413 "gram.y"
                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 42214 "gram.c"
+#line 42243 "gram.c"
     break;
 
   case 1125: /* opt_collate: %empty  */
 #line 8414 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 42220 "gram.c"
+#line 42249 "gram.c"
     break;
 
   case 1126: /* opt_asc_desc: ASC  */
 #line 8418 "gram.y"
                                                                         { (yyval.ival) = SORTBY_ASC; }
-#line 42226 "gram.c"
+#line 42255 "gram.c"
     break;
 
   case 1127: /* opt_asc_desc: DESC  */
 #line 8419 "gram.y"
                                                                                 { (yyval.ival) = SORTBY_DESC; }
-#line 42232 "gram.c"
+#line 42261 "gram.c"
     break;
 
   case 1128: /* opt_asc_desc: %empty  */
 #line 8420 "gram.y"
                                                                                 { (yyval.ival) = SORTBY_DEFAULT; }
-#line 42238 "gram.c"
+#line 42267 "gram.c"
     break;
 
   case 1129: /* opt_nulls_order: NULLS_LA FIRST_P  */
 #line 8423 "gram.y"
                                                         { (yyval.ival) = SORTBY_NULLS_FIRST; }
-#line 42244 "gram.c"
+#line 42273 "gram.c"
     break;
 
   case 1130: /* opt_nulls_order: NULLS_LA LAST_P  */
 #line 8424 "gram.y"
                                                                         { (yyval.ival) = SORTBY_NULLS_LAST; }
-#line 42250 "gram.c"
+#line 42279 "gram.c"
     break;
 
   case 1131: /* opt_nulls_order: %empty  */
 #line 8425 "gram.y"
                                                                                 { (yyval.ival) = SORTBY_NULLS_DEFAULT; }
-#line 42256 "gram.c"
+#line 42285 "gram.c"
     break;
 
   case 1132: /* CreateFunctionStmt: CREATE opt_or_replace FUNCTION func_name func_args_with_defaults RETURNS func_return opt_createfunc_opt_list opt_routine_body  */
@@ -42269,7 +42298,7 @@ yyreduce:
 					n->sql_body = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 42273 "gram.c"
+#line 42302 "gram.c"
     break;
 
   case 1133: /* CreateFunctionStmt: CREATE opt_or_replace FUNCTION func_name func_args_with_defaults RETURNS TABLE '(' table_func_column_list ')' opt_createfunc_opt_list opt_routine_body  */
@@ -42287,7 +42316,7 @@ yyreduce:
 					n->sql_body = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 42291 "gram.c"
+#line 42320 "gram.c"
     break;
 
   case 1134: /* CreateFunctionStmt: CREATE opt_or_replace FUNCTION func_name func_args_with_defaults opt_createfunc_opt_list opt_routine_body  */
@@ -42304,7 +42333,7 @@ yyreduce:
 					n->sql_body = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 42308 "gram.c"
+#line 42337 "gram.c"
     break;
 
   case 1135: /* CreateFunctionStmt: CREATE opt_or_replace PROCEDURE func_name func_args_with_defaults opt_createfunc_opt_list opt_routine_body  */
@@ -42321,55 +42350,55 @@ yyreduce:
 					n->sql_body = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 42325 "gram.c"
+#line 42354 "gram.c"
     break;
 
   case 1136: /* opt_or_replace: OR REPLACE  */
 #line 8501 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 42331 "gram.c"
+#line 42360 "gram.c"
     break;
 
   case 1137: /* opt_or_replace: %empty  */
 #line 8502 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 42337 "gram.c"
+#line 42366 "gram.c"
     break;
 
   case 1138: /* func_args: '(' func_args_list ')'  */
 #line 8505 "gram.y"
                                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 42343 "gram.c"
+#line 42372 "gram.c"
     break;
 
   case 1139: /* func_args: '(' ')'  */
 #line 8506 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 42349 "gram.c"
+#line 42378 "gram.c"
     break;
 
   case 1140: /* func_args_list: func_arg  */
 #line 8510 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].fun_param)); }
-#line 42355 "gram.c"
+#line 42384 "gram.c"
     break;
 
   case 1141: /* func_args_list: func_args_list ',' func_arg  */
 #line 8511 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].fun_param)); }
-#line 42361 "gram.c"
+#line 42390 "gram.c"
     break;
 
   case 1142: /* function_with_argtypes_list: function_with_argtypes  */
 #line 8515 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].objwithargs)); }
-#line 42367 "gram.c"
+#line 42396 "gram.c"
     break;
 
   case 1143: /* function_with_argtypes_list: function_with_argtypes_list ',' function_with_argtypes  */
 #line 8517 "gram.y"
                                                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].objwithargs)); }
-#line 42373 "gram.c"
+#line 42402 "gram.c"
     break;
 
   case 1144: /* function_with_argtypes: func_name func_args  */
@@ -42382,7 +42411,7 @@ yyreduce:
 					n->objfuncargs = (yyvsp[0].list);
 					(yyval.objwithargs) = n;
 				}
-#line 42386 "gram.c"
+#line 42415 "gram.c"
     break;
 
   case 1145: /* function_with_argtypes: type_func_name_keyword  */
@@ -42394,7 +42423,7 @@ yyreduce:
 					n->args_unspecified = true;
 					(yyval.objwithargs) = n;
 				}
-#line 42398 "gram.c"
+#line 42427 "gram.c"
     break;
 
   case 1146: /* function_with_argtypes: ColId  */
@@ -42406,7 +42435,7 @@ yyreduce:
 					n->args_unspecified = true;
 					(yyval.objwithargs) = n;
 				}
-#line 42410 "gram.c"
+#line 42439 "gram.c"
     break;
 
   case 1147: /* function_with_argtypes: ColId indirection  */
@@ -42419,31 +42448,31 @@ yyreduce:
 					n->args_unspecified = true;
 					(yyval.objwithargs) = n;
 				}
-#line 42423 "gram.c"
+#line 42452 "gram.c"
     break;
 
   case 1148: /* func_args_with_defaults: '(' func_args_with_defaults_list ')'  */
 #line 8567 "gram.y"
                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 42429 "gram.c"
+#line 42458 "gram.c"
     break;
 
   case 1149: /* func_args_with_defaults: '(' ')'  */
 #line 8568 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 42435 "gram.c"
+#line 42464 "gram.c"
     break;
 
   case 1150: /* func_args_with_defaults_list: func_arg_with_default  */
 #line 8572 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].fun_param)); }
-#line 42441 "gram.c"
+#line 42470 "gram.c"
     break;
 
   case 1151: /* func_args_with_defaults_list: func_args_with_defaults_list ',' func_arg_with_default  */
 #line 8574 "gram.y"
                                                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].fun_param)); }
-#line 42447 "gram.c"
+#line 42476 "gram.c"
     break;
 
   case 1152: /* func_arg: arg_class param_name func_type  */
@@ -42458,7 +42487,7 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.fun_param) = n;
 				}
-#line 42462 "gram.c"
+#line 42491 "gram.c"
     break;
 
   case 1153: /* func_arg: param_name arg_class func_type  */
@@ -42473,7 +42502,7 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.fun_param) = n;
 				}
-#line 42477 "gram.c"
+#line 42506 "gram.c"
     break;
 
   case 1154: /* func_arg: param_name func_type  */
@@ -42488,7 +42517,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.fun_param) = n;
 				}
-#line 42492 "gram.c"
+#line 42521 "gram.c"
     break;
 
   case 1155: /* func_arg: arg_class func_type  */
@@ -42503,7 +42532,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.fun_param) = n;
 				}
-#line 42507 "gram.c"
+#line 42536 "gram.c"
     break;
 
   case 1156: /* func_arg: func_type  */
@@ -42518,37 +42547,37 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.fun_param) = n;
 				}
-#line 42522 "gram.c"
+#line 42551 "gram.c"
     break;
 
   case 1157: /* arg_class: IN_P  */
 #line 8646 "gram.y"
                                                                                 { (yyval.fun_param_mode) = FUNC_PARAM_IN; }
-#line 42528 "gram.c"
+#line 42557 "gram.c"
     break;
 
   case 1158: /* arg_class: OUT_P  */
 #line 8647 "gram.y"
                                                                                         { (yyval.fun_param_mode) = FUNC_PARAM_OUT; }
-#line 42534 "gram.c"
+#line 42563 "gram.c"
     break;
 
   case 1159: /* arg_class: INOUT  */
 #line 8648 "gram.y"
                                                                                         { (yyval.fun_param_mode) = FUNC_PARAM_INOUT; }
-#line 42540 "gram.c"
+#line 42569 "gram.c"
     break;
 
   case 1160: /* arg_class: IN_P OUT_P  */
 #line 8649 "gram.y"
                                                                                 { (yyval.fun_param_mode) = FUNC_PARAM_INOUT; }
-#line 42546 "gram.c"
+#line 42575 "gram.c"
     break;
 
   case 1161: /* arg_class: VARIADIC  */
 #line 8650 "gram.y"
                                                                                         { (yyval.fun_param_mode) = FUNC_PARAM_VARIADIC; }
-#line 42552 "gram.c"
+#line 42581 "gram.c"
     break;
 
   case 1163: /* func_return: func_type  */
@@ -42560,13 +42589,13 @@ yyreduce:
 					 */
 					(yyval.typnam) = (yyvsp[0].typnam);
 				}
-#line 42564 "gram.c"
+#line 42593 "gram.c"
     break;
 
   case 1164: /* func_type: Typename  */
 #line 8675 "gram.y"
                                                                                         { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 42570 "gram.c"
+#line 42599 "gram.c"
     break;
 
   case 1165: /* func_type: type_function_name attrs '%' TYPE_P  */
@@ -42576,7 +42605,7 @@ yyreduce:
 					(yyval.typnam)->pct_type = true;
 					(yyval.typnam)->location = (yylsp[-3]);
 				}
-#line 42580 "gram.c"
+#line 42609 "gram.c"
     break;
 
   case 1166: /* func_type: SETOF type_function_name attrs '%' TYPE_P  */
@@ -42587,7 +42616,7 @@ yyreduce:
 					(yyval.typnam)->setof = true;
 					(yyval.typnam)->location = (yylsp[-3]);
 				}
-#line 42591 "gram.c"
+#line 42620 "gram.c"
     break;
 
   case 1167: /* func_arg_with_default: func_arg  */
@@ -42595,7 +42624,7 @@ yyreduce:
                                 {
 					(yyval.fun_param) = (yyvsp[0].fun_param);
 				}
-#line 42599 "gram.c"
+#line 42628 "gram.c"
     break;
 
   case 1168: /* func_arg_with_default: func_arg DEFAULT a_expr  */
@@ -42604,7 +42633,7 @@ yyreduce:
 					(yyval.fun_param) = (yyvsp[-2].fun_param);
 					(yyval.fun_param)->defexpr = (yyvsp[0].node);
 				}
-#line 42608 "gram.c"
+#line 42637 "gram.c"
     break;
 
   case 1169: /* func_arg_with_default: func_arg '=' a_expr  */
@@ -42613,7 +42642,7 @@ yyreduce:
 					(yyval.fun_param) = (yyvsp[-2].fun_param);
 					(yyval.fun_param)->defexpr = (yyvsp[0].node);
 				}
-#line 42617 "gram.c"
+#line 42646 "gram.c"
     break;
 
   case 1170: /* aggr_arg: func_arg  */
@@ -42628,7 +42657,7 @@ yyreduce:
 								 parser_errposition((yylsp[0]))));
 					(yyval.fun_param) = (yyvsp[0].fun_param);
 				}
-#line 42632 "gram.c"
+#line 42661 "gram.c"
     break;
 
   case 1171: /* aggr_args: '(' '*' ')'  */
@@ -42636,7 +42665,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2(NIL, makeInteger(-1));
 				}
-#line 42640 "gram.c"
+#line 42669 "gram.c"
     break;
 
   case 1172: /* aggr_args: '(' aggr_args_list ')'  */
@@ -42644,7 +42673,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2((yyvsp[-1].list), makeInteger(-1));
 				}
-#line 42648 "gram.c"
+#line 42677 "gram.c"
     break;
 
   case 1173: /* aggr_args: '(' ORDER BY aggr_args_list ')'  */
@@ -42652,7 +42681,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2((yyvsp[-1].list), makeInteger(0));
 				}
-#line 42656 "gram.c"
+#line 42685 "gram.c"
     break;
 
   case 1174: /* aggr_args: '(' aggr_args_list ORDER BY aggr_args_list ')'  */
@@ -42661,19 +42690,19 @@ yyreduce:
 					/* this is the only case requiring consistency checking */
 					(yyval.list) = makeOrderedSetArgs((yyvsp[-4].list), (yyvsp[-1].list), yyscanner);
 				}
-#line 42665 "gram.c"
+#line 42694 "gram.c"
     break;
 
   case 1175: /* aggr_args_list: aggr_arg  */
 #line 8771 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].fun_param)); }
-#line 42671 "gram.c"
+#line 42700 "gram.c"
     break;
 
   case 1176: /* aggr_args_list: aggr_args_list ',' aggr_arg  */
 #line 8772 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].fun_param)); }
-#line 42677 "gram.c"
+#line 42706 "gram.c"
     break;
 
   case 1177: /* aggregate_with_argtypes: func_name aggr_args  */
@@ -42686,37 +42715,37 @@ yyreduce:
 					n->objfuncargs = (List *) linitial((yyvsp[0].list));
 					(yyval.objwithargs) = n;
 				}
-#line 42690 "gram.c"
+#line 42719 "gram.c"
     break;
 
   case 1178: /* aggregate_with_argtypes_list: aggregate_with_argtypes  */
 #line 8788 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].objwithargs)); }
-#line 42696 "gram.c"
+#line 42725 "gram.c"
     break;
 
   case 1179: /* aggregate_with_argtypes_list: aggregate_with_argtypes_list ',' aggregate_with_argtypes  */
 #line 8790 "gram.y"
                                                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].objwithargs)); }
-#line 42702 "gram.c"
+#line 42731 "gram.c"
     break;
 
   case 1181: /* opt_createfunc_opt_list: %empty  */
 #line 8795 "gram.y"
                                     { (yyval.list) = NIL; }
-#line 42708 "gram.c"
+#line 42737 "gram.c"
     break;
 
   case 1182: /* createfunc_opt_list: createfunc_opt_item  */
 #line 8800 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 42714 "gram.c"
+#line 42743 "gram.c"
     break;
 
   case 1183: /* createfunc_opt_list: createfunc_opt_list createfunc_opt_item  */
 #line 8801 "gram.y"
                                                                   { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 42720 "gram.c"
+#line 42749 "gram.c"
     break;
 
   case 1184: /* common_func_opt_item: CALLED ON NULL_P INPUT_P  */
@@ -42724,7 +42753,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("strict", (Node *) makeBoolean(false), (yylsp[-3]));
 				}
-#line 42728 "gram.c"
+#line 42757 "gram.c"
     break;
 
   case 1185: /* common_func_opt_item: RETURNS NULL_P ON NULL_P INPUT_P  */
@@ -42732,7 +42761,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("strict", (Node *) makeBoolean(true), (yylsp[-4]));
 				}
-#line 42736 "gram.c"
+#line 42765 "gram.c"
     break;
 
   case 1186: /* common_func_opt_item: STRICT_P  */
@@ -42740,7 +42769,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("strict", (Node *) makeBoolean(true), (yylsp[0]));
 				}
-#line 42744 "gram.c"
+#line 42773 "gram.c"
     break;
 
   case 1187: /* common_func_opt_item: IMMUTABLE  */
@@ -42748,7 +42777,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("volatility", (Node *) makeString("immutable"), (yylsp[0]));
 				}
-#line 42752 "gram.c"
+#line 42781 "gram.c"
     break;
 
   case 1188: /* common_func_opt_item: STABLE  */
@@ -42756,7 +42785,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("volatility", (Node *) makeString("stable"), (yylsp[0]));
 				}
-#line 42760 "gram.c"
+#line 42789 "gram.c"
     break;
 
   case 1189: /* common_func_opt_item: VOLATILE  */
@@ -42764,7 +42793,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("volatility", (Node *) makeString("volatile"), (yylsp[0]));
 				}
-#line 42768 "gram.c"
+#line 42797 "gram.c"
     break;
 
   case 1190: /* common_func_opt_item: EXTERNAL SECURITY DEFINER  */
@@ -42772,7 +42801,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("security", (Node *) makeBoolean(true), (yylsp[-2]));
 				}
-#line 42776 "gram.c"
+#line 42805 "gram.c"
     break;
 
   case 1191: /* common_func_opt_item: EXTERNAL SECURITY INVOKER  */
@@ -42780,7 +42809,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("security", (Node *) makeBoolean(false), (yylsp[-2]));
 				}
-#line 42784 "gram.c"
+#line 42813 "gram.c"
     break;
 
   case 1192: /* common_func_opt_item: SECURITY DEFINER  */
@@ -42788,7 +42817,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("security", (Node *) makeBoolean(true), (yylsp[-1]));
 				}
-#line 42792 "gram.c"
+#line 42821 "gram.c"
     break;
 
   case 1193: /* common_func_opt_item: SECURITY INVOKER  */
@@ -42796,7 +42825,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("security", (Node *) makeBoolean(false), (yylsp[-1]));
 				}
-#line 42800 "gram.c"
+#line 42829 "gram.c"
     break;
 
   case 1194: /* common_func_opt_item: LEAKPROOF  */
@@ -42804,7 +42833,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("leakproof", (Node *) makeBoolean(true), (yylsp[0]));
 				}
-#line 42808 "gram.c"
+#line 42837 "gram.c"
     break;
 
   case 1195: /* common_func_opt_item: NOT LEAKPROOF  */
@@ -42812,7 +42841,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("leakproof", (Node *) makeBoolean(false), (yylsp[-1]));
 				}
-#line 42816 "gram.c"
+#line 42845 "gram.c"
     break;
 
   case 1196: /* common_func_opt_item: COST NumericOnly  */
@@ -42820,7 +42849,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("cost", (Node *) (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 42824 "gram.c"
+#line 42853 "gram.c"
     break;
 
   case 1197: /* common_func_opt_item: ROWS NumericOnly  */
@@ -42828,7 +42857,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("rows", (Node *) (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 42832 "gram.c"
+#line 42861 "gram.c"
     break;
 
   case 1198: /* common_func_opt_item: SUPPORT any_name  */
@@ -42836,7 +42865,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("support", (Node *) (yyvsp[0].list), (yylsp[-1]));
 				}
-#line 42840 "gram.c"
+#line 42869 "gram.c"
     break;
 
   case 1199: /* common_func_opt_item: FunctionSetResetClause  */
@@ -42845,7 +42874,7 @@ yyreduce:
 					/* we abuse the normal content of a DefElem here */
 					(yyval.defelt) = makeDefElem("set", (Node *) (yyvsp[0].vsetstmt), (yylsp[0]));
 				}
-#line 42849 "gram.c"
+#line 42878 "gram.c"
     break;
 
   case 1200: /* common_func_opt_item: PARALLEL ColId  */
@@ -42853,7 +42882,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("parallel", (Node *) makeString((yyvsp[0].str)), (yylsp[-1]));
 				}
-#line 42857 "gram.c"
+#line 42886 "gram.c"
     break;
 
   case 1201: /* createfunc_opt_item: AS func_as  */
@@ -42861,7 +42890,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("as", (Node *) (yyvsp[0].list), (yylsp[-1]));
 				}
-#line 42865 "gram.c"
+#line 42894 "gram.c"
     break;
 
   case 1202: /* createfunc_opt_item: LANGUAGE NonReservedWord_or_Sconst  */
@@ -42869,7 +42898,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("language", (Node *) makeString((yyvsp[0].str)), (yylsp[-1]));
 				}
-#line 42873 "gram.c"
+#line 42902 "gram.c"
     break;
 
   case 1203: /* createfunc_opt_item: TRANSFORM transform_type_list  */
@@ -42877,7 +42906,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("transform", (Node *) (yyvsp[0].list), (yylsp[-1]));
 				}
-#line 42881 "gram.c"
+#line 42910 "gram.c"
     break;
 
   case 1204: /* createfunc_opt_item: WINDOW  */
@@ -42885,7 +42914,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("window", (Node *) makeBoolean(true), (yylsp[0]));
 				}
-#line 42889 "gram.c"
+#line 42918 "gram.c"
     break;
 
   case 1205: /* createfunc_opt_item: common_func_opt_item  */
@@ -42893,13 +42922,13 @@ yyreduce:
                                 {
 					(yyval.defelt) = (yyvsp[0].defelt);
 				}
-#line 42897 "gram.c"
+#line 42926 "gram.c"
     break;
 
   case 1206: /* func_as: Sconst  */
 #line 8902 "gram.y"
                                                                 { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 42903 "gram.c"
+#line 42932 "gram.c"
     break;
 
   case 1207: /* func_as: Sconst ',' Sconst  */
@@ -42907,7 +42936,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2(makeString((yyvsp[-2].str)), makeString((yyvsp[0].str)));
 				}
-#line 42911 "gram.c"
+#line 42940 "gram.c"
     break;
 
   case 1208: /* ReturnStmt: RETURN a_expr  */
@@ -42918,7 +42947,7 @@ yyreduce:
 					r->returnval = (Node *) (yyvsp[0].node);
 					(yyval.node) = (Node *) r;
 				}
-#line 42922 "gram.c"
+#line 42951 "gram.c"
     break;
 
   case 1209: /* opt_routine_body: ReturnStmt  */
@@ -42926,7 +42955,7 @@ yyreduce:
                                 {
 					(yyval.node) = (yyvsp[0].node);
 				}
-#line 42930 "gram.c"
+#line 42959 "gram.c"
     break;
 
   case 1210: /* opt_routine_body: BEGIN_P ATOMIC routine_body_stmt_list END_P  */
@@ -42940,7 +42969,7 @@ yyreduce:
 					 */
 					(yyval.node) = (Node *) list_make1((yyvsp[-1].list));
 				}
-#line 42944 "gram.c"
+#line 42973 "gram.c"
     break;
 
   case 1211: /* opt_routine_body: %empty  */
@@ -42948,7 +42977,7 @@ yyreduce:
                                 {
 					(yyval.node) = NULL;
 				}
-#line 42952 "gram.c"
+#line 42981 "gram.c"
     break;
 
   case 1212: /* routine_body_stmt_list: routine_body_stmt_list routine_body_stmt ';'  */
@@ -42960,7 +42989,7 @@ yyreduce:
 					else
 						(yyval.list) = (yyvsp[-2].list);
 				}
-#line 42964 "gram.c"
+#line 42993 "gram.c"
     break;
 
   case 1213: /* routine_body_stmt_list: %empty  */
@@ -42968,31 +42997,31 @@ yyreduce:
                                 {
 					(yyval.list) = NIL;
 				}
-#line 42972 "gram.c"
+#line 43001 "gram.c"
     break;
 
   case 1216: /* transform_type_list: FOR TYPE_P Typename  */
 #line 8960 "gram.y"
                                             { (yyval.list) = list_make1((yyvsp[0].typnam)); }
-#line 42978 "gram.c"
+#line 43007 "gram.c"
     break;
 
   case 1217: /* transform_type_list: transform_type_list ',' FOR TYPE_P Typename  */
 #line 8961 "gram.y"
                                                                       { (yyval.list) = lappend((yyvsp[-4].list), (yyvsp[0].typnam)); }
-#line 42984 "gram.c"
+#line 43013 "gram.c"
     break;
 
   case 1218: /* opt_definition: WITH definition  */
 #line 8965 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 42990 "gram.c"
+#line 43019 "gram.c"
     break;
 
   case 1219: /* opt_definition: %empty  */
 #line 8966 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 42996 "gram.c"
+#line 43025 "gram.c"
     break;
 
   case 1220: /* table_func_column: param_name func_type  */
@@ -43007,7 +43036,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.fun_param) = n;
 				}
-#line 43011 "gram.c"
+#line 43040 "gram.c"
     break;
 
   case 1221: /* table_func_column_list: table_func_column  */
@@ -43015,7 +43044,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].fun_param));
 				}
-#line 43019 "gram.c"
+#line 43048 "gram.c"
     break;
 
   case 1222: /* table_func_column_list: table_func_column_list ',' table_func_column  */
@@ -43023,7 +43052,7 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].fun_param));
 				}
-#line 43027 "gram.c"
+#line 43056 "gram.c"
     break;
 
   case 1223: /* AlterFunctionStmt: ALTER FUNCTION function_with_argtypes alterfunc_opt_list opt_restrict  */
@@ -43036,7 +43065,7 @@ yyreduce:
 					n->actions = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 43040 "gram.c"
+#line 43069 "gram.c"
     break;
 
   case 1224: /* AlterFunctionStmt: ALTER PROCEDURE function_with_argtypes alterfunc_opt_list opt_restrict  */
@@ -43049,7 +43078,7 @@ yyreduce:
 					n->actions = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 43053 "gram.c"
+#line 43082 "gram.c"
     break;
 
   case 1225: /* AlterFunctionStmt: ALTER ROUTINE function_with_argtypes alterfunc_opt_list opt_restrict  */
@@ -43062,19 +43091,19 @@ yyreduce:
 					n->actions = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 43066 "gram.c"
+#line 43095 "gram.c"
     break;
 
   case 1226: /* alterfunc_opt_list: common_func_opt_item  */
 #line 9033 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 43072 "gram.c"
+#line 43101 "gram.c"
     break;
 
   case 1227: /* alterfunc_opt_list: alterfunc_opt_list common_func_opt_item  */
 #line 9034 "gram.y"
                                                                   { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 43078 "gram.c"
+#line 43107 "gram.c"
     break;
 
   case 1230: /* RemoveFuncStmt: DROP FUNCTION function_with_argtypes_list opt_drop_behavior  */
@@ -43089,7 +43118,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43093 "gram.c"
+#line 43122 "gram.c"
     break;
 
   case 1231: /* RemoveFuncStmt: DROP FUNCTION IF_P EXISTS function_with_argtypes_list opt_drop_behavior  */
@@ -43104,7 +43133,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43108 "gram.c"
+#line 43137 "gram.c"
     break;
 
   case 1232: /* RemoveFuncStmt: DROP PROCEDURE function_with_argtypes_list opt_drop_behavior  */
@@ -43119,7 +43148,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43123 "gram.c"
+#line 43152 "gram.c"
     break;
 
   case 1233: /* RemoveFuncStmt: DROP PROCEDURE IF_P EXISTS function_with_argtypes_list opt_drop_behavior  */
@@ -43134,7 +43163,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43138 "gram.c"
+#line 43167 "gram.c"
     break;
 
   case 1234: /* RemoveFuncStmt: DROP ROUTINE function_with_argtypes_list opt_drop_behavior  */
@@ -43149,7 +43178,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43153 "gram.c"
+#line 43182 "gram.c"
     break;
 
   case 1235: /* RemoveFuncStmt: DROP ROUTINE IF_P EXISTS function_with_argtypes_list opt_drop_behavior  */
@@ -43164,7 +43193,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43168 "gram.c"
+#line 43197 "gram.c"
     break;
 
   case 1236: /* RemoveAggrStmt: DROP AGGREGATE aggregate_with_argtypes_list opt_drop_behavior  */
@@ -43179,7 +43208,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43183 "gram.c"
+#line 43212 "gram.c"
     break;
 
   case 1237: /* RemoveAggrStmt: DROP AGGREGATE IF_P EXISTS aggregate_with_argtypes_list opt_drop_behavior  */
@@ -43194,7 +43223,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43198 "gram.c"
+#line 43227 "gram.c"
     break;
 
   case 1238: /* RemoveOperStmt: DROP OPERATOR operator_with_argtypes_list opt_drop_behavior  */
@@ -43209,7 +43238,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43213 "gram.c"
+#line 43242 "gram.c"
     break;
 
   case 1239: /* RemoveOperStmt: DROP OPERATOR IF_P EXISTS operator_with_argtypes_list opt_drop_behavior  */
@@ -43224,7 +43253,7 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43228 "gram.c"
+#line 43257 "gram.c"
     break;
 
   case 1240: /* oper_argtypes: '(' Typename ')'  */
@@ -43236,49 +43265,49 @@ yyreduce:
 							errhint("Use NONE to denote the missing argument of a unary operator."),
 							parser_errposition((yylsp[0]))));
 				}
-#line 43240 "gram.c"
+#line 43269 "gram.c"
     break;
 
   case 1241: /* oper_argtypes: '(' Typename ',' Typename ')'  */
 #line 9185 "gram.y"
                                         { (yyval.list) = list_make2((yyvsp[-3].typnam), (yyvsp[-1].typnam)); }
-#line 43246 "gram.c"
+#line 43275 "gram.c"
     break;
 
   case 1242: /* oper_argtypes: '(' NONE ',' Typename ')'  */
 #line 9187 "gram.y"
                                         { (yyval.list) = list_make2(NULL, (yyvsp[-1].typnam)); }
-#line 43252 "gram.c"
+#line 43281 "gram.c"
     break;
 
   case 1243: /* oper_argtypes: '(' Typename ',' NONE ')'  */
 #line 9189 "gram.y"
                                         { (yyval.list) = list_make2((yyvsp[-3].typnam), NULL); }
-#line 43258 "gram.c"
+#line 43287 "gram.c"
     break;
 
   case 1244: /* any_operator: all_Op  */
 #line 9194 "gram.y"
                                         { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 43264 "gram.c"
+#line 43293 "gram.c"
     break;
 
   case 1245: /* any_operator: ColId '.' any_operator  */
 #line 9196 "gram.y"
                                         { (yyval.list) = lcons(makeString((yyvsp[-2].str)), (yyvsp[0].list)); }
-#line 43270 "gram.c"
+#line 43299 "gram.c"
     break;
 
   case 1246: /* operator_with_argtypes_list: operator_with_argtypes  */
 #line 9200 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].objwithargs)); }
-#line 43276 "gram.c"
+#line 43305 "gram.c"
     break;
 
   case 1247: /* operator_with_argtypes_list: operator_with_argtypes_list ',' operator_with_argtypes  */
 #line 9202 "gram.y"
                                                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].objwithargs)); }
-#line 43282 "gram.c"
+#line 43311 "gram.c"
     break;
 
   case 1248: /* operator_with_argtypes: any_operator oper_argtypes  */
@@ -43290,7 +43319,7 @@ yyreduce:
 					n->objargs = (yyvsp[0].list);
 					(yyval.objwithargs) = n;
 				}
-#line 43294 "gram.c"
+#line 43323 "gram.c"
     break;
 
   case 1249: /* DoStmt: DO dostmt_opt_list  */
@@ -43301,19 +43330,19 @@ yyreduce:
 					n->args = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 43305 "gram.c"
+#line 43334 "gram.c"
     break;
 
   case 1250: /* dostmt_opt_list: dostmt_opt_item  */
 #line 9235 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 43311 "gram.c"
+#line 43340 "gram.c"
     break;
 
   case 1251: /* dostmt_opt_list: dostmt_opt_list dostmt_opt_item  */
 #line 9236 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 43317 "gram.c"
+#line 43346 "gram.c"
     break;
 
   case 1252: /* dostmt_opt_item: Sconst  */
@@ -43321,7 +43350,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("as", (Node *) makeString((yyvsp[0].str)), (yylsp[0]));
 				}
-#line 43325 "gram.c"
+#line 43354 "gram.c"
     break;
 
   case 1253: /* dostmt_opt_item: LANGUAGE NonReservedWord_or_Sconst  */
@@ -43329,7 +43358,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("language", (Node *) makeString((yyvsp[0].str)), (yylsp[-1]));
 				}
-#line 43333 "gram.c"
+#line 43362 "gram.c"
     break;
 
   case 1254: /* CreateCastStmt: CREATE CAST '(' Typename AS Typename ')' WITH FUNCTION function_with_argtypes cast_context  */
@@ -43344,7 +43373,7 @@ yyreduce:
 					n->inout = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43348 "gram.c"
+#line 43377 "gram.c"
     break;
 
   case 1255: /* CreateCastStmt: CREATE CAST '(' Typename AS Typename ')' WITHOUT FUNCTION cast_context  */
@@ -43359,7 +43388,7 @@ yyreduce:
 					n->inout = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43363 "gram.c"
+#line 43392 "gram.c"
     break;
 
   case 1256: /* CreateCastStmt: CREATE CAST '(' Typename AS Typename ')' WITH INOUT cast_context  */
@@ -43374,25 +43403,25 @@ yyreduce:
 					n->inout = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 43378 "gram.c"
+#line 43407 "gram.c"
     break;
 
   case 1257: /* cast_context: AS IMPLICIT_P  */
 #line 9294 "gram.y"
                                                                 { (yyval.ival) = COERCION_IMPLICIT; }
-#line 43384 "gram.c"
+#line 43413 "gram.c"
     break;
 
   case 1258: /* cast_context: AS ASSIGNMENT  */
 #line 9295 "gram.y"
                                                                                 { (yyval.ival) = COERCION_ASSIGNMENT; }
-#line 43390 "gram.c"
+#line 43419 "gram.c"
     break;
 
   case 1259: /* cast_context: %empty  */
 #line 9296 "gram.y"
                                                                                         { (yyval.ival) = COERCION_EXPLICIT; }
-#line 43396 "gram.c"
+#line 43425 "gram.c"
     break;
 
   case 1260: /* DropCastStmt: DROP CAST opt_if_exists '(' Typename AS Typename ')' opt_drop_behavior  */
@@ -43407,19 +43436,19 @@ yyreduce:
 					n->concurrent = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43411 "gram.c"
+#line 43440 "gram.c"
     break;
 
   case 1261: /* opt_if_exists: IF_P EXISTS  */
 #line 9313 "gram.y"
                                                                         { (yyval.boolean) = true; }
-#line 43417 "gram.c"
+#line 43446 "gram.c"
     break;
 
   case 1262: /* opt_if_exists: %empty  */
 #line 9314 "gram.y"
                                                                                         { (yyval.boolean) = false; }
-#line 43423 "gram.c"
+#line 43452 "gram.c"
     break;
 
   case 1263: /* CreateTransformStmt: CREATE opt_or_replace TRANSFORM FOR Typename LANGUAGE name '(' transform_element_list ')'  */
@@ -43434,7 +43463,7 @@ yyreduce:
 					n->tosql = lsecond((yyvsp[-1].list));
 					(yyval.node) = (Node *) n;
 				}
-#line 43438 "gram.c"
+#line 43467 "gram.c"
     break;
 
   case 1264: /* transform_element_list: FROM SQL_P WITH FUNCTION function_with_argtypes ',' TO SQL_P WITH FUNCTION function_with_argtypes  */
@@ -43442,7 +43471,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2((yyvsp[-6].objwithargs), (yyvsp[0].objwithargs));
 				}
-#line 43446 "gram.c"
+#line 43475 "gram.c"
     break;
 
   case 1265: /* transform_element_list: TO SQL_P WITH FUNCTION function_with_argtypes ',' FROM SQL_P WITH FUNCTION function_with_argtypes  */
@@ -43450,7 +43479,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2((yyvsp[0].objwithargs), (yyvsp[-6].objwithargs));
 				}
-#line 43454 "gram.c"
+#line 43483 "gram.c"
     break;
 
   case 1266: /* transform_element_list: FROM SQL_P WITH FUNCTION function_with_argtypes  */
@@ -43458,7 +43487,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2((yyvsp[0].objwithargs), NULL);
 				}
-#line 43462 "gram.c"
+#line 43491 "gram.c"
     break;
 
   case 1267: /* transform_element_list: TO SQL_P WITH FUNCTION function_with_argtypes  */
@@ -43466,7 +43495,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2(NULL, (yyvsp[0].objwithargs));
 				}
-#line 43470 "gram.c"
+#line 43499 "gram.c"
     break;
 
   case 1268: /* DropTransformStmt: DROP TRANSFORM opt_if_exists FOR Typename LANGUAGE name opt_drop_behavior  */
@@ -43480,7 +43509,7 @@ yyreduce:
 					n->missing_ok = (yyvsp[-5].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 43484 "gram.c"
+#line 43513 "gram.c"
     break;
 
   case 1269: /* ReindexStmt: REINDEX opt_reindex_option_list reindex_target_relation opt_concurrently qualified_name  */
@@ -43497,7 +43526,7 @@ yyreduce:
 											makeDefElem("concurrently", NULL, (yylsp[-1])));
 					(yyval.node) = (Node *) n;
 				}
-#line 43501 "gram.c"
+#line 43530 "gram.c"
     break;
 
   case 1270: /* ReindexStmt: REINDEX opt_reindex_option_list SCHEMA opt_concurrently name  */
@@ -43514,7 +43543,7 @@ yyreduce:
 											makeDefElem("concurrently", NULL, (yylsp[-1])));
 					(yyval.node) = (Node *) n;
 				}
-#line 43518 "gram.c"
+#line 43547 "gram.c"
     break;
 
   case 1271: /* ReindexStmt: REINDEX opt_reindex_option_list reindex_target_all opt_concurrently opt_single_name  */
@@ -43531,43 +43560,43 @@ yyreduce:
 											makeDefElem("concurrently", NULL, (yylsp[-1])));
 					(yyval.node) = (Node *) n;
 				}
-#line 43535 "gram.c"
+#line 43564 "gram.c"
     break;
 
   case 1272: /* reindex_target_relation: INDEX  */
 #line 9419 "gram.y"
                                                                 { (yyval.ival) = REINDEX_OBJECT_INDEX; }
-#line 43541 "gram.c"
+#line 43570 "gram.c"
     break;
 
   case 1273: /* reindex_target_relation: TABLE  */
 #line 9420 "gram.y"
                                                                 { (yyval.ival) = REINDEX_OBJECT_TABLE; }
-#line 43547 "gram.c"
+#line 43576 "gram.c"
     break;
 
   case 1274: /* reindex_target_all: SYSTEM_P  */
 #line 9423 "gram.y"
                                                                 { (yyval.ival) = REINDEX_OBJECT_SYSTEM; }
-#line 43553 "gram.c"
+#line 43582 "gram.c"
     break;
 
   case 1275: /* reindex_target_all: DATABASE  */
 #line 9424 "gram.y"
                                                                 { (yyval.ival) = REINDEX_OBJECT_DATABASE; }
-#line 43559 "gram.c"
+#line 43588 "gram.c"
     break;
 
   case 1276: /* opt_reindex_option_list: '(' utility_option_list ')'  */
 #line 9427 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 43565 "gram.c"
+#line 43594 "gram.c"
     break;
 
   case 1277: /* opt_reindex_option_list: %empty  */
 #line 9428 "gram.y"
                                                                                         { (yyval.list) = NULL; }
-#line 43571 "gram.c"
+#line 43600 "gram.c"
     break;
 
   case 1278: /* AlterTblSpcStmt: ALTER TABLESPACE name SET reloptions  */
@@ -43581,7 +43610,7 @@ yyreduce:
 					n->isReset = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43585 "gram.c"
+#line 43614 "gram.c"
     break;
 
   case 1279: /* AlterTblSpcStmt: ALTER TABLESPACE name RESET reloptions  */
@@ -43595,7 +43624,7 @@ yyreduce:
 					n->isReset = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 43599 "gram.c"
+#line 43628 "gram.c"
     break;
 
   case 1280: /* RenameStmt: ALTER AGGREGATE aggregate_with_argtypes RENAME TO name  */
@@ -43609,7 +43638,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43613 "gram.c"
+#line 43642 "gram.c"
     break;
 
   case 1281: /* RenameStmt: ALTER COLLATION any_name RENAME TO name  */
@@ -43623,7 +43652,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43627 "gram.c"
+#line 43656 "gram.c"
     break;
 
   case 1282: /* RenameStmt: ALTER CONVERSION_P any_name RENAME TO name  */
@@ -43637,7 +43666,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43641 "gram.c"
+#line 43670 "gram.c"
     break;
 
   case 1283: /* RenameStmt: ALTER DATABASE name RENAME TO name  */
@@ -43651,7 +43680,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43655 "gram.c"
+#line 43684 "gram.c"
     break;
 
   case 1284: /* RenameStmt: ALTER DOMAIN_P any_name RENAME TO name  */
@@ -43665,7 +43694,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43669 "gram.c"
+#line 43698 "gram.c"
     break;
 
   case 1285: /* RenameStmt: ALTER DOMAIN_P any_name RENAME CONSTRAINT name TO name  */
@@ -43679,7 +43708,7 @@ yyreduce:
 					n->newname = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 43683 "gram.c"
+#line 43712 "gram.c"
     break;
 
   case 1286: /* RenameStmt: ALTER FOREIGN DATA_P WRAPPER name RENAME TO name  */
@@ -43693,7 +43722,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43697 "gram.c"
+#line 43726 "gram.c"
     break;
 
   case 1287: /* RenameStmt: ALTER FUNCTION function_with_argtypes RENAME TO name  */
@@ -43707,7 +43736,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43711 "gram.c"
+#line 43740 "gram.c"
     break;
 
   case 1288: /* RenameStmt: ALTER GROUP_P RoleId RENAME TO RoleId  */
@@ -43721,7 +43750,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43725 "gram.c"
+#line 43754 "gram.c"
     break;
 
   case 1289: /* RenameStmt: ALTER opt_procedural LANGUAGE name RENAME TO name  */
@@ -43735,7 +43764,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43739 "gram.c"
+#line 43768 "gram.c"
     break;
 
   case 1290: /* RenameStmt: ALTER OPERATOR CLASS any_name USING name RENAME TO name  */
@@ -43749,7 +43778,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43753 "gram.c"
+#line 43782 "gram.c"
     break;
 
   case 1291: /* RenameStmt: ALTER OPERATOR FAMILY any_name USING name RENAME TO name  */
@@ -43763,7 +43792,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43767 "gram.c"
+#line 43796 "gram.c"
     break;
 
   case 1292: /* RenameStmt: ALTER POLICY name ON qualified_name RENAME TO name  */
@@ -43778,7 +43807,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43782 "gram.c"
+#line 43811 "gram.c"
     break;
 
   case 1293: /* RenameStmt: ALTER POLICY IF_P EXISTS name ON qualified_name RENAME TO name  */
@@ -43793,7 +43822,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 43797 "gram.c"
+#line 43826 "gram.c"
     break;
 
   case 1294: /* RenameStmt: ALTER PROCEDURE function_with_argtypes RENAME TO name  */
@@ -43807,7 +43836,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43811 "gram.c"
+#line 43840 "gram.c"
     break;
 
   case 1295: /* RenameStmt: ALTER PUBLICATION name RENAME TO name  */
@@ -43821,7 +43850,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43825 "gram.c"
+#line 43854 "gram.c"
     break;
 
   case 1296: /* RenameStmt: ALTER ROUTINE function_with_argtypes RENAME TO name  */
@@ -43835,7 +43864,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43839 "gram.c"
+#line 43868 "gram.c"
     break;
 
   case 1297: /* RenameStmt: ALTER SCHEMA name RENAME TO name  */
@@ -43849,7 +43878,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43853 "gram.c"
+#line 43882 "gram.c"
     break;
 
   case 1298: /* RenameStmt: ALTER SERVER name RENAME TO name  */
@@ -43863,7 +43892,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43867 "gram.c"
+#line 43896 "gram.c"
     break;
 
   case 1299: /* RenameStmt: ALTER SUBSCRIPTION name RENAME TO name  */
@@ -43877,7 +43906,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43881 "gram.c"
+#line 43910 "gram.c"
     break;
 
   case 1300: /* RenameStmt: ALTER TABLE relation_expr RENAME TO name  */
@@ -43892,7 +43921,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43896 "gram.c"
+#line 43925 "gram.c"
     break;
 
   case 1301: /* RenameStmt: ALTER TABLE IF_P EXISTS relation_expr RENAME TO name  */
@@ -43907,7 +43936,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 43911 "gram.c"
+#line 43940 "gram.c"
     break;
 
   case 1302: /* RenameStmt: ALTER SEQUENCE qualified_name RENAME TO name  */
@@ -43922,7 +43951,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43926 "gram.c"
+#line 43955 "gram.c"
     break;
 
   case 1303: /* RenameStmt: ALTER SEQUENCE IF_P EXISTS qualified_name RENAME TO name  */
@@ -43937,7 +43966,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 43941 "gram.c"
+#line 43970 "gram.c"
     break;
 
   case 1304: /* RenameStmt: ALTER VIEW qualified_name RENAME TO name  */
@@ -43952,7 +43981,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43956 "gram.c"
+#line 43985 "gram.c"
     break;
 
   case 1305: /* RenameStmt: ALTER VIEW IF_P EXISTS qualified_name RENAME TO name  */
@@ -43967,7 +43996,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 43971 "gram.c"
+#line 44000 "gram.c"
     break;
 
   case 1306: /* RenameStmt: ALTER MATERIALIZED VIEW qualified_name RENAME TO name  */
@@ -43982,7 +44011,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 43986 "gram.c"
+#line 44015 "gram.c"
     break;
 
   case 1307: /* RenameStmt: ALTER MATERIALIZED VIEW IF_P EXISTS qualified_name RENAME TO name  */
@@ -43997,7 +44026,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44001 "gram.c"
+#line 44030 "gram.c"
     break;
 
   case 1308: /* RenameStmt: ALTER INDEX qualified_name RENAME TO name  */
@@ -44012,7 +44041,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44016 "gram.c"
+#line 44045 "gram.c"
     break;
 
   case 1309: /* RenameStmt: ALTER INDEX IF_P EXISTS qualified_name RENAME TO name  */
@@ -44027,7 +44056,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44031 "gram.c"
+#line 44060 "gram.c"
     break;
 
   case 1310: /* RenameStmt: ALTER FOREIGN TABLE relation_expr RENAME TO name  */
@@ -44042,7 +44071,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44046 "gram.c"
+#line 44075 "gram.c"
     break;
 
   case 1311: /* RenameStmt: ALTER FOREIGN TABLE IF_P EXISTS relation_expr RENAME TO name  */
@@ -44057,7 +44086,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44061 "gram.c"
+#line 44090 "gram.c"
     break;
 
   case 1312: /* RenameStmt: ALTER TABLE relation_expr RENAME opt_column name TO name  */
@@ -44073,7 +44102,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44077 "gram.c"
+#line 44106 "gram.c"
     break;
 
   case 1313: /* RenameStmt: ALTER TABLE IF_P EXISTS relation_expr RENAME opt_column name TO name  */
@@ -44089,7 +44118,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44093 "gram.c"
+#line 44122 "gram.c"
     break;
 
   case 1314: /* RenameStmt: ALTER VIEW qualified_name RENAME opt_column name TO name  */
@@ -44105,7 +44134,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44109 "gram.c"
+#line 44138 "gram.c"
     break;
 
   case 1315: /* RenameStmt: ALTER VIEW IF_P EXISTS qualified_name RENAME opt_column name TO name  */
@@ -44121,7 +44150,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44125 "gram.c"
+#line 44154 "gram.c"
     break;
 
   case 1316: /* RenameStmt: ALTER MATERIALIZED VIEW qualified_name RENAME opt_column name TO name  */
@@ -44137,7 +44166,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44141 "gram.c"
+#line 44170 "gram.c"
     break;
 
   case 1317: /* RenameStmt: ALTER MATERIALIZED VIEW IF_P EXISTS qualified_name RENAME opt_column name TO name  */
@@ -44153,7 +44182,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44157 "gram.c"
+#line 44186 "gram.c"
     break;
 
   case 1318: /* RenameStmt: ALTER TABLE relation_expr RENAME CONSTRAINT name TO name  */
@@ -44168,7 +44197,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44172 "gram.c"
+#line 44201 "gram.c"
     break;
 
   case 1319: /* RenameStmt: ALTER TABLE IF_P EXISTS relation_expr RENAME CONSTRAINT name TO name  */
@@ -44183,7 +44212,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44187 "gram.c"
+#line 44216 "gram.c"
     break;
 
   case 1320: /* RenameStmt: ALTER FOREIGN TABLE relation_expr RENAME opt_column name TO name  */
@@ -44199,7 +44228,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44203 "gram.c"
+#line 44232 "gram.c"
     break;
 
   case 1321: /* RenameStmt: ALTER FOREIGN TABLE IF_P EXISTS relation_expr RENAME opt_column name TO name  */
@@ -44215,7 +44244,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44219 "gram.c"
+#line 44248 "gram.c"
     break;
 
   case 1322: /* RenameStmt: ALTER RULE name ON qualified_name RENAME TO name  */
@@ -44230,7 +44259,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44234 "gram.c"
+#line 44263 "gram.c"
     break;
 
   case 1323: /* RenameStmt: ALTER TRIGGER name ON qualified_name RENAME TO name  */
@@ -44245,7 +44274,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44249 "gram.c"
+#line 44278 "gram.c"
     break;
 
   case 1324: /* RenameStmt: ALTER EVENT TRIGGER name RENAME TO name  */
@@ -44258,7 +44287,7 @@ yyreduce:
 					n->newname = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 44262 "gram.c"
+#line 44291 "gram.c"
     break;
 
   case 1325: /* RenameStmt: ALTER ROLE RoleId RENAME TO RoleId  */
@@ -44272,7 +44301,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44276 "gram.c"
+#line 44305 "gram.c"
     break;
 
   case 1326: /* RenameStmt: ALTER USER RoleId RENAME TO RoleId  */
@@ -44286,7 +44315,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44290 "gram.c"
+#line 44319 "gram.c"
     break;
 
   case 1327: /* RenameStmt: ALTER TABLESPACE name RENAME TO name  */
@@ -44300,7 +44329,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44304 "gram.c"
+#line 44333 "gram.c"
     break;
 
   case 1328: /* RenameStmt: ALTER STATISTICS any_name RENAME TO name  */
@@ -44314,7 +44343,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44318 "gram.c"
+#line 44347 "gram.c"
     break;
 
   case 1329: /* RenameStmt: ALTER TEXT_P SEARCH PARSER any_name RENAME TO name  */
@@ -44328,7 +44357,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44332 "gram.c"
+#line 44361 "gram.c"
     break;
 
   case 1330: /* RenameStmt: ALTER TEXT_P SEARCH DICTIONARY any_name RENAME TO name  */
@@ -44342,7 +44371,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44346 "gram.c"
+#line 44375 "gram.c"
     break;
 
   case 1331: /* RenameStmt: ALTER TEXT_P SEARCH TEMPLATE any_name RENAME TO name  */
@@ -44356,7 +44385,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44360 "gram.c"
+#line 44389 "gram.c"
     break;
 
   case 1332: /* RenameStmt: ALTER TEXT_P SEARCH CONFIGURATION any_name RENAME TO name  */
@@ -44370,7 +44399,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44374 "gram.c"
+#line 44403 "gram.c"
     break;
 
   case 1333: /* RenameStmt: ALTER TYPE_P any_name RENAME TO name  */
@@ -44384,7 +44413,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44388 "gram.c"
+#line 44417 "gram.c"
     break;
 
   case 1334: /* RenameStmt: ALTER TYPE_P any_name RENAME ATTRIBUTE name TO name opt_drop_behavior  */
@@ -44401,19 +44430,19 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44405 "gram.c"
+#line 44434 "gram.c"
     break;
 
   case 1337: /* opt_set_data: SET DATA_P  */
 #line 10058 "gram.y"
                                                                                 { (yyval.ival) = 1; }
-#line 44411 "gram.c"
+#line 44440 "gram.c"
     break;
 
   case 1338: /* opt_set_data: %empty  */
 #line 10059 "gram.y"
                                                                                                 { (yyval.ival) = 0; }
-#line 44417 "gram.c"
+#line 44446 "gram.c"
     break;
 
   case 1339: /* AlterObjectDependsStmt: ALTER FUNCTION function_with_argtypes opt_no DEPENDS ON EXTENSION name  */
@@ -44427,7 +44456,7 @@ yyreduce:
 					n->remove = (yyvsp[-4].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 44431 "gram.c"
+#line 44460 "gram.c"
     break;
 
   case 1340: /* AlterObjectDependsStmt: ALTER PROCEDURE function_with_argtypes opt_no DEPENDS ON EXTENSION name  */
@@ -44441,7 +44470,7 @@ yyreduce:
 					n->remove = (yyvsp[-4].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 44445 "gram.c"
+#line 44474 "gram.c"
     break;
 
   case 1341: /* AlterObjectDependsStmt: ALTER ROUTINE function_with_argtypes opt_no DEPENDS ON EXTENSION name  */
@@ -44455,7 +44484,7 @@ yyreduce:
 					n->remove = (yyvsp[-4].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 44459 "gram.c"
+#line 44488 "gram.c"
     break;
 
   case 1342: /* AlterObjectDependsStmt: ALTER TRIGGER name ON qualified_name opt_no DEPENDS ON EXTENSION name  */
@@ -44470,7 +44499,7 @@ yyreduce:
 					n->remove = (yyvsp[-4].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 44474 "gram.c"
+#line 44503 "gram.c"
     break;
 
   case 1343: /* AlterObjectDependsStmt: ALTER MATERIALIZED VIEW qualified_name opt_no DEPENDS ON EXTENSION name  */
@@ -44484,7 +44513,7 @@ yyreduce:
 					n->remove = (yyvsp[-4].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 44488 "gram.c"
+#line 44517 "gram.c"
     break;
 
   case 1344: /* AlterObjectDependsStmt: ALTER INDEX qualified_name opt_no DEPENDS ON EXTENSION name  */
@@ -44498,19 +44527,19 @@ yyreduce:
 					n->remove = (yyvsp[-4].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 44502 "gram.c"
+#line 44531 "gram.c"
     break;
 
   case 1345: /* opt_no: NO  */
 #line 10132 "gram.y"
                                                 { (yyval.boolean) = true; }
-#line 44508 "gram.c"
+#line 44537 "gram.c"
     break;
 
   case 1346: /* opt_no: %empty  */
 #line 10133 "gram.y"
                                         { (yyval.boolean) = false;	}
-#line 44514 "gram.c"
+#line 44543 "gram.c"
     break;
 
   case 1347: /* AlterObjectSchemaStmt: ALTER AGGREGATE aggregate_with_argtypes SET SCHEMA name  */
@@ -44524,7 +44553,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44528 "gram.c"
+#line 44557 "gram.c"
     break;
 
   case 1348: /* AlterObjectSchemaStmt: ALTER COLLATION any_name SET SCHEMA name  */
@@ -44538,7 +44567,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44542 "gram.c"
+#line 44571 "gram.c"
     break;
 
   case 1349: /* AlterObjectSchemaStmt: ALTER CONVERSION_P any_name SET SCHEMA name  */
@@ -44552,7 +44581,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44556 "gram.c"
+#line 44585 "gram.c"
     break;
 
   case 1350: /* AlterObjectSchemaStmt: ALTER DOMAIN_P any_name SET SCHEMA name  */
@@ -44566,7 +44595,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44570 "gram.c"
+#line 44599 "gram.c"
     break;
 
   case 1351: /* AlterObjectSchemaStmt: ALTER EXTENSION name SET SCHEMA name  */
@@ -44580,7 +44609,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44584 "gram.c"
+#line 44613 "gram.c"
     break;
 
   case 1352: /* AlterObjectSchemaStmt: ALTER FUNCTION function_with_argtypes SET SCHEMA name  */
@@ -44594,7 +44623,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44598 "gram.c"
+#line 44627 "gram.c"
     break;
 
   case 1353: /* AlterObjectSchemaStmt: ALTER OPERATOR operator_with_argtypes SET SCHEMA name  */
@@ -44608,7 +44637,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44612 "gram.c"
+#line 44641 "gram.c"
     break;
 
   case 1354: /* AlterObjectSchemaStmt: ALTER OPERATOR CLASS any_name USING name SET SCHEMA name  */
@@ -44622,7 +44651,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44626 "gram.c"
+#line 44655 "gram.c"
     break;
 
   case 1355: /* AlterObjectSchemaStmt: ALTER OPERATOR FAMILY any_name USING name SET SCHEMA name  */
@@ -44636,7 +44665,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44640 "gram.c"
+#line 44669 "gram.c"
     break;
 
   case 1356: /* AlterObjectSchemaStmt: ALTER PROCEDURE function_with_argtypes SET SCHEMA name  */
@@ -44650,7 +44679,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44654 "gram.c"
+#line 44683 "gram.c"
     break;
 
   case 1357: /* AlterObjectSchemaStmt: ALTER ROUTINE function_with_argtypes SET SCHEMA name  */
@@ -44664,7 +44693,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44668 "gram.c"
+#line 44697 "gram.c"
     break;
 
   case 1358: /* AlterObjectSchemaStmt: ALTER TABLE relation_expr SET SCHEMA name  */
@@ -44678,7 +44707,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44682 "gram.c"
+#line 44711 "gram.c"
     break;
 
   case 1359: /* AlterObjectSchemaStmt: ALTER TABLE IF_P EXISTS relation_expr SET SCHEMA name  */
@@ -44692,7 +44721,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44696 "gram.c"
+#line 44725 "gram.c"
     break;
 
   case 1360: /* AlterObjectSchemaStmt: ALTER STATISTICS any_name SET SCHEMA name  */
@@ -44706,7 +44735,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44710 "gram.c"
+#line 44739 "gram.c"
     break;
 
   case 1361: /* AlterObjectSchemaStmt: ALTER TEXT_P SEARCH PARSER any_name SET SCHEMA name  */
@@ -44720,7 +44749,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44724 "gram.c"
+#line 44753 "gram.c"
     break;
 
   case 1362: /* AlterObjectSchemaStmt: ALTER TEXT_P SEARCH DICTIONARY any_name SET SCHEMA name  */
@@ -44734,7 +44763,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44738 "gram.c"
+#line 44767 "gram.c"
     break;
 
   case 1363: /* AlterObjectSchemaStmt: ALTER TEXT_P SEARCH TEMPLATE any_name SET SCHEMA name  */
@@ -44748,7 +44777,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44752 "gram.c"
+#line 44781 "gram.c"
     break;
 
   case 1364: /* AlterObjectSchemaStmt: ALTER TEXT_P SEARCH CONFIGURATION any_name SET SCHEMA name  */
@@ -44762,7 +44791,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44766 "gram.c"
+#line 44795 "gram.c"
     break;
 
   case 1365: /* AlterObjectSchemaStmt: ALTER SEQUENCE qualified_name SET SCHEMA name  */
@@ -44776,7 +44805,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44780 "gram.c"
+#line 44809 "gram.c"
     break;
 
   case 1366: /* AlterObjectSchemaStmt: ALTER SEQUENCE IF_P EXISTS qualified_name SET SCHEMA name  */
@@ -44790,7 +44819,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44794 "gram.c"
+#line 44823 "gram.c"
     break;
 
   case 1367: /* AlterObjectSchemaStmt: ALTER VIEW qualified_name SET SCHEMA name  */
@@ -44804,7 +44833,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44808 "gram.c"
+#line 44837 "gram.c"
     break;
 
   case 1368: /* AlterObjectSchemaStmt: ALTER VIEW IF_P EXISTS qualified_name SET SCHEMA name  */
@@ -44818,7 +44847,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44822 "gram.c"
+#line 44851 "gram.c"
     break;
 
   case 1369: /* AlterObjectSchemaStmt: ALTER MATERIALIZED VIEW qualified_name SET SCHEMA name  */
@@ -44832,7 +44861,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44836 "gram.c"
+#line 44865 "gram.c"
     break;
 
   case 1370: /* AlterObjectSchemaStmt: ALTER MATERIALIZED VIEW IF_P EXISTS qualified_name SET SCHEMA name  */
@@ -44846,7 +44875,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44850 "gram.c"
+#line 44879 "gram.c"
     break;
 
   case 1371: /* AlterObjectSchemaStmt: ALTER FOREIGN TABLE relation_expr SET SCHEMA name  */
@@ -44860,7 +44889,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44864 "gram.c"
+#line 44893 "gram.c"
     break;
 
   case 1372: /* AlterObjectSchemaStmt: ALTER FOREIGN TABLE IF_P EXISTS relation_expr SET SCHEMA name  */
@@ -44874,7 +44903,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 44878 "gram.c"
+#line 44907 "gram.c"
     break;
 
   case 1373: /* AlterObjectSchemaStmt: ALTER TYPE_P any_name SET SCHEMA name  */
@@ -44888,7 +44917,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 44892 "gram.c"
+#line 44921 "gram.c"
     break;
 
   case 1374: /* AlterOperatorStmt: ALTER OPERATOR operator_with_argtypes SET '(' operator_def_list ')'  */
@@ -44900,67 +44929,67 @@ yyreduce:
 					n->options = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 44904 "gram.c"
+#line 44933 "gram.c"
     break;
 
   case 1375: /* operator_def_list: operator_def_elem  */
 #line 10432 "gram.y"
                                                                                                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 44910 "gram.c"
+#line 44939 "gram.c"
     break;
 
   case 1376: /* operator_def_list: operator_def_list ',' operator_def_elem  */
 #line 10433 "gram.y"
                                                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt)); }
-#line 44916 "gram.c"
+#line 44945 "gram.c"
     break;
 
   case 1377: /* operator_def_elem: ColLabel '=' NONE  */
 #line 10437 "gram.y"
                                                 { (yyval.defelt) = makeDefElem((yyvsp[-2].str), NULL, (yylsp[-2])); }
-#line 44922 "gram.c"
+#line 44951 "gram.c"
     break;
 
   case 1378: /* operator_def_elem: ColLabel '=' operator_def_arg  */
 #line 10439 "gram.y"
                                                 { (yyval.defelt) = makeDefElem((yyvsp[-2].str), (Node *) (yyvsp[0].node), (yylsp[-2])); }
-#line 44928 "gram.c"
+#line 44957 "gram.c"
     break;
 
   case 1379: /* operator_def_elem: ColLabel  */
 #line 10441 "gram.y"
                                                 { (yyval.defelt) = makeDefElem((yyvsp[0].str), NULL, (yylsp[0])); }
-#line 44934 "gram.c"
+#line 44963 "gram.c"
     break;
 
   case 1380: /* operator_def_arg: func_type  */
 #line 10446 "gram.y"
                                                                                 { (yyval.node) = (Node *) (yyvsp[0].typnam); }
-#line 44940 "gram.c"
+#line 44969 "gram.c"
     break;
 
   case 1381: /* operator_def_arg: reserved_keyword  */
 #line 10447 "gram.y"
                                                                         { (yyval.node) = (Node *) makeString(pstrdup((yyvsp[0].keyword))); }
-#line 44946 "gram.c"
+#line 44975 "gram.c"
     break;
 
   case 1382: /* operator_def_arg: qual_all_Op  */
 #line 10448 "gram.y"
                                                                         { (yyval.node) = (Node *) (yyvsp[0].list); }
-#line 44952 "gram.c"
+#line 44981 "gram.c"
     break;
 
   case 1383: /* operator_def_arg: NumericOnly  */
 #line 10449 "gram.y"
                                                                         { (yyval.node) = (Node *) (yyvsp[0].node); }
-#line 44958 "gram.c"
+#line 44987 "gram.c"
     break;
 
   case 1384: /* operator_def_arg: Sconst  */
 #line 10450 "gram.y"
                                                                                 { (yyval.node) = (Node *) makeString((yyvsp[0].str)); }
-#line 44964 "gram.c"
+#line 44993 "gram.c"
     break;
 
   case 1385: /* AlterTypeStmt: ALTER TYPE_P any_name SET '(' operator_def_list ')'  */
@@ -44972,7 +45001,7 @@ yyreduce:
 					n->options = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 44976 "gram.c"
+#line 45005 "gram.c"
     break;
 
   case 1386: /* AlterOwnerStmt: ALTER AGGREGATE aggregate_with_argtypes OWNER TO RoleSpec  */
@@ -44985,7 +45014,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 44989 "gram.c"
+#line 45018 "gram.c"
     break;
 
   case 1387: /* AlterOwnerStmt: ALTER COLLATION any_name OWNER TO RoleSpec  */
@@ -44998,7 +45027,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45002 "gram.c"
+#line 45031 "gram.c"
     break;
 
   case 1388: /* AlterOwnerStmt: ALTER CONVERSION_P any_name OWNER TO RoleSpec  */
@@ -45011,7 +45040,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45015 "gram.c"
+#line 45044 "gram.c"
     break;
 
   case 1389: /* AlterOwnerStmt: ALTER DATABASE name OWNER TO RoleSpec  */
@@ -45024,7 +45053,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45028 "gram.c"
+#line 45057 "gram.c"
     break;
 
   case 1390: /* AlterOwnerStmt: ALTER DOMAIN_P any_name OWNER TO RoleSpec  */
@@ -45037,7 +45066,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45041 "gram.c"
+#line 45070 "gram.c"
     break;
 
   case 1391: /* AlterOwnerStmt: ALTER FUNCTION function_with_argtypes OWNER TO RoleSpec  */
@@ -45050,7 +45079,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45054 "gram.c"
+#line 45083 "gram.c"
     break;
 
   case 1392: /* AlterOwnerStmt: ALTER opt_procedural LANGUAGE name OWNER TO RoleSpec  */
@@ -45063,7 +45092,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45067 "gram.c"
+#line 45096 "gram.c"
     break;
 
   case 1393: /* AlterOwnerStmt: ALTER LARGE_P OBJECT_P NumericOnly OWNER TO RoleSpec  */
@@ -45076,7 +45105,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45080 "gram.c"
+#line 45109 "gram.c"
     break;
 
   case 1394: /* AlterOwnerStmt: ALTER OPERATOR operator_with_argtypes OWNER TO RoleSpec  */
@@ -45089,7 +45118,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45093 "gram.c"
+#line 45122 "gram.c"
     break;
 
   case 1395: /* AlterOwnerStmt: ALTER OPERATOR CLASS any_name USING name OWNER TO RoleSpec  */
@@ -45102,7 +45131,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45106 "gram.c"
+#line 45135 "gram.c"
     break;
 
   case 1396: /* AlterOwnerStmt: ALTER OPERATOR FAMILY any_name USING name OWNER TO RoleSpec  */
@@ -45115,7 +45144,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45119 "gram.c"
+#line 45148 "gram.c"
     break;
 
   case 1397: /* AlterOwnerStmt: ALTER PROCEDURE function_with_argtypes OWNER TO RoleSpec  */
@@ -45128,7 +45157,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45132 "gram.c"
+#line 45161 "gram.c"
     break;
 
   case 1398: /* AlterOwnerStmt: ALTER ROUTINE function_with_argtypes OWNER TO RoleSpec  */
@@ -45141,7 +45170,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45145 "gram.c"
+#line 45174 "gram.c"
     break;
 
   case 1399: /* AlterOwnerStmt: ALTER SCHEMA name OWNER TO RoleSpec  */
@@ -45154,7 +45183,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45158 "gram.c"
+#line 45187 "gram.c"
     break;
 
   case 1400: /* AlterOwnerStmt: ALTER TYPE_P any_name OWNER TO RoleSpec  */
@@ -45167,7 +45196,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45171 "gram.c"
+#line 45200 "gram.c"
     break;
 
   case 1401: /* AlterOwnerStmt: ALTER TABLESPACE name OWNER TO RoleSpec  */
@@ -45180,7 +45209,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45184 "gram.c"
+#line 45213 "gram.c"
     break;
 
   case 1402: /* AlterOwnerStmt: ALTER STATISTICS any_name OWNER TO RoleSpec  */
@@ -45193,7 +45222,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45197 "gram.c"
+#line 45226 "gram.c"
     break;
 
   case 1403: /* AlterOwnerStmt: ALTER TEXT_P SEARCH DICTIONARY any_name OWNER TO RoleSpec  */
@@ -45206,7 +45235,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45210 "gram.c"
+#line 45239 "gram.c"
     break;
 
   case 1404: /* AlterOwnerStmt: ALTER TEXT_P SEARCH CONFIGURATION any_name OWNER TO RoleSpec  */
@@ -45219,7 +45248,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45223 "gram.c"
+#line 45252 "gram.c"
     break;
 
   case 1405: /* AlterOwnerStmt: ALTER FOREIGN DATA_P WRAPPER name OWNER TO RoleSpec  */
@@ -45232,7 +45261,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45236 "gram.c"
+#line 45265 "gram.c"
     break;
 
   case 1406: /* AlterOwnerStmt: ALTER SERVER name OWNER TO RoleSpec  */
@@ -45245,7 +45274,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45249 "gram.c"
+#line 45278 "gram.c"
     break;
 
   case 1407: /* AlterOwnerStmt: ALTER EVENT TRIGGER name OWNER TO RoleSpec  */
@@ -45258,7 +45287,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45262 "gram.c"
+#line 45291 "gram.c"
     break;
 
   case 1408: /* AlterOwnerStmt: ALTER PUBLICATION name OWNER TO RoleSpec  */
@@ -45271,7 +45300,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45275 "gram.c"
+#line 45304 "gram.c"
     break;
 
   case 1409: /* AlterOwnerStmt: ALTER SUBSCRIPTION name OWNER TO RoleSpec  */
@@ -45284,7 +45313,7 @@ yyreduce:
 					n->newowner = (yyvsp[0].rolespec);
 					(yyval.node) = (Node *) n;
 				}
-#line 45288 "gram.c"
+#line 45317 "gram.c"
     break;
 
   case 1410: /* CreatePublicationStmt: CREATE PUBLICATION name opt_definition  */
@@ -45296,7 +45325,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45300 "gram.c"
+#line 45329 "gram.c"
     break;
 
   case 1411: /* CreatePublicationStmt: CREATE PUBLICATION name FOR ALL TABLES opt_definition  */
@@ -45309,7 +45338,7 @@ yyreduce:
 					n->for_all_tables = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 45313 "gram.c"
+#line 45342 "gram.c"
     break;
 
   case 1412: /* CreatePublicationStmt: CREATE PUBLICATION name FOR pub_obj_list opt_definition  */
@@ -45323,7 +45352,7 @@ yyreduce:
 					preprocess_pubobj_list(n->pubobjects, yyscanner);
 					(yyval.node) = (Node *) n;
 				}
-#line 45327 "gram.c"
+#line 45356 "gram.c"
     break;
 
   case 1413: /* PublicationObjSpec: TABLE relation_expr opt_column_list OptWhereClause  */
@@ -45336,7 +45365,7 @@ yyreduce:
 					(yyval.publicationobjectspec)->pubtable->columns = (yyvsp[-1].list);
 					(yyval.publicationobjectspec)->pubtable->whereClause = (yyvsp[0].node);
 				}
-#line 45340 "gram.c"
+#line 45369 "gram.c"
     break;
 
   case 1414: /* PublicationObjSpec: TABLES IN_P SCHEMA ColId  */
@@ -45347,7 +45376,7 @@ yyreduce:
 					(yyval.publicationobjectspec)->name = (yyvsp[0].str);
 					(yyval.publicationobjectspec)->location = (yylsp[0]);
 				}
-#line 45351 "gram.c"
+#line 45380 "gram.c"
     break;
 
   case 1415: /* PublicationObjSpec: TABLES IN_P SCHEMA CURRENT_SCHEMA  */
@@ -45357,7 +45386,7 @@ yyreduce:
 					(yyval.publicationobjectspec)->pubobjtype = PUBLICATIONOBJ_TABLES_IN_CUR_SCHEMA;
 					(yyval.publicationobjectspec)->location = (yylsp[0]);
 				}
-#line 45361 "gram.c"
+#line 45390 "gram.c"
     break;
 
   case 1416: /* PublicationObjSpec: ColId opt_column_list OptWhereClause  */
@@ -45388,7 +45417,7 @@ yyreduce:
 					}
 					(yyval.publicationobjectspec)->location = (yylsp[-2]);
 				}
-#line 45392 "gram.c"
+#line 45421 "gram.c"
     break;
 
   case 1417: /* PublicationObjSpec: ColId indirection opt_column_list OptWhereClause  */
@@ -45402,7 +45431,7 @@ yyreduce:
 					(yyval.publicationobjectspec)->pubtable->whereClause = (yyvsp[0].node);
 					(yyval.publicationobjectspec)->location = (yylsp[-3]);
 				}
-#line 45406 "gram.c"
+#line 45435 "gram.c"
     break;
 
   case 1418: /* PublicationObjSpec: extended_relation_expr opt_column_list OptWhereClause  */
@@ -45415,7 +45444,7 @@ yyreduce:
 					(yyval.publicationobjectspec)->pubtable->columns = (yyvsp[-1].list);
 					(yyval.publicationobjectspec)->pubtable->whereClause = (yyvsp[0].node);
 				}
-#line 45419 "gram.c"
+#line 45448 "gram.c"
     break;
 
   case 1419: /* PublicationObjSpec: CURRENT_SCHEMA  */
@@ -45425,19 +45454,19 @@ yyreduce:
 					(yyval.publicationobjectspec)->pubobjtype = PUBLICATIONOBJ_CONTINUATION;
 					(yyval.publicationobjectspec)->location = (yylsp[0]);
 				}
-#line 45429 "gram.c"
+#line 45458 "gram.c"
     break;
 
   case 1420: /* pub_obj_list: PublicationObjSpec  */
 #line 10834 "gram.y"
                                         { (yyval.list) = list_make1((yyvsp[0].publicationobjectspec)); }
-#line 45435 "gram.c"
+#line 45464 "gram.c"
     break;
 
   case 1421: /* pub_obj_list: pub_obj_list ',' PublicationObjSpec  */
 #line 10836 "gram.y"
                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].publicationobjectspec)); }
-#line 45441 "gram.c"
+#line 45470 "gram.c"
     break;
 
   case 1422: /* AlterPublicationStmt: ALTER PUBLICATION name SET definition  */
@@ -45449,7 +45478,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45453 "gram.c"
+#line 45482 "gram.c"
     break;
 
   case 1423: /* AlterPublicationStmt: ALTER PUBLICATION name ADD_P pub_obj_list  */
@@ -45463,7 +45492,7 @@ yyreduce:
 					n->action = AP_AddObjects;
 					(yyval.node) = (Node *) n;
 				}
-#line 45467 "gram.c"
+#line 45496 "gram.c"
     break;
 
   case 1424: /* AlterPublicationStmt: ALTER PUBLICATION name SET pub_obj_list  */
@@ -45477,7 +45506,7 @@ yyreduce:
 					n->action = AP_SetObjects;
 					(yyval.node) = (Node *) n;
 				}
-#line 45481 "gram.c"
+#line 45510 "gram.c"
     break;
 
   case 1425: /* AlterPublicationStmt: ALTER PUBLICATION name DROP pub_obj_list  */
@@ -45491,7 +45520,7 @@ yyreduce:
 					n->action = AP_DropObjects;
 					(yyval.node) = (Node *) n;
 				}
-#line 45495 "gram.c"
+#line 45524 "gram.c"
     break;
 
   case 1426: /* CreateSubscriptionStmt: CREATE SUBSCRIPTION name CONNECTION Sconst PUBLICATION name_list opt_definition  */
@@ -45505,7 +45534,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45509 "gram.c"
+#line 45538 "gram.c"
     break;
 
   case 1427: /* AlterSubscriptionStmt: ALTER SUBSCRIPTION name SET definition  */
@@ -45519,7 +45548,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45523 "gram.c"
+#line 45552 "gram.c"
     break;
 
   case 1428: /* AlterSubscriptionStmt: ALTER SUBSCRIPTION name CONNECTION Sconst  */
@@ -45533,7 +45562,7 @@ yyreduce:
 					n->conninfo = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 45537 "gram.c"
+#line 45566 "gram.c"
     break;
 
   case 1429: /* AlterSubscriptionStmt: ALTER SUBSCRIPTION name REFRESH PUBLICATION opt_definition  */
@@ -45547,7 +45576,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45551 "gram.c"
+#line 45580 "gram.c"
     break;
 
   case 1430: /* AlterSubscriptionStmt: ALTER SUBSCRIPTION name ADD_P PUBLICATION name_list opt_definition  */
@@ -45562,7 +45591,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45566 "gram.c"
+#line 45595 "gram.c"
     break;
 
   case 1431: /* AlterSubscriptionStmt: ALTER SUBSCRIPTION name DROP PUBLICATION name_list opt_definition  */
@@ -45577,7 +45606,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45581 "gram.c"
+#line 45610 "gram.c"
     break;
 
   case 1432: /* AlterSubscriptionStmt: ALTER SUBSCRIPTION name SET PUBLICATION name_list opt_definition  */
@@ -45592,7 +45621,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45596 "gram.c"
+#line 45625 "gram.c"
     break;
 
   case 1433: /* AlterSubscriptionStmt: ALTER SUBSCRIPTION name ENABLE_P  */
@@ -45607,7 +45636,7 @@ yyreduce:
 											(Node *) makeBoolean(true), (yylsp[-3])));
 					(yyval.node) = (Node *) n;
 				}
-#line 45611 "gram.c"
+#line 45640 "gram.c"
     break;
 
   case 1434: /* AlterSubscriptionStmt: ALTER SUBSCRIPTION name DISABLE_P  */
@@ -45622,7 +45651,7 @@ yyreduce:
 											(Node *) makeBoolean(false), (yylsp[-3])));
 					(yyval.node) = (Node *) n;
 				}
-#line 45626 "gram.c"
+#line 45655 "gram.c"
     break;
 
   case 1435: /* AlterSubscriptionStmt: ALTER SUBSCRIPTION name SKIP definition  */
@@ -45636,7 +45665,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45640 "gram.c"
+#line 45669 "gram.c"
     break;
 
   case 1436: /* DropSubscriptionStmt: DROP SUBSCRIPTION name opt_drop_behavior  */
@@ -45649,7 +45678,7 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 45653 "gram.c"
+#line 45682 "gram.c"
     break;
 
   case 1437: /* DropSubscriptionStmt: DROP SUBSCRIPTION IF_P EXISTS name opt_drop_behavior  */
@@ -45662,7 +45691,7 @@ yyreduce:
 					n->behavior = (yyvsp[0].dbehavior);
 					(yyval.node) = (Node *) n;
 				}
-#line 45666 "gram.c"
+#line 45695 "gram.c"
     break;
 
   case 1438: /* RuleStmt: CREATE opt_or_replace RULE name AS ON event TO qualified_name where_clause DO opt_instead RuleActionList  */
@@ -45679,25 +45708,25 @@ yyreduce:
 					n->actions = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 45683 "gram.c"
+#line 45712 "gram.c"
     break;
 
   case 1439: /* RuleActionList: NOTHING  */
 #line 11070 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 45689 "gram.c"
+#line 45718 "gram.c"
     break;
 
   case 1440: /* RuleActionList: RuleActionStmt  */
 #line 11071 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 45695 "gram.c"
+#line 45724 "gram.c"
     break;
 
   case 1441: /* RuleActionList: '(' RuleActionMulti ')'  */
 #line 11072 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 45701 "gram.c"
+#line 45730 "gram.c"
     break;
 
   case 1442: /* RuleActionMulti: RuleActionMulti ';' RuleActionStmtOrEmpty  */
@@ -45707,7 +45736,7 @@ yyreduce:
 				  else
 					(yyval.list) = (yyvsp[-2].list);
 				}
-#line 45711 "gram.c"
+#line 45740 "gram.c"
     break;
 
   case 1443: /* RuleActionMulti: RuleActionStmtOrEmpty  */
@@ -45717,61 +45746,61 @@ yyreduce:
 				  else
 					(yyval.list) = NIL;
 				}
-#line 45721 "gram.c"
+#line 45750 "gram.c"
     break;
 
   case 1449: /* RuleActionStmtOrEmpty: RuleActionStmt  */
 #line 11100 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 45727 "gram.c"
+#line 45756 "gram.c"
     break;
 
   case 1450: /* RuleActionStmtOrEmpty: %empty  */
 #line 11101 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 45733 "gram.c"
+#line 45762 "gram.c"
     break;
 
   case 1451: /* event: SELECT  */
 #line 11104 "gram.y"
                                                                                         { (yyval.ival) = CMD_SELECT; }
-#line 45739 "gram.c"
+#line 45768 "gram.c"
     break;
 
   case 1452: /* event: UPDATE  */
 #line 11105 "gram.y"
                                                                                                 { (yyval.ival) = CMD_UPDATE; }
-#line 45745 "gram.c"
+#line 45774 "gram.c"
     break;
 
   case 1453: /* event: DELETE_P  */
 #line 11106 "gram.y"
                                                                                                 { (yyval.ival) = CMD_DELETE; }
-#line 45751 "gram.c"
+#line 45780 "gram.c"
     break;
 
   case 1454: /* event: INSERT  */
 #line 11107 "gram.y"
                                                                                                 { (yyval.ival) = CMD_INSERT; }
-#line 45757 "gram.c"
+#line 45786 "gram.c"
     break;
 
   case 1455: /* opt_instead: INSTEAD  */
 #line 11111 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 45763 "gram.c"
+#line 45792 "gram.c"
     break;
 
   case 1456: /* opt_instead: ALSO  */
 #line 11112 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 45769 "gram.c"
+#line 45798 "gram.c"
     break;
 
   case 1457: /* opt_instead: %empty  */
 #line 11113 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 45775 "gram.c"
+#line 45804 "gram.c"
     break;
 
   case 1458: /* NotifyStmt: NOTIFY ColId notify_payload  */
@@ -45783,19 +45812,19 @@ yyreduce:
 					n->payload = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 45787 "gram.c"
+#line 45816 "gram.c"
     break;
 
   case 1459: /* notify_payload: ',' Sconst  */
 #line 11136 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 45793 "gram.c"
+#line 45822 "gram.c"
     break;
 
   case 1460: /* notify_payload: %empty  */
 #line 11137 "gram.y"
                                                                                         { (yyval.str) = NULL; }
-#line 45799 "gram.c"
+#line 45828 "gram.c"
     break;
 
   case 1461: /* ListenStmt: LISTEN ColId  */
@@ -45806,7 +45835,7 @@ yyreduce:
 					n->conditionname = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 45810 "gram.c"
+#line 45839 "gram.c"
     break;
 
   case 1462: /* UnlistenStmt: UNLISTEN ColId  */
@@ -45817,7 +45846,7 @@ yyreduce:
 					n->conditionname = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 45821 "gram.c"
+#line 45850 "gram.c"
     break;
 
   case 1463: /* UnlistenStmt: UNLISTEN '*'  */
@@ -45828,7 +45857,7 @@ yyreduce:
 					n->conditionname = NULL;
 					(yyval.node) = (Node *) n;
 				}
-#line 45832 "gram.c"
+#line 45861 "gram.c"
     break;
 
   case 1464: /* TransactionStmt: ABORT_P opt_transaction opt_transaction_chain  */
@@ -45842,7 +45871,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.node) = (Node *) n;
 				}
-#line 45846 "gram.c"
+#line 45875 "gram.c"
     break;
 
   case 1465: /* TransactionStmt: START TRANSACTION transaction_mode_list_or_empty  */
@@ -45855,7 +45884,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.node) = (Node *) n;
 				}
-#line 45859 "gram.c"
+#line 45888 "gram.c"
     break;
 
   case 1466: /* TransactionStmt: COMMIT opt_transaction opt_transaction_chain  */
@@ -45869,7 +45898,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.node) = (Node *) n;
 				}
-#line 45873 "gram.c"
+#line 45902 "gram.c"
     break;
 
   case 1467: /* TransactionStmt: ROLLBACK opt_transaction opt_transaction_chain  */
@@ -45883,7 +45912,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.node) = (Node *) n;
 				}
-#line 45887 "gram.c"
+#line 45916 "gram.c"
     break;
 
   case 1468: /* TransactionStmt: SAVEPOINT ColId  */
@@ -45896,7 +45925,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 45900 "gram.c"
+#line 45929 "gram.c"
     break;
 
   case 1469: /* TransactionStmt: RELEASE SAVEPOINT ColId  */
@@ -45909,7 +45938,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 45913 "gram.c"
+#line 45942 "gram.c"
     break;
 
   case 1470: /* TransactionStmt: RELEASE ColId  */
@@ -45922,7 +45951,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 45926 "gram.c"
+#line 45955 "gram.c"
     break;
 
   case 1471: /* TransactionStmt: ROLLBACK opt_transaction TO SAVEPOINT ColId  */
@@ -45935,7 +45964,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 45939 "gram.c"
+#line 45968 "gram.c"
     break;
 
   case 1472: /* TransactionStmt: ROLLBACK opt_transaction TO ColId  */
@@ -45948,7 +45977,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 45952 "gram.c"
+#line 45981 "gram.c"
     break;
 
   case 1473: /* TransactionStmt: PREPARE TRANSACTION Sconst  */
@@ -45961,7 +45990,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 45965 "gram.c"
+#line 45994 "gram.c"
     break;
 
   case 1474: /* TransactionStmt: COMMIT PREPARED Sconst  */
@@ -45974,7 +46003,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 45978 "gram.c"
+#line 46007 "gram.c"
     break;
 
   case 1475: /* TransactionStmt: ROLLBACK PREPARED Sconst  */
@@ -45987,7 +46016,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 45991 "gram.c"
+#line 46020 "gram.c"
     break;
 
   case 1476: /* TransactionStmtLegacy: BEGIN_P opt_transaction transaction_mode_list_or_empty  */
@@ -46000,7 +46029,7 @@ yyreduce:
 					n->location = -1;
 					(yyval.node) = (Node *) n;
 				}
-#line 46004 "gram.c"
+#line 46033 "gram.c"
     break;
 
   case 1477: /* TransactionStmtLegacy: END_P opt_transaction opt_transaction_chain  */
@@ -46014,84 +46043,84 @@ yyreduce:
 					n->location = -1;
 					(yyval.node) = (Node *) n;
 				}
-#line 46018 "gram.c"
+#line 46047 "gram.c"
     break;
 
   case 1481: /* transaction_mode_item: ISOLATION LEVEL iso_level  */
 #line 11319 "gram.y"
                                         { (yyval.defelt) = makeDefElem("transaction_isolation",
 									   makeStringConst((yyvsp[0].str), (yylsp[0])), (yylsp[-2])); }
-#line 46025 "gram.c"
+#line 46054 "gram.c"
     break;
 
   case 1482: /* transaction_mode_item: READ ONLY  */
 #line 11322 "gram.y"
                                         { (yyval.defelt) = makeDefElem("transaction_read_only",
 									   makeIntConst(true, (yylsp[-1])), (yylsp[-1])); }
-#line 46032 "gram.c"
+#line 46061 "gram.c"
     break;
 
   case 1483: /* transaction_mode_item: READ WRITE  */
 #line 11325 "gram.y"
                                         { (yyval.defelt) = makeDefElem("transaction_read_only",
 									   makeIntConst(false, (yylsp[-1])), (yylsp[-1])); }
-#line 46039 "gram.c"
+#line 46068 "gram.c"
     break;
 
   case 1484: /* transaction_mode_item: DEFERRABLE  */
 #line 11328 "gram.y"
                                         { (yyval.defelt) = makeDefElem("transaction_deferrable",
 									   makeIntConst(true, (yylsp[0])), (yylsp[0])); }
-#line 46046 "gram.c"
+#line 46075 "gram.c"
     break;
 
   case 1485: /* transaction_mode_item: NOT DEFERRABLE  */
 #line 11331 "gram.y"
                                         { (yyval.defelt) = makeDefElem("transaction_deferrable",
 									   makeIntConst(false, (yylsp[-1])), (yylsp[-1])); }
-#line 46053 "gram.c"
+#line 46082 "gram.c"
     break;
 
   case 1486: /* transaction_mode_list: transaction_mode_item  */
 #line 11338 "gram.y"
                                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 46059 "gram.c"
+#line 46088 "gram.c"
     break;
 
   case 1487: /* transaction_mode_list: transaction_mode_list ',' transaction_mode_item  */
 #line 11340 "gram.y"
                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt)); }
-#line 46065 "gram.c"
+#line 46094 "gram.c"
     break;
 
   case 1488: /* transaction_mode_list: transaction_mode_list transaction_mode_item  */
 #line 11342 "gram.y"
                                         { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 46071 "gram.c"
+#line 46100 "gram.c"
     break;
 
   case 1490: /* transaction_mode_list_or_empty: %empty  */
 #line 11348 "gram.y"
                                         { (yyval.list) = NIL; }
-#line 46077 "gram.c"
+#line 46106 "gram.c"
     break;
 
   case 1491: /* opt_transaction_chain: AND CHAIN  */
 #line 11352 "gram.y"
                                                 { (yyval.boolean) = true; }
-#line 46083 "gram.c"
+#line 46112 "gram.c"
     break;
 
   case 1492: /* opt_transaction_chain: AND NO CHAIN  */
 #line 11353 "gram.y"
                                         { (yyval.boolean) = false; }
-#line 46089 "gram.c"
+#line 46118 "gram.c"
     break;
 
   case 1493: /* opt_transaction_chain: %empty  */
 #line 11354 "gram.y"
                                         { (yyval.boolean) = false; }
-#line 46095 "gram.c"
+#line 46124 "gram.c"
     break;
 
   case 1494: /* ViewStmt: CREATE OptTemp VIEW qualified_name opt_column_list opt_reloptions AS SelectStmt opt_check_option  */
@@ -46108,7 +46137,7 @@ yyreduce:
 					n->withCheckOption = (yyvsp[0].ival);
 					(yyval.node) = (Node *) n;
 				}
-#line 46112 "gram.c"
+#line 46141 "gram.c"
     break;
 
   case 1495: /* ViewStmt: CREATE OR REPLACE OptTemp VIEW qualified_name opt_column_list opt_reloptions AS SelectStmt opt_check_option  */
@@ -46125,7 +46154,7 @@ yyreduce:
 					n->withCheckOption = (yyvsp[0].ival);
 					(yyval.node) = (Node *) n;
 				}
-#line 46129 "gram.c"
+#line 46158 "gram.c"
     break;
 
   case 1496: /* ViewStmt: CREATE OptTemp RECURSIVE VIEW qualified_name '(' columnList ')' opt_reloptions AS SelectStmt opt_check_option  */
@@ -46147,7 +46176,7 @@ yyreduce:
 								 parser_errposition((yylsp[0]))));
 					(yyval.node) = (Node *) n;
 				}
-#line 46151 "gram.c"
+#line 46180 "gram.c"
     break;
 
   case 1497: /* ViewStmt: CREATE OR REPLACE OptTemp RECURSIVE VIEW qualified_name '(' columnList ')' opt_reloptions AS SelectStmt opt_check_option  */
@@ -46169,31 +46198,31 @@ yyreduce:
 								 parser_errposition((yylsp[0]))));
 					(yyval.node) = (Node *) n;
 				}
-#line 46173 "gram.c"
+#line 46202 "gram.c"
     break;
 
   case 1498: /* opt_check_option: WITH CHECK OPTION  */
 #line 11435 "gram.y"
                                                                 { (yyval.ival) = CASCADED_CHECK_OPTION; }
-#line 46179 "gram.c"
+#line 46208 "gram.c"
     break;
 
   case 1499: /* opt_check_option: WITH CASCADED CHECK OPTION  */
 #line 11436 "gram.y"
                                                 { (yyval.ival) = CASCADED_CHECK_OPTION; }
-#line 46185 "gram.c"
+#line 46214 "gram.c"
     break;
 
   case 1500: /* opt_check_option: WITH LOCAL CHECK OPTION  */
 #line 11437 "gram.y"
                                                         { (yyval.ival) = LOCAL_CHECK_OPTION; }
-#line 46191 "gram.c"
+#line 46220 "gram.c"
     break;
 
   case 1501: /* opt_check_option: %empty  */
 #line 11438 "gram.y"
                                                                 { (yyval.ival) = NO_CHECK_OPTION; }
-#line 46197 "gram.c"
+#line 46226 "gram.c"
     break;
 
   case 1502: /* LoadStmt: LOAD file_name  */
@@ -46204,7 +46233,7 @@ yyreduce:
 					n->filename = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 46208 "gram.c"
+#line 46237 "gram.c"
     break;
 
   case 1503: /* CreatedbStmt: CREATE DATABASE name opt_with createdb_opt_list  */
@@ -46216,31 +46245,31 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 46220 "gram.c"
+#line 46249 "gram.c"
     break;
 
   case 1504: /* createdb_opt_list: createdb_opt_items  */
 #line 11476 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 46226 "gram.c"
+#line 46255 "gram.c"
     break;
 
   case 1505: /* createdb_opt_list: %empty  */
 #line 11477 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 46232 "gram.c"
+#line 46261 "gram.c"
     break;
 
   case 1506: /* createdb_opt_items: createdb_opt_item  */
 #line 11481 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 46238 "gram.c"
+#line 46267 "gram.c"
     break;
 
   case 1507: /* createdb_opt_items: createdb_opt_items createdb_opt_item  */
 #line 11482 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 46244 "gram.c"
+#line 46273 "gram.c"
     break;
 
   case 1508: /* createdb_opt_item: createdb_opt_name opt_equal NumericOnly  */
@@ -46248,7 +46277,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[-2].str), (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 46252 "gram.c"
+#line 46281 "gram.c"
     break;
 
   case 1509: /* createdb_opt_item: createdb_opt_name opt_equal opt_boolean_or_string  */
@@ -46256,7 +46285,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[-2].str), (Node *) makeString((yyvsp[0].str)), (yylsp[-2]));
 				}
-#line 46260 "gram.c"
+#line 46289 "gram.c"
     break;
 
   case 1510: /* createdb_opt_item: createdb_opt_name opt_equal DEFAULT  */
@@ -46264,49 +46293,49 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[-2].str), NULL, (yylsp[-2]));
 				}
-#line 46268 "gram.c"
+#line 46297 "gram.c"
     break;
 
   case 1511: /* createdb_opt_name: IDENT  */
 #line 11512 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 46274 "gram.c"
+#line 46303 "gram.c"
     break;
 
   case 1512: /* createdb_opt_name: CONNECTION LIMIT  */
 #line 11513 "gram.y"
                                                                         { (yyval.str) = pstrdup("connection_limit"); }
-#line 46280 "gram.c"
+#line 46309 "gram.c"
     break;
 
   case 1513: /* createdb_opt_name: ENCODING  */
 #line 11514 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 46286 "gram.c"
+#line 46315 "gram.c"
     break;
 
   case 1514: /* createdb_opt_name: LOCATION  */
 #line 11515 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 46292 "gram.c"
+#line 46321 "gram.c"
     break;
 
   case 1515: /* createdb_opt_name: OWNER  */
 #line 11516 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 46298 "gram.c"
+#line 46327 "gram.c"
     break;
 
   case 1516: /* createdb_opt_name: TABLESPACE  */
 #line 11517 "gram.y"
                                                                         { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 46304 "gram.c"
+#line 46333 "gram.c"
     break;
 
   case 1517: /* createdb_opt_name: TEMPLATE  */
 #line 11518 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 46310 "gram.c"
+#line 46339 "gram.c"
     break;
 
   case 1520: /* AlterDatabaseStmt: ALTER DATABASE name WITH createdb_opt_list  */
@@ -46318,7 +46347,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				 }
-#line 46322 "gram.c"
+#line 46351 "gram.c"
     break;
 
   case 1521: /* AlterDatabaseStmt: ALTER DATABASE name createdb_opt_list  */
@@ -46330,7 +46359,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				 }
-#line 46334 "gram.c"
+#line 46363 "gram.c"
     break;
 
   case 1522: /* AlterDatabaseStmt: ALTER DATABASE name SET TABLESPACE name  */
@@ -46343,7 +46372,7 @@ yyreduce:
 														(Node *) makeString((yyvsp[0].str)), (yylsp[0])));
 					(yyval.node) = (Node *) n;
 				 }
-#line 46347 "gram.c"
+#line 46376 "gram.c"
     break;
 
   case 1523: /* AlterDatabaseStmt: ALTER DATABASE name REFRESH COLLATION VERSION_P  */
@@ -46354,7 +46383,7 @@ yyreduce:
 					n->dbname = (yyvsp[-3].str);
 					(yyval.node) = (Node *) n;
 				 }
-#line 46358 "gram.c"
+#line 46387 "gram.c"
     break;
 
   case 1524: /* AlterDatabaseSetStmt: ALTER DATABASE name SetResetClause  */
@@ -46366,7 +46395,7 @@ yyreduce:
 					n->setstmt = (yyvsp[0].vsetstmt);
 					(yyval.node) = (Node *) n;
 				}
-#line 46370 "gram.c"
+#line 46399 "gram.c"
     break;
 
   case 1525: /* DropdbStmt: DROP DATABASE name  */
@@ -46379,7 +46408,7 @@ yyreduce:
 					n->options = NULL;
 					(yyval.node) = (Node *) n;
 				}
-#line 46383 "gram.c"
+#line 46412 "gram.c"
     break;
 
   case 1526: /* DropdbStmt: DROP DATABASE IF_P EXISTS name  */
@@ -46392,7 +46421,7 @@ yyreduce:
 					n->options = NULL;
 					(yyval.node) = (Node *) n;
 				}
-#line 46396 "gram.c"
+#line 46425 "gram.c"
     break;
 
   case 1527: /* DropdbStmt: DROP DATABASE name opt_with '(' drop_option_list ')'  */
@@ -46405,7 +46434,7 @@ yyreduce:
 					n->options = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 46409 "gram.c"
+#line 46438 "gram.c"
     break;
 
   case 1528: /* DropdbStmt: DROP DATABASE IF_P EXISTS name opt_with '(' drop_option_list ')'  */
@@ -46418,7 +46447,7 @@ yyreduce:
 					n->options = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 46422 "gram.c"
+#line 46451 "gram.c"
     break;
 
   case 1529: /* drop_option_list: drop_option  */
@@ -46426,7 +46455,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((Node *) (yyvsp[0].defelt));
 				}
-#line 46430 "gram.c"
+#line 46459 "gram.c"
     break;
 
   case 1530: /* drop_option_list: drop_option_list ',' drop_option  */
@@ -46434,7 +46463,7 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (Node *) (yyvsp[0].defelt));
 				}
-#line 46438 "gram.c"
+#line 46467 "gram.c"
     break;
 
   case 1531: /* drop_option: FORCE  */
@@ -46442,7 +46471,7 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem("force", NULL, (yylsp[0]));
 				}
-#line 46446 "gram.c"
+#line 46475 "gram.c"
     break;
 
   case 1532: /* AlterCollationStmt: ALTER COLLATION any_name REFRESH VERSION_P  */
@@ -46453,7 +46482,7 @@ yyreduce:
 					n->collname = (yyvsp[-2].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 46457 "gram.c"
+#line 46486 "gram.c"
     break;
 
   case 1533: /* AlterSystemStmt: ALTER SYSTEM_P SET generic_set  */
@@ -46464,7 +46493,7 @@ yyreduce:
 					n->setstmt = (yyvsp[0].vsetstmt);
 					(yyval.node) = (Node *) n;
 				}
-#line 46468 "gram.c"
+#line 46497 "gram.c"
     break;
 
   case 1534: /* AlterSystemStmt: ALTER SYSTEM_P RESET generic_reset  */
@@ -46475,7 +46504,7 @@ yyreduce:
 					n->setstmt = (yyvsp[0].vsetstmt);
 					(yyval.node) = (Node *) n;
 				}
-#line 46479 "gram.c"
+#line 46508 "gram.c"
     break;
 
   case 1535: /* CreateDomainStmt: CREATE DOMAIN_P any_name opt_as Typename ColQualList  */
@@ -46489,7 +46518,7 @@ yyreduce:
 									 yyscanner);
 					(yyval.node) = (Node *) n;
 				}
-#line 46493 "gram.c"
+#line 46522 "gram.c"
     break;
 
   case 1536: /* AlterDomainStmt: ALTER DOMAIN_P any_name alter_column_default  */
@@ -46502,7 +46531,7 @@ yyreduce:
 					n->def = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 46506 "gram.c"
+#line 46535 "gram.c"
     break;
 
   case 1537: /* AlterDomainStmt: ALTER DOMAIN_P any_name DROP NOT NULL_P  */
@@ -46514,7 +46543,7 @@ yyreduce:
 					n->typeName = (yyvsp[-3].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 46518 "gram.c"
+#line 46547 "gram.c"
     break;
 
   case 1538: /* AlterDomainStmt: ALTER DOMAIN_P any_name SET NOT NULL_P  */
@@ -46526,7 +46555,7 @@ yyreduce:
 					n->typeName = (yyvsp[-3].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 46530 "gram.c"
+#line 46559 "gram.c"
     break;
 
   case 1539: /* AlterDomainStmt: ALTER DOMAIN_P any_name ADD_P DomainConstraint  */
@@ -46539,7 +46568,7 @@ yyreduce:
 					n->def = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 46543 "gram.c"
+#line 46572 "gram.c"
     break;
 
   case 1540: /* AlterDomainStmt: ALTER DOMAIN_P any_name DROP CONSTRAINT name opt_drop_behavior  */
@@ -46554,7 +46583,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 46558 "gram.c"
+#line 46587 "gram.c"
     break;
 
   case 1541: /* AlterDomainStmt: ALTER DOMAIN_P any_name DROP CONSTRAINT IF_P EXISTS name opt_drop_behavior  */
@@ -46569,7 +46598,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 46573 "gram.c"
+#line 46602 "gram.c"
     break;
 
   case 1542: /* AlterDomainStmt: ALTER DOMAIN_P any_name VALIDATE CONSTRAINT name  */
@@ -46582,7 +46611,7 @@ yyreduce:
 					n->name = (yyvsp[0].str);
 					(yyval.node) = (Node *) n;
 				}
-#line 46586 "gram.c"
+#line 46615 "gram.c"
     break;
 
   case 1545: /* AlterTSDictionaryStmt: ALTER TEXT_P SEARCH DICTIONARY any_name definition  */
@@ -46594,7 +46623,7 @@ yyreduce:
 					n->options = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 46598 "gram.c"
+#line 46627 "gram.c"
     break;
 
   case 1546: /* AlterTSConfigurationStmt: ALTER TEXT_P SEARCH CONFIGURATION any_name ADD_P MAPPING FOR name_list any_with any_name_list  */
@@ -46610,7 +46639,7 @@ yyreduce:
 					n->replace = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 46614 "gram.c"
+#line 46643 "gram.c"
     break;
 
   case 1547: /* AlterTSConfigurationStmt: ALTER TEXT_P SEARCH CONFIGURATION any_name ALTER MAPPING FOR name_list any_with any_name_list  */
@@ -46626,7 +46655,7 @@ yyreduce:
 					n->replace = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 46630 "gram.c"
+#line 46659 "gram.c"
     break;
 
   case 1548: /* AlterTSConfigurationStmt: ALTER TEXT_P SEARCH CONFIGURATION any_name ALTER MAPPING REPLACE any_name any_with any_name  */
@@ -46642,7 +46671,7 @@ yyreduce:
 					n->replace = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 46646 "gram.c"
+#line 46675 "gram.c"
     break;
 
   case 1549: /* AlterTSConfigurationStmt: ALTER TEXT_P SEARCH CONFIGURATION any_name ALTER MAPPING FOR name_list REPLACE any_name any_with any_name  */
@@ -46658,7 +46687,7 @@ yyreduce:
 					n->replace = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 46662 "gram.c"
+#line 46691 "gram.c"
     break;
 
   case 1550: /* AlterTSConfigurationStmt: ALTER TEXT_P SEARCH CONFIGURATION any_name DROP MAPPING FOR name_list  */
@@ -46672,7 +46701,7 @@ yyreduce:
 					n->missing_ok = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 46676 "gram.c"
+#line 46705 "gram.c"
     break;
 
   case 1551: /* AlterTSConfigurationStmt: ALTER TEXT_P SEARCH CONFIGURATION any_name DROP MAPPING IF_P EXISTS FOR name_list  */
@@ -46686,7 +46715,7 @@ yyreduce:
 					n->missing_ok = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 46690 "gram.c"
+#line 46719 "gram.c"
     break;
 
   case 1554: /* CreateConversionStmt: CREATE opt_default CONVERSION_P any_name FOR Sconst TO Sconst FROM any_name  */
@@ -46701,7 +46730,7 @@ yyreduce:
 				n->def = (yyvsp[-8].boolean);
 				(yyval.node) = (Node *) n;
 			}
-#line 46705 "gram.c"
+#line 46734 "gram.c"
     break;
 
   case 1555: /* ClusterStmt: CLUSTER '(' utility_option_list ')' qualified_name cluster_index_specification  */
@@ -46714,7 +46743,7 @@ yyreduce:
 					n->params = (yyvsp[-3].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 46718 "gram.c"
+#line 46747 "gram.c"
     break;
 
   case 1556: /* ClusterStmt: CLUSTER '(' utility_option_list ')'  */
@@ -46727,7 +46756,7 @@ yyreduce:
 					n->params = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 46731 "gram.c"
+#line 46760 "gram.c"
     break;
 
   case 1557: /* ClusterStmt: CLUSTER opt_verbose qualified_name cluster_index_specification  */
@@ -46742,7 +46771,7 @@ yyreduce:
 						n->params = lappend(n->params, makeDefElem("verbose", NULL, (yylsp[-2])));
 					(yyval.node) = (Node *) n;
 				}
-#line 46746 "gram.c"
+#line 46775 "gram.c"
     break;
 
   case 1558: /* ClusterStmt: CLUSTER opt_verbose  */
@@ -46757,7 +46786,7 @@ yyreduce:
 						n->params = lappend(n->params, makeDefElem("verbose", NULL, (yylsp[0])));
 					(yyval.node) = (Node *) n;
 				}
-#line 46761 "gram.c"
+#line 46790 "gram.c"
     break;
 
   case 1559: /* ClusterStmt: CLUSTER opt_verbose name ON qualified_name  */
@@ -46772,19 +46801,19 @@ yyreduce:
 						n->params = lappend(n->params, makeDefElem("verbose", NULL, (yylsp[-3])));
 					(yyval.node) = (Node *) n;
 				}
-#line 46776 "gram.c"
+#line 46805 "gram.c"
     break;
 
   case 1560: /* cluster_index_specification: USING name  */
 #line 11975 "gram.y"
                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 46782 "gram.c"
+#line 46811 "gram.c"
     break;
 
   case 1561: /* cluster_index_specification: %empty  */
 #line 11976 "gram.y"
                                                                 { (yyval.str) = NULL; }
-#line 46788 "gram.c"
+#line 46817 "gram.c"
     break;
 
   case 1562: /* VacuumStmt: VACUUM opt_full opt_freeze opt_verbose opt_analyze opt_vacuum_relation_list  */
@@ -46809,7 +46838,7 @@ yyreduce:
 					n->is_vacuumcmd = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 46813 "gram.c"
+#line 46842 "gram.c"
     break;
 
   case 1563: /* VacuumStmt: VACUUM '(' utility_option_list ')' opt_vacuum_relation_list  */
@@ -46822,7 +46851,7 @@ yyreduce:
 					n->is_vacuumcmd = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 46826 "gram.c"
+#line 46855 "gram.c"
     break;
 
   case 1564: /* AnalyzeStmt: analyze_keyword opt_verbose opt_vacuum_relation_list  */
@@ -46838,7 +46867,7 @@ yyreduce:
 					n->is_vacuumcmd = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 46842 "gram.c"
+#line 46871 "gram.c"
     break;
 
   case 1565: /* AnalyzeStmt: analyze_keyword '(' utility_option_list ')' opt_vacuum_relation_list  */
@@ -46851,7 +46880,7 @@ yyreduce:
 					n->is_vacuumcmd = false;
 					(yyval.node) = (Node *) n;
 				}
-#line 46855 "gram.c"
+#line 46884 "gram.c"
     break;
 
   case 1566: /* utility_option_list: utility_option_elem  */
@@ -46859,7 +46888,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].defelt));
 				}
-#line 46863 "gram.c"
+#line 46892 "gram.c"
     break;
 
   case 1567: /* utility_option_list: utility_option_list ',' utility_option_elem  */
@@ -46867,7 +46896,7 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].defelt));
 				}
-#line 46871 "gram.c"
+#line 46900 "gram.c"
     break;
 
   case 1570: /* utility_option_elem: utility_option_name utility_option_arg  */
@@ -46875,103 +46904,103 @@ yyreduce:
                                 {
 					(yyval.defelt) = makeDefElem((yyvsp[-1].str), (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 46879 "gram.c"
+#line 46908 "gram.c"
     break;
 
   case 1571: /* utility_option_name: NonReservedWord  */
 #line 12067 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 46885 "gram.c"
+#line 46914 "gram.c"
     break;
 
   case 1572: /* utility_option_name: analyze_keyword  */
 #line 12068 "gram.y"
                                                                                         { (yyval.str) = "analyze"; }
-#line 46891 "gram.c"
+#line 46920 "gram.c"
     break;
 
   case 1573: /* utility_option_name: FORMAT_LA  */
 #line 12069 "gram.y"
                                                                                                 { (yyval.str) = "format"; }
-#line 46897 "gram.c"
+#line 46926 "gram.c"
     break;
 
   case 1574: /* utility_option_arg: opt_boolean_or_string  */
 #line 12073 "gram.y"
                                                                                 { (yyval.node) = (Node *) makeString((yyvsp[0].str)); }
-#line 46903 "gram.c"
+#line 46932 "gram.c"
     break;
 
   case 1575: /* utility_option_arg: NumericOnly  */
 #line 12074 "gram.y"
                                                                                         { (yyval.node) = (Node *) (yyvsp[0].node); }
-#line 46909 "gram.c"
+#line 46938 "gram.c"
     break;
 
   case 1576: /* utility_option_arg: %empty  */
 #line 12075 "gram.y"
                                                                                         { (yyval.node) = NULL; }
-#line 46915 "gram.c"
+#line 46944 "gram.c"
     break;
 
   case 1577: /* opt_analyze: analyze_keyword  */
 #line 12079 "gram.y"
                                                                                         { (yyval.boolean) = true; }
-#line 46921 "gram.c"
+#line 46950 "gram.c"
     break;
 
   case 1578: /* opt_analyze: %empty  */
 #line 12080 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 46927 "gram.c"
+#line 46956 "gram.c"
     break;
 
   case 1579: /* opt_verbose: VERBOSE  */
 #line 12084 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 46933 "gram.c"
+#line 46962 "gram.c"
     break;
 
   case 1580: /* opt_verbose: %empty  */
 #line 12085 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 46939 "gram.c"
+#line 46968 "gram.c"
     break;
 
   case 1581: /* opt_full: FULL  */
 #line 12088 "gram.y"
                                                                                         { (yyval.boolean) = true; }
-#line 46945 "gram.c"
+#line 46974 "gram.c"
     break;
 
   case 1582: /* opt_full: %empty  */
 #line 12089 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 46951 "gram.c"
+#line 46980 "gram.c"
     break;
 
   case 1583: /* opt_freeze: FREEZE  */
 #line 12092 "gram.y"
                                                                                         { (yyval.boolean) = true; }
-#line 46957 "gram.c"
+#line 46986 "gram.c"
     break;
 
   case 1584: /* opt_freeze: %empty  */
 #line 12093 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 46963 "gram.c"
+#line 46992 "gram.c"
     break;
 
   case 1585: /* opt_name_list: '(' name_list ')'  */
 #line 12097 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 46969 "gram.c"
+#line 46998 "gram.c"
     break;
 
   case 1586: /* opt_name_list: %empty  */
 #line 12098 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 46975 "gram.c"
+#line 47004 "gram.c"
     break;
 
   case 1587: /* vacuum_relation: relation_expr opt_name_list  */
@@ -46979,31 +47008,31 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeVacuumRelation((yyvsp[-1].range), InvalidOid, (yyvsp[0].list));
 				}
-#line 46983 "gram.c"
+#line 47012 "gram.c"
     break;
 
   case 1588: /* vacuum_relation_list: vacuum_relation  */
 #line 12110 "gram.y"
                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 46989 "gram.c"
+#line 47018 "gram.c"
     break;
 
   case 1589: /* vacuum_relation_list: vacuum_relation_list ',' vacuum_relation  */
 #line 12112 "gram.y"
                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 46995 "gram.c"
+#line 47024 "gram.c"
     break;
 
   case 1590: /* opt_vacuum_relation_list: vacuum_relation_list  */
 #line 12116 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 47001 "gram.c"
+#line 47030 "gram.c"
     break;
 
   case 1591: /* opt_vacuum_relation_list: %empty  */
 #line 12117 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 47007 "gram.c"
+#line 47036 "gram.c"
     break;
 
   case 1592: /* ExplainStmt: EXPLAIN ExplainableStmt  */
@@ -47015,7 +47044,7 @@ yyreduce:
 					n->options = NIL;
 					(yyval.node) = (Node *) n;
 				}
-#line 47019 "gram.c"
+#line 47048 "gram.c"
     break;
 
   case 1593: /* ExplainStmt: EXPLAIN analyze_keyword opt_verbose ExplainableStmt  */
@@ -47030,7 +47059,7 @@ yyreduce:
 											 makeDefElem("verbose", NULL, (yylsp[-1])));
 					(yyval.node) = (Node *) n;
 				}
-#line 47034 "gram.c"
+#line 47063 "gram.c"
     break;
 
   case 1594: /* ExplainStmt: EXPLAIN VERBOSE ExplainableStmt  */
@@ -47042,7 +47071,7 @@ yyreduce:
 					n->options = list_make1(makeDefElem("verbose", NULL, (yylsp[-1])));
 					(yyval.node) = (Node *) n;
 				}
-#line 47046 "gram.c"
+#line 47075 "gram.c"
     break;
 
   case 1595: /* ExplainStmt: EXPLAIN '(' utility_option_list ')' ExplainableStmt  */
@@ -47054,7 +47083,7 @@ yyreduce:
 					n->options = (yyvsp[-2].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 47058 "gram.c"
+#line 47087 "gram.c"
     break;
 
   case 1606: /* PrepareStmt: PREPARE name prep_type_clause AS PreparableStmt  */
@@ -47067,19 +47096,19 @@ yyreduce:
 					n->query = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 47071 "gram.c"
+#line 47100 "gram.c"
     break;
 
   case 1607: /* prep_type_clause: '(' type_list ')'  */
 #line 12198 "gram.y"
                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 47077 "gram.c"
+#line 47106 "gram.c"
     break;
 
   case 1608: /* prep_type_clause: %empty  */
 #line 12199 "gram.y"
                                                                         { (yyval.list) = NIL; }
-#line 47083 "gram.c"
+#line 47112 "gram.c"
     break;
 
   case 1614: /* ExecuteStmt: EXECUTE name execute_param_clause  */
@@ -47091,7 +47120,7 @@ yyreduce:
 					n->params = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 47095 "gram.c"
+#line 47124 "gram.c"
     break;
 
   case 1615: /* ExecuteStmt: CREATE OptTemp TABLE create_as_target AS EXECUTE name execute_param_clause opt_with_data  */
@@ -47112,7 +47141,7 @@ yyreduce:
 					(yyvsp[-5].into)->skipData = !((yyvsp[0].boolean));
 					(yyval.node) = (Node *) ctas;
 				}
-#line 47116 "gram.c"
+#line 47145 "gram.c"
     break;
 
   case 1616: /* ExecuteStmt: CREATE OptTemp TABLE IF_P NOT EXISTS create_as_target AS EXECUTE name execute_param_clause opt_with_data  */
@@ -47133,19 +47162,19 @@ yyreduce:
 					(yyvsp[-5].into)->skipData = !((yyvsp[0].boolean));
 					(yyval.node) = (Node *) ctas;
 				}
-#line 47137 "gram.c"
+#line 47166 "gram.c"
     break;
 
   case 1617: /* execute_param_clause: '(' expr_list ')'  */
 #line 12263 "gram.y"
                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 47143 "gram.c"
+#line 47172 "gram.c"
     break;
 
   case 1618: /* execute_param_clause: %empty  */
 #line 12264 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 47149 "gram.c"
+#line 47178 "gram.c"
     break;
 
   case 1619: /* DeallocateStmt: DEALLOCATE name  */
@@ -47158,7 +47187,7 @@ yyreduce:
 						n->location = (yylsp[0]);
 						(yyval.node) = (Node *) n;
 					}
-#line 47162 "gram.c"
+#line 47191 "gram.c"
     break;
 
   case 1620: /* DeallocateStmt: DEALLOCATE PREPARE name  */
@@ -47171,7 +47200,7 @@ yyreduce:
 						n->location = (yylsp[0]);
 						(yyval.node) = (Node *) n;
 					}
-#line 47175 "gram.c"
+#line 47204 "gram.c"
     break;
 
   case 1621: /* DeallocateStmt: DEALLOCATE ALL  */
@@ -47184,7 +47213,7 @@ yyreduce:
 						n->location = -1;
 						(yyval.node) = (Node *) n;
 					}
-#line 47188 "gram.c"
+#line 47217 "gram.c"
     break;
 
   case 1622: /* DeallocateStmt: DEALLOCATE PREPARE ALL  */
@@ -47197,7 +47226,7 @@ yyreduce:
 						n->location = -1;
 						(yyval.node) = (Node *) n;
 					}
-#line 47201 "gram.c"
+#line 47230 "gram.c"
     break;
 
   case 1623: /* InsertStmt: opt_with_clause INSERT INTO insert_target insert_rest opt_on_conflict returning_clause  */
@@ -47209,7 +47238,7 @@ yyreduce:
 					(yyvsp[-2].istmt)->withClause = (yyvsp[-6].with);
 					(yyval.node) = (Node *) (yyvsp[-2].istmt);
 				}
-#line 47213 "gram.c"
+#line 47242 "gram.c"
     break;
 
   case 1624: /* insert_target: qualified_name  */
@@ -47217,7 +47246,7 @@ yyreduce:
                                 {
 					(yyval.range) = (yyvsp[0].range);
 				}
-#line 47221 "gram.c"
+#line 47250 "gram.c"
     break;
 
   case 1625: /* insert_target: qualified_name AS ColId  */
@@ -47226,7 +47255,7 @@ yyreduce:
 					(yyvsp[-2].range)->alias = makeAlias((yyvsp[0].str), NIL);
 					(yyval.range) = (yyvsp[-2].range);
 				}
-#line 47230 "gram.c"
+#line 47259 "gram.c"
     break;
 
   case 1626: /* insert_rest: SelectStmt  */
@@ -47236,7 +47265,7 @@ yyreduce:
 					(yyval.istmt)->cols = NIL;
 					(yyval.istmt)->selectStmt = (yyvsp[0].node);
 				}
-#line 47240 "gram.c"
+#line 47269 "gram.c"
     break;
 
   case 1627: /* insert_rest: OVERRIDING override_kind VALUE_P SelectStmt  */
@@ -47247,7 +47276,7 @@ yyreduce:
 					(yyval.istmt)->override = (yyvsp[-2].ival);
 					(yyval.istmt)->selectStmt = (yyvsp[0].node);
 				}
-#line 47251 "gram.c"
+#line 47280 "gram.c"
     break;
 
   case 1628: /* insert_rest: '(' insert_column_list ')' SelectStmt  */
@@ -47257,7 +47286,7 @@ yyreduce:
 					(yyval.istmt)->cols = (yyvsp[-2].list);
 					(yyval.istmt)->selectStmt = (yyvsp[0].node);
 				}
-#line 47261 "gram.c"
+#line 47290 "gram.c"
     break;
 
   case 1629: /* insert_rest: '(' insert_column_list ')' OVERRIDING override_kind VALUE_P SelectStmt  */
@@ -47268,7 +47297,7 @@ yyreduce:
 					(yyval.istmt)->override = (yyvsp[-2].ival);
 					(yyval.istmt)->selectStmt = (yyvsp[0].node);
 				}
-#line 47272 "gram.c"
+#line 47301 "gram.c"
     break;
 
   case 1630: /* insert_rest: DEFAULT VALUES  */
@@ -47278,31 +47307,31 @@ yyreduce:
 					(yyval.istmt)->cols = NIL;
 					(yyval.istmt)->selectStmt = NULL;
 				}
-#line 47282 "gram.c"
+#line 47311 "gram.c"
     break;
 
   case 1631: /* override_kind: USER  */
 #line 12385 "gram.y"
                                         { (yyval.ival) = OVERRIDING_USER_VALUE; }
-#line 47288 "gram.c"
+#line 47317 "gram.c"
     break;
 
   case 1632: /* override_kind: SYSTEM_P  */
 #line 12386 "gram.y"
                                         { (yyval.ival) = OVERRIDING_SYSTEM_VALUE; }
-#line 47294 "gram.c"
+#line 47323 "gram.c"
     break;
 
   case 1633: /* insert_column_list: insert_column_item  */
 #line 12391 "gram.y"
                                         { (yyval.list) = list_make1((yyvsp[0].target)); }
-#line 47300 "gram.c"
+#line 47329 "gram.c"
     break;
 
   case 1634: /* insert_column_list: insert_column_list ',' insert_column_item  */
 #line 12393 "gram.y"
                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].target)); }
-#line 47306 "gram.c"
+#line 47335 "gram.c"
     break;
 
   case 1635: /* insert_column_item: ColId opt_indirection  */
@@ -47314,7 +47343,7 @@ yyreduce:
 					(yyval.target)->val = NULL;
 					(yyval.target)->location = (yylsp[-1]);
 				}
-#line 47318 "gram.c"
+#line 47347 "gram.c"
     break;
 
   case 1636: /* opt_on_conflict: ON CONFLICT opt_conf_expr DO UPDATE SET set_clause_list where_clause  */
@@ -47327,7 +47356,7 @@ yyreduce:
 					(yyval.onconflict)->whereClause = (yyvsp[0].node);
 					(yyval.onconflict)->location = (yylsp[-7]);
 				}
-#line 47331 "gram.c"
+#line 47360 "gram.c"
     break;
 
   case 1637: /* opt_on_conflict: ON CONFLICT opt_conf_expr DO NOTHING  */
@@ -47340,7 +47369,7 @@ yyreduce:
 					(yyval.onconflict)->whereClause = NULL;
 					(yyval.onconflict)->location = (yylsp[-4]);
 				}
-#line 47344 "gram.c"
+#line 47373 "gram.c"
     break;
 
   case 1638: /* opt_on_conflict: %empty  */
@@ -47348,7 +47377,7 @@ yyreduce:
                                 {
 					(yyval.onconflict) = NULL;
 				}
-#line 47352 "gram.c"
+#line 47381 "gram.c"
     break;
 
   case 1639: /* opt_conf_expr: '(' index_params ')' where_clause  */
@@ -47360,7 +47389,7 @@ yyreduce:
 					(yyval.infer)->conname = NULL;
 					(yyval.infer)->location = (yylsp[-3]);
 				}
-#line 47364 "gram.c"
+#line 47393 "gram.c"
     break;
 
   case 1640: /* opt_conf_expr: ON CONSTRAINT name  */
@@ -47372,7 +47401,7 @@ yyreduce:
 					(yyval.infer)->conname = (yyvsp[0].str);
 					(yyval.infer)->location = (yylsp[-2]);
 				}
-#line 47376 "gram.c"
+#line 47405 "gram.c"
     break;
 
   case 1641: /* opt_conf_expr: %empty  */
@@ -47380,7 +47409,7 @@ yyreduce:
                                 {
 					(yyval.infer) = NULL;
 				}
-#line 47384 "gram.c"
+#line 47413 "gram.c"
     break;
 
   case 1642: /* returning_clause: RETURNING returning_with_clause target_list  */
@@ -47392,7 +47421,7 @@ yyreduce:
 					n->exprs = (yyvsp[0].list);
 					(yyval.retclause) = n;
 				}
-#line 47396 "gram.c"
+#line 47425 "gram.c"
     break;
 
   case 1643: /* returning_clause: %empty  */
@@ -47400,31 +47429,31 @@ yyreduce:
                                 {
 					(yyval.retclause) = NULL;
 				}
-#line 47404 "gram.c"
+#line 47433 "gram.c"
     break;
 
   case 1644: /* returning_with_clause: WITH '(' returning_options ')'  */
 #line 12473 "gram.y"
                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 47410 "gram.c"
+#line 47439 "gram.c"
     break;
 
   case 1645: /* returning_with_clause: %empty  */
 #line 12474 "gram.y"
                                                                                 { (yyval.list) = NIL; }
-#line 47416 "gram.c"
+#line 47445 "gram.c"
     break;
 
   case 1646: /* returning_options: returning_option  */
 #line 12478 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 47422 "gram.c"
+#line 47451 "gram.c"
     break;
 
   case 1647: /* returning_options: returning_options ',' returning_option  */
 #line 12479 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 47428 "gram.c"
+#line 47457 "gram.c"
     break;
 
   case 1648: /* returning_option: returning_option_kind AS ColId  */
@@ -47437,19 +47466,19 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.node) = (Node *) n;
 				}
-#line 47441 "gram.c"
+#line 47470 "gram.c"
     break;
 
   case 1649: /* returning_option_kind: OLD  */
 #line 12495 "gram.y"
                                                 { (yyval.retoptionkind) = RETURNING_OPTION_OLD; }
-#line 47447 "gram.c"
+#line 47476 "gram.c"
     break;
 
   case 1650: /* returning_option_kind: NEW  */
 #line 12496 "gram.y"
                                         { (yyval.retoptionkind) = RETURNING_OPTION_NEW; }
-#line 47453 "gram.c"
+#line 47482 "gram.c"
     break;
 
   case 1651: /* DeleteStmt: opt_with_clause DELETE_P FROM relation_expr_opt_alias using_clause where_or_current_clause returning_clause  */
@@ -47464,19 +47493,19 @@ yyreduce:
 					n->withClause = (yyvsp[-6].with);
 					(yyval.node) = (Node *) n;
 				}
-#line 47468 "gram.c"
+#line 47497 "gram.c"
     break;
 
   case 1652: /* using_clause: USING from_list  */
 #line 12522 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 47474 "gram.c"
+#line 47503 "gram.c"
     break;
 
   case 1653: /* using_clause: %empty  */
 #line 12523 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 47480 "gram.c"
+#line 47509 "gram.c"
     break;
 
   case 1654: /* LockStmt: LOCK_P opt_table relation_expr_list opt_lock opt_nowait  */
@@ -47489,97 +47518,97 @@ yyreduce:
 					n->nowait = (yyvsp[0].boolean);
 					(yyval.node) = (Node *) n;
 				}
-#line 47493 "gram.c"
+#line 47522 "gram.c"
     break;
 
   case 1655: /* opt_lock: IN_P lock_type MODE  */
 #line 12545 "gram.y"
                                                                 { (yyval.ival) = (yyvsp[-1].ival); }
-#line 47499 "gram.c"
+#line 47528 "gram.c"
     break;
 
   case 1656: /* opt_lock: %empty  */
 #line 12546 "gram.y"
                                                                                 { (yyval.ival) = AccessExclusiveLock; }
-#line 47505 "gram.c"
+#line 47534 "gram.c"
     break;
 
   case 1657: /* lock_type: ACCESS SHARE  */
 #line 12549 "gram.y"
                                                                 { (yyval.ival) = AccessShareLock; }
-#line 47511 "gram.c"
+#line 47540 "gram.c"
     break;
 
   case 1658: /* lock_type: ROW SHARE  */
 #line 12550 "gram.y"
                                                                                 { (yyval.ival) = RowShareLock; }
-#line 47517 "gram.c"
+#line 47546 "gram.c"
     break;
 
   case 1659: /* lock_type: ROW EXCLUSIVE  */
 #line 12551 "gram.y"
                                                                         { (yyval.ival) = RowExclusiveLock; }
-#line 47523 "gram.c"
+#line 47552 "gram.c"
     break;
 
   case 1660: /* lock_type: SHARE UPDATE EXCLUSIVE  */
 #line 12552 "gram.y"
                                                                 { (yyval.ival) = ShareUpdateExclusiveLock; }
-#line 47529 "gram.c"
+#line 47558 "gram.c"
     break;
 
   case 1661: /* lock_type: SHARE  */
 #line 12553 "gram.y"
                                                                                 { (yyval.ival) = ShareLock; }
-#line 47535 "gram.c"
+#line 47564 "gram.c"
     break;
 
   case 1662: /* lock_type: SHARE ROW EXCLUSIVE  */
 #line 12554 "gram.y"
                                                                 { (yyval.ival) = ShareRowExclusiveLock; }
-#line 47541 "gram.c"
+#line 47570 "gram.c"
     break;
 
   case 1663: /* lock_type: EXCLUSIVE  */
 #line 12555 "gram.y"
                                                                                 { (yyval.ival) = ExclusiveLock; }
-#line 47547 "gram.c"
+#line 47576 "gram.c"
     break;
 
   case 1664: /* lock_type: ACCESS EXCLUSIVE  */
 #line 12556 "gram.y"
                                                                         { (yyval.ival) = AccessExclusiveLock; }
-#line 47553 "gram.c"
+#line 47582 "gram.c"
     break;
 
   case 1665: /* opt_nowait: NOWAIT  */
 #line 12559 "gram.y"
                                                                         { (yyval.boolean) = true; }
-#line 47559 "gram.c"
+#line 47588 "gram.c"
     break;
 
   case 1666: /* opt_nowait: %empty  */
 #line 12560 "gram.y"
                                                                                 { (yyval.boolean) = false; }
-#line 47565 "gram.c"
+#line 47594 "gram.c"
     break;
 
   case 1667: /* opt_nowait_or_skip: NOWAIT  */
 #line 12564 "gram.y"
                                                                                 { (yyval.ival) = LockWaitError; }
-#line 47571 "gram.c"
+#line 47600 "gram.c"
     break;
 
   case 1668: /* opt_nowait_or_skip: SKIP LOCKED  */
 #line 12565 "gram.y"
                                                                         { (yyval.ival) = LockWaitSkip; }
-#line 47577 "gram.c"
+#line 47606 "gram.c"
     break;
 
   case 1669: /* opt_nowait_or_skip: %empty  */
 #line 12566 "gram.y"
                                                                                 { (yyval.ival) = LockWaitBlock; }
-#line 47583 "gram.c"
+#line 47612 "gram.c"
     break;
 
   case 1670: /* UpdateStmt: opt_with_clause UPDATE relation_expr_opt_alias SET set_clause_list from_clause where_or_current_clause returning_clause  */
@@ -47595,19 +47624,19 @@ yyreduce:
 					n->withClause = (yyvsp[-7].with);
 					(yyval.node) = (Node *) n;
 				}
-#line 47599 "gram.c"
+#line 47628 "gram.c"
     break;
 
   case 1671: /* set_clause_list: set_clause  */
 #line 12595 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 47605 "gram.c"
+#line 47634 "gram.c"
     break;
 
   case 1672: /* set_clause_list: set_clause_list ',' set_clause  */
 #line 12596 "gram.y"
                                                                 { (yyval.list) = list_concat((yyvsp[-2].list),(yyvsp[0].list)); }
-#line 47611 "gram.c"
+#line 47640 "gram.c"
     break;
 
   case 1673: /* set_clause: set_target '=' a_expr  */
@@ -47616,7 +47645,7 @@ yyreduce:
 					(yyvsp[-2].target)->val = (Node *) (yyvsp[0].node);
 					(yyval.list) = list_make1((yyvsp[-2].target));
 				}
-#line 47620 "gram.c"
+#line 47649 "gram.c"
     break;
 
   case 1674: /* set_clause: '(' set_target_list ')' '=' a_expr  */
@@ -47641,7 +47670,7 @@ yyreduce:
 
 					(yyval.list) = (yyvsp[-3].list);
 				}
-#line 47645 "gram.c"
+#line 47674 "gram.c"
     break;
 
   case 1675: /* set_target: ColId opt_indirection  */
@@ -47653,19 +47682,19 @@ yyreduce:
 					(yyval.target)->val = NULL;	/* upper production sets this */
 					(yyval.target)->location = (yylsp[-1]);
 				}
-#line 47657 "gram.c"
+#line 47686 "gram.c"
     break;
 
   case 1676: /* set_target_list: set_target  */
 #line 12640 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].target)); }
-#line 47663 "gram.c"
+#line 47692 "gram.c"
     break;
 
   case 1677: /* set_target_list: set_target_list ',' set_target  */
 #line 12641 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list),(yyvsp[0].target)); }
-#line 47669 "gram.c"
+#line 47698 "gram.c"
     break;
 
   case 1678: /* MergeStmt: opt_with_clause MERGE INTO relation_expr_opt_alias USING table_ref ON a_expr merge_when_list returning_clause  */
@@ -47682,19 +47711,19 @@ yyreduce:
 
 					(yyval.node) = (Node *) m;
 				}
-#line 47686 "gram.c"
+#line 47715 "gram.c"
     break;
 
   case 1679: /* merge_when_list: merge_when_clause  */
 #line 12673 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 47692 "gram.c"
+#line 47721 "gram.c"
     break;
 
   case 1680: /* merge_when_list: merge_when_list merge_when_clause  */
 #line 12674 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-1].list),(yyvsp[0].node)); }
-#line 47698 "gram.c"
+#line 47727 "gram.c"
     break;
 
   case 1681: /* merge_when_clause: merge_when_tgt_matched opt_merge_when_condition THEN merge_update  */
@@ -47705,7 +47734,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) (yyvsp[0].mergewhen);
 				}
-#line 47709 "gram.c"
+#line 47738 "gram.c"
     break;
 
   case 1682: /* merge_when_clause: merge_when_tgt_matched opt_merge_when_condition THEN merge_delete  */
@@ -47716,7 +47745,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) (yyvsp[0].mergewhen);
 				}
-#line 47720 "gram.c"
+#line 47749 "gram.c"
     break;
 
   case 1683: /* merge_when_clause: merge_when_tgt_not_matched opt_merge_when_condition THEN merge_insert  */
@@ -47727,7 +47756,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) (yyvsp[0].mergewhen);
 				}
-#line 47731 "gram.c"
+#line 47760 "gram.c"
     break;
 
   case 1684: /* merge_when_clause: merge_when_tgt_matched opt_merge_when_condition THEN DO NOTHING  */
@@ -47741,7 +47770,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) m;
 				}
-#line 47745 "gram.c"
+#line 47774 "gram.c"
     break;
 
   case 1685: /* merge_when_clause: merge_when_tgt_not_matched opt_merge_when_condition THEN DO NOTHING  */
@@ -47755,43 +47784,43 @@ yyreduce:
 
 					(yyval.node) = (Node *) m;
 				}
-#line 47759 "gram.c"
+#line 47788 "gram.c"
     break;
 
   case 1686: /* merge_when_tgt_matched: WHEN MATCHED  */
 #line 12728 "gram.y"
                                                                         { (yyval.mergematch) = MERGE_WHEN_MATCHED; }
-#line 47765 "gram.c"
+#line 47794 "gram.c"
     break;
 
   case 1687: /* merge_when_tgt_matched: WHEN NOT MATCHED BY SOURCE  */
 #line 12729 "gram.y"
                                                         { (yyval.mergematch) = MERGE_WHEN_NOT_MATCHED_BY_SOURCE; }
-#line 47771 "gram.c"
+#line 47800 "gram.c"
     break;
 
   case 1688: /* merge_when_tgt_not_matched: WHEN NOT MATCHED  */
 #line 12733 "gram.y"
                                                                         { (yyval.mergematch) = MERGE_WHEN_NOT_MATCHED_BY_TARGET; }
-#line 47777 "gram.c"
+#line 47806 "gram.c"
     break;
 
   case 1689: /* merge_when_tgt_not_matched: WHEN NOT MATCHED BY TARGET  */
 #line 12734 "gram.y"
                                                         { (yyval.mergematch) = MERGE_WHEN_NOT_MATCHED_BY_TARGET; }
-#line 47783 "gram.c"
+#line 47812 "gram.c"
     break;
 
   case 1690: /* opt_merge_when_condition: AND a_expr  */
 #line 12738 "gram.y"
                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 47789 "gram.c"
+#line 47818 "gram.c"
     break;
 
   case 1691: /* opt_merge_when_condition: %empty  */
 #line 12739 "gram.y"
                                                                         { (yyval.node) = NULL; }
-#line 47795 "gram.c"
+#line 47824 "gram.c"
     break;
 
   case 1692: /* merge_update: UPDATE SET set_clause_list  */
@@ -47805,7 +47834,7 @@ yyreduce:
 
 					(yyval.mergewhen) = n;
 				}
-#line 47809 "gram.c"
+#line 47838 "gram.c"
     break;
 
   case 1693: /* merge_delete: DELETE_P  */
@@ -47819,7 +47848,7 @@ yyreduce:
 
 					(yyval.mergewhen) = n;
 				}
-#line 47823 "gram.c"
+#line 47852 "gram.c"
     break;
 
   case 1694: /* merge_insert: INSERT merge_values_clause  */
@@ -47832,7 +47861,7 @@ yyreduce:
 					n->values = (yyvsp[0].list);
 					(yyval.mergewhen) = n;
 				}
-#line 47836 "gram.c"
+#line 47865 "gram.c"
     break;
 
   case 1695: /* merge_insert: INSERT OVERRIDING override_kind VALUE_P merge_values_clause  */
@@ -47845,7 +47874,7 @@ yyreduce:
 					n->values = (yyvsp[0].list);
 					(yyval.mergewhen) = n;
 				}
-#line 47849 "gram.c"
+#line 47878 "gram.c"
     break;
 
   case 1696: /* merge_insert: INSERT '(' insert_column_list ')' merge_values_clause  */
@@ -47858,7 +47887,7 @@ yyreduce:
 					n->values = (yyvsp[0].list);
 					(yyval.mergewhen) = n;
 				}
-#line 47862 "gram.c"
+#line 47891 "gram.c"
     break;
 
   case 1697: /* merge_insert: INSERT '(' insert_column_list ')' OVERRIDING override_kind VALUE_P merge_values_clause  */
@@ -47871,7 +47900,7 @@ yyreduce:
 					n->values = (yyvsp[0].list);
 					(yyval.mergewhen) = n;
 				}
-#line 47875 "gram.c"
+#line 47904 "gram.c"
     break;
 
   case 1698: /* merge_insert: INSERT DEFAULT VALUES  */
@@ -47884,7 +47913,7 @@ yyreduce:
 					n->values = NIL;
 					(yyval.mergewhen) = n;
 				}
-#line 47888 "gram.c"
+#line 47917 "gram.c"
     break;
 
   case 1699: /* merge_values_clause: VALUES '(' expr_list ')'  */
@@ -47892,7 +47921,7 @@ yyreduce:
                                 {
 					(yyval.list) = (yyvsp[-1].list);
 				}
-#line 47896 "gram.c"
+#line 47925 "gram.c"
     break;
 
   case 1700: /* DeclareCursorStmt: DECLARE cursor_name cursor_options CURSOR opt_hold FOR SelectStmt  */
@@ -47906,85 +47935,85 @@ yyreduce:
 					n->query = (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 47910 "gram.c"
+#line 47939 "gram.c"
     break;
 
   case 1701: /* cursor_name: name  */
 #line 12841 "gram.y"
                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 47916 "gram.c"
+#line 47945 "gram.c"
     break;
 
   case 1702: /* cursor_options: %empty  */
 #line 12844 "gram.y"
                                                                 { (yyval.ival) = 0; }
-#line 47922 "gram.c"
+#line 47951 "gram.c"
     break;
 
   case 1703: /* cursor_options: cursor_options NO SCROLL  */
 #line 12845 "gram.y"
                                                                 { (yyval.ival) = (yyvsp[-2].ival) | CURSOR_OPT_NO_SCROLL; }
-#line 47928 "gram.c"
+#line 47957 "gram.c"
     break;
 
   case 1704: /* cursor_options: cursor_options SCROLL  */
 #line 12846 "gram.y"
                                                                 { (yyval.ival) = (yyvsp[-1].ival) | CURSOR_OPT_SCROLL; }
-#line 47934 "gram.c"
+#line 47963 "gram.c"
     break;
 
   case 1705: /* cursor_options: cursor_options BINARY  */
 #line 12847 "gram.y"
                                                                 { (yyval.ival) = (yyvsp[-1].ival) | CURSOR_OPT_BINARY; }
-#line 47940 "gram.c"
+#line 47969 "gram.c"
     break;
 
   case 1706: /* cursor_options: cursor_options ASENSITIVE  */
 #line 12848 "gram.y"
                                                                 { (yyval.ival) = (yyvsp[-1].ival) | CURSOR_OPT_ASENSITIVE; }
-#line 47946 "gram.c"
+#line 47975 "gram.c"
     break;
 
   case 1707: /* cursor_options: cursor_options INSENSITIVE  */
 #line 12849 "gram.y"
                                                         { (yyval.ival) = (yyvsp[-1].ival) | CURSOR_OPT_INSENSITIVE; }
-#line 47952 "gram.c"
+#line 47981 "gram.c"
     break;
 
   case 1708: /* opt_hold: %empty  */
 #line 12852 "gram.y"
                                                                 { (yyval.ival) = 0; }
-#line 47958 "gram.c"
+#line 47987 "gram.c"
     break;
 
   case 1709: /* opt_hold: WITH HOLD  */
 #line 12853 "gram.y"
                                                                                 { (yyval.ival) = CURSOR_OPT_HOLD; }
-#line 47964 "gram.c"
+#line 47993 "gram.c"
     break;
 
   case 1710: /* opt_hold: WITHOUT HOLD  */
 #line 12854 "gram.y"
                                                                         { (yyval.ival) = 0; }
-#line 47970 "gram.c"
+#line 47999 "gram.c"
     break;
 
   case 1713: /* select_with_parens: '(' select_no_parens ')'  */
 #line 12907 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[-1].node); }
-#line 47976 "gram.c"
+#line 48005 "gram.c"
     break;
 
   case 1714: /* select_with_parens: '(' select_with_parens ')'  */
 #line 12908 "gram.y"
                                                                         { (yyval.node) = (yyvsp[-1].node); }
-#line 47982 "gram.c"
+#line 48011 "gram.c"
     break;
 
   case 1715: /* select_no_parens: simple_select  */
 #line 12923 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 47988 "gram.c"
+#line 48017 "gram.c"
     break;
 
   case 1716: /* select_no_parens: select_clause sort_clause  */
@@ -47995,7 +48024,7 @@ yyreduce:
 										yyscanner);
 					(yyval.node) = (yyvsp[-1].node);
 				}
-#line 47999 "gram.c"
+#line 48028 "gram.c"
     break;
 
   case 1717: /* select_no_parens: select_clause opt_sort_clause for_locking_clause opt_select_limit  */
@@ -48007,7 +48036,7 @@ yyreduce:
 										yyscanner);
 					(yyval.node) = (yyvsp[-3].node);
 				}
-#line 48011 "gram.c"
+#line 48040 "gram.c"
     break;
 
   case 1718: /* select_no_parens: select_clause opt_sort_clause select_limit opt_for_locking_clause  */
@@ -48019,7 +48048,7 @@ yyreduce:
 										yyscanner);
 					(yyval.node) = (yyvsp[-3].node);
 				}
-#line 48023 "gram.c"
+#line 48052 "gram.c"
     break;
 
   case 1719: /* select_no_parens: with_clause select_clause  */
@@ -48031,7 +48060,7 @@ yyreduce:
 										yyscanner);
 					(yyval.node) = (yyvsp[0].node);
 				}
-#line 48035 "gram.c"
+#line 48064 "gram.c"
     break;
 
   case 1720: /* select_no_parens: with_clause select_clause sort_clause  */
@@ -48043,7 +48072,7 @@ yyreduce:
 										yyscanner);
 					(yyval.node) = (yyvsp[-1].node);
 				}
-#line 48047 "gram.c"
+#line 48076 "gram.c"
     break;
 
   case 1721: /* select_no_parens: with_clause select_clause opt_sort_clause for_locking_clause opt_select_limit  */
@@ -48055,7 +48084,7 @@ yyreduce:
 										yyscanner);
 					(yyval.node) = (yyvsp[-3].node);
 				}
-#line 48059 "gram.c"
+#line 48088 "gram.c"
     break;
 
   case 1722: /* select_no_parens: with_clause select_clause opt_sort_clause select_limit opt_for_locking_clause  */
@@ -48067,19 +48096,19 @@ yyreduce:
 										yyscanner);
 					(yyval.node) = (yyvsp[-3].node);
 				}
-#line 48071 "gram.c"
+#line 48100 "gram.c"
     break;
 
   case 1723: /* select_clause: simple_select  */
 #line 12982 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 48077 "gram.c"
+#line 48106 "gram.c"
     break;
 
   case 1724: /* select_clause: select_with_parens  */
 #line 12983 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 48083 "gram.c"
+#line 48112 "gram.c"
     break;
 
   case 1725: /* simple_select: SELECT opt_all_clause opt_target_list into_clause from_clause where_clause group_clause having_clause window_clause  */
@@ -48097,7 +48126,7 @@ yyreduce:
 					n->windowClause = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 48101 "gram.c"
+#line 48130 "gram.c"
     break;
 
   case 1726: /* simple_select: SELECT distinct_clause target_list into_clause from_clause where_clause group_clause having_clause window_clause  */
@@ -48116,13 +48145,13 @@ yyreduce:
 					n->windowClause = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 48120 "gram.c"
+#line 48149 "gram.c"
     break;
 
   case 1727: /* simple_select: values_clause  */
 #line 13048 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 48126 "gram.c"
+#line 48155 "gram.c"
     break;
 
   case 1728: /* simple_select: TABLE relation_expr  */
@@ -48145,7 +48174,7 @@ yyreduce:
 					n->fromClause = list_make1((yyvsp[0].range));
 					(yyval.node) = (Node *) n;
 				}
-#line 48149 "gram.c"
+#line 48178 "gram.c"
     break;
 
   case 1729: /* simple_select: select_clause UNION set_quantifier select_clause  */
@@ -48153,7 +48182,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSetOp(SETOP_UNION, (yyvsp[-1].setquantifier) == SET_QUANTIFIER_ALL, (yyvsp[-3].node), (yyvsp[0].node));
 				}
-#line 48157 "gram.c"
+#line 48186 "gram.c"
     break;
 
   case 1730: /* simple_select: select_clause INTERSECT set_quantifier select_clause  */
@@ -48161,7 +48190,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSetOp(SETOP_INTERSECT, (yyvsp[-1].setquantifier) == SET_QUANTIFIER_ALL, (yyvsp[-3].node), (yyvsp[0].node));
 				}
-#line 48165 "gram.c"
+#line 48194 "gram.c"
     break;
 
   case 1731: /* simple_select: select_clause EXCEPT set_quantifier select_clause  */
@@ -48169,7 +48198,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSetOp(SETOP_EXCEPT, (yyvsp[-1].setquantifier) == SET_QUANTIFIER_ALL, (yyvsp[-3].node), (yyvsp[0].node));
 				}
-#line 48173 "gram.c"
+#line 48202 "gram.c"
     break;
 
   case 1732: /* with_clause: WITH cte_list  */
@@ -48180,7 +48209,7 @@ yyreduce:
 				(yyval.with)->recursive = false;
 				(yyval.with)->location = (yylsp[-1]);
 			}
-#line 48184 "gram.c"
+#line 48213 "gram.c"
     break;
 
   case 1733: /* with_clause: WITH_LA cte_list  */
@@ -48191,7 +48220,7 @@ yyreduce:
 				(yyval.with)->recursive = false;
 				(yyval.with)->location = (yylsp[-1]);
 			}
-#line 48195 "gram.c"
+#line 48224 "gram.c"
     break;
 
   case 1734: /* with_clause: WITH RECURSIVE cte_list  */
@@ -48202,19 +48231,19 @@ yyreduce:
 				(yyval.with)->recursive = true;
 				(yyval.with)->location = (yylsp[-2]);
 			}
-#line 48206 "gram.c"
+#line 48235 "gram.c"
     break;
 
   case 1735: /* cte_list: common_table_expr  */
 #line 13115 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 48212 "gram.c"
+#line 48241 "gram.c"
     break;
 
   case 1736: /* cte_list: cte_list ',' common_table_expr  */
 #line 13116 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 48218 "gram.c"
+#line 48247 "gram.c"
     break;
 
   case 1737: /* common_table_expr: name opt_name_list AS opt_materialized '(' PreparableStmt ')' opt_search_clause opt_cycle_clause  */
@@ -48231,25 +48260,25 @@ yyreduce:
 				n->location = (yylsp[-8]);
 				(yyval.node) = (Node *) n;
 			}
-#line 48235 "gram.c"
+#line 48264 "gram.c"
     break;
 
   case 1738: /* opt_materialized: MATERIALIZED  */
 #line 13135 "gram.y"
                                                                                 { (yyval.ival) = CTEMaterializeAlways; }
-#line 48241 "gram.c"
+#line 48270 "gram.c"
     break;
 
   case 1739: /* opt_materialized: NOT MATERIALIZED  */
 #line 13136 "gram.y"
                                                                                 { (yyval.ival) = CTEMaterializeNever; }
-#line 48247 "gram.c"
+#line 48276 "gram.c"
     break;
 
   case 1740: /* opt_materialized: %empty  */
 #line 13137 "gram.y"
                                                                                         { (yyval.ival) = CTEMaterializeDefault; }
-#line 48253 "gram.c"
+#line 48282 "gram.c"
     break;
 
   case 1741: /* opt_search_clause: SEARCH DEPTH FIRST_P BY columnList SET ColId  */
@@ -48263,7 +48292,7 @@ yyreduce:
 				n->location = (yylsp[-6]);
 				(yyval.node) = (Node *) n;
 			}
-#line 48267 "gram.c"
+#line 48296 "gram.c"
     break;
 
   case 1742: /* opt_search_clause: SEARCH BREADTH FIRST_P BY columnList SET ColId  */
@@ -48277,7 +48306,7 @@ yyreduce:
 				n->location = (yylsp[-6]);
 				(yyval.node) = (Node *) n;
 			}
-#line 48281 "gram.c"
+#line 48310 "gram.c"
     break;
 
   case 1743: /* opt_search_clause: %empty  */
@@ -48285,7 +48314,7 @@ yyreduce:
                         {
 				(yyval.node) = NULL;
 			}
-#line 48289 "gram.c"
+#line 48318 "gram.c"
     break;
 
   case 1744: /* opt_cycle_clause: CYCLE columnList SET ColId TO AexprConst DEFAULT AexprConst USING ColId  */
@@ -48301,7 +48330,7 @@ yyreduce:
 				n->location = (yylsp[-9]);
 				(yyval.node) = (Node *) n;
 			}
-#line 48305 "gram.c"
+#line 48334 "gram.c"
     break;
 
   case 1745: /* opt_cycle_clause: CYCLE columnList SET ColId USING ColId  */
@@ -48317,7 +48346,7 @@ yyreduce:
 				n->location = (yylsp[-5]);
 				(yyval.node) = (Node *) n;
 			}
-#line 48321 "gram.c"
+#line 48350 "gram.c"
     break;
 
   case 1746: /* opt_cycle_clause: %empty  */
@@ -48325,19 +48354,19 @@ yyreduce:
                         {
 				(yyval.node) = NULL;
 			}
-#line 48329 "gram.c"
+#line 48358 "gram.c"
     break;
 
   case 1747: /* opt_with_clause: with_clause  */
 #line 13199 "gram.y"
                                                                                         { (yyval.with) = (yyvsp[0].with); }
-#line 48335 "gram.c"
+#line 48364 "gram.c"
     break;
 
   case 1748: /* opt_with_clause: %empty  */
 #line 13200 "gram.y"
                                                                                         { (yyval.with) = NULL; }
-#line 48341 "gram.c"
+#line 48370 "gram.c"
     break;
 
   case 1749: /* into_clause: INTO OptTempTableName  */
@@ -48352,13 +48381,13 @@ yyreduce:
 					(yyval.into)->viewQuery = NULL;
 					(yyval.into)->skipData = false;
 				}
-#line 48356 "gram.c"
+#line 48385 "gram.c"
     break;
 
   case 1750: /* into_clause: %empty  */
 #line 13216 "gram.y"
                                 { (yyval.into) = NULL; }
-#line 48362 "gram.c"
+#line 48391 "gram.c"
     break;
 
   case 1751: /* OptTempTableName: TEMPORARY opt_table qualified_name  */
@@ -48367,7 +48396,7 @@ yyreduce:
 					(yyval.range) = (yyvsp[0].range);
 					(yyval.range)->relpersistence = RELPERSISTENCE_TEMP;
 				}
-#line 48371 "gram.c"
+#line 48400 "gram.c"
     break;
 
   case 1752: /* OptTempTableName: TEMP opt_table qualified_name  */
@@ -48376,7 +48405,7 @@ yyreduce:
 					(yyval.range) = (yyvsp[0].range);
 					(yyval.range)->relpersistence = RELPERSISTENCE_TEMP;
 				}
-#line 48380 "gram.c"
+#line 48409 "gram.c"
     break;
 
   case 1753: /* OptTempTableName: LOCAL TEMPORARY opt_table qualified_name  */
@@ -48385,7 +48414,7 @@ yyreduce:
 					(yyval.range) = (yyvsp[0].range);
 					(yyval.range)->relpersistence = RELPERSISTENCE_TEMP;
 				}
-#line 48389 "gram.c"
+#line 48418 "gram.c"
     break;
 
   case 1754: /* OptTempTableName: LOCAL TEMP opt_table qualified_name  */
@@ -48394,7 +48423,7 @@ yyreduce:
 					(yyval.range) = (yyvsp[0].range);
 					(yyval.range)->relpersistence = RELPERSISTENCE_TEMP;
 				}
-#line 48398 "gram.c"
+#line 48427 "gram.c"
     break;
 
   case 1755: /* OptTempTableName: GLOBAL TEMPORARY opt_table qualified_name  */
@@ -48406,7 +48435,7 @@ yyreduce:
 					(yyval.range) = (yyvsp[0].range);
 					(yyval.range)->relpersistence = RELPERSISTENCE_TEMP;
 				}
-#line 48410 "gram.c"
+#line 48439 "gram.c"
     break;
 
   case 1756: /* OptTempTableName: GLOBAL TEMP opt_table qualified_name  */
@@ -48418,7 +48447,7 @@ yyreduce:
 					(yyval.range) = (yyvsp[0].range);
 					(yyval.range)->relpersistence = RELPERSISTENCE_TEMP;
 				}
-#line 48422 "gram.c"
+#line 48451 "gram.c"
     break;
 
   case 1757: /* OptTempTableName: UNLOGGED opt_table qualified_name  */
@@ -48427,7 +48456,7 @@ yyreduce:
 					(yyval.range) = (yyvsp[0].range);
 					(yyval.range)->relpersistence = RELPERSISTENCE_UNLOGGED;
 				}
-#line 48431 "gram.c"
+#line 48460 "gram.c"
     break;
 
   case 1758: /* OptTempTableName: TABLE qualified_name  */
@@ -48436,7 +48465,7 @@ yyreduce:
 					(yyval.range) = (yyvsp[0].range);
 					(yyval.range)->relpersistence = RELPERSISTENCE_PERMANENT;
 				}
-#line 48440 "gram.c"
+#line 48469 "gram.c"
     break;
 
   case 1759: /* OptTempTableName: qualified_name  */
@@ -48445,79 +48474,79 @@ yyreduce:
 					(yyval.range) = (yyvsp[0].range);
 					(yyval.range)->relpersistence = RELPERSISTENCE_PERMANENT;
 				}
-#line 48449 "gram.c"
+#line 48478 "gram.c"
     break;
 
   case 1762: /* set_quantifier: ALL  */
 #line 13282 "gram.y"
                                                                                                         { (yyval.setquantifier) = SET_QUANTIFIER_ALL; }
-#line 48455 "gram.c"
+#line 48484 "gram.c"
     break;
 
   case 1763: /* set_quantifier: DISTINCT  */
 #line 13283 "gram.y"
                                                                                                 { (yyval.setquantifier) = SET_QUANTIFIER_DISTINCT; }
-#line 48461 "gram.c"
+#line 48490 "gram.c"
     break;
 
   case 1764: /* set_quantifier: %empty  */
 #line 13284 "gram.y"
                                                                                                 { (yyval.setquantifier) = SET_QUANTIFIER_DEFAULT; }
-#line 48467 "gram.c"
+#line 48496 "gram.c"
     break;
 
   case 1765: /* distinct_clause: DISTINCT  */
 #line 13291 "gram.y"
                                                                                                 { (yyval.list) = list_make1(NIL); }
-#line 48473 "gram.c"
+#line 48502 "gram.c"
     break;
 
   case 1766: /* distinct_clause: DISTINCT ON '(' expr_list ')'  */
 #line 13292 "gram.y"
                                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 48479 "gram.c"
+#line 48508 "gram.c"
     break;
 
   case 1769: /* opt_distinct_clause: distinct_clause  */
 #line 13301 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 48485 "gram.c"
+#line 48514 "gram.c"
     break;
 
   case 1770: /* opt_distinct_clause: opt_all_clause  */
 #line 13302 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 48491 "gram.c"
+#line 48520 "gram.c"
     break;
 
   case 1771: /* opt_sort_clause: sort_clause  */
 #line 13306 "gram.y"
                                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 48497 "gram.c"
+#line 48526 "gram.c"
     break;
 
   case 1772: /* opt_sort_clause: %empty  */
 #line 13307 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 48503 "gram.c"
+#line 48532 "gram.c"
     break;
 
   case 1773: /* sort_clause: ORDER BY sortby_list  */
 #line 13311 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 48509 "gram.c"
+#line 48538 "gram.c"
     break;
 
   case 1774: /* sortby_list: sortby  */
 #line 13315 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].sortby)); }
-#line 48515 "gram.c"
+#line 48544 "gram.c"
     break;
 
   case 1775: /* sortby_list: sortby_list ',' sortby  */
 #line 13316 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].sortby)); }
-#line 48521 "gram.c"
+#line 48550 "gram.c"
     break;
 
   case 1776: /* sortby: a_expr USING qual_all_Op opt_nulls_order  */
@@ -48530,7 +48559,7 @@ yyreduce:
 					(yyval.sortby)->useOp = (yyvsp[-1].list);
 					(yyval.sortby)->location = (yylsp[-1]);
 				}
-#line 48534 "gram.c"
+#line 48563 "gram.c"
     break;
 
   case 1777: /* sortby: a_expr opt_asc_desc opt_nulls_order  */
@@ -48543,7 +48572,7 @@ yyreduce:
 					(yyval.sortby)->useOp = NIL;
 					(yyval.sortby)->location = -1;		/* no operator */
 				}
-#line 48547 "gram.c"
+#line 48576 "gram.c"
     break;
 
   case 1778: /* select_limit: limit_clause offset_clause  */
@@ -48553,7 +48582,7 @@ yyreduce:
 					((yyval.selectlimit))->limitOffset = (yyvsp[0].node);
 					((yyval.selectlimit))->offsetLoc = (yylsp[0]);
 				}
-#line 48557 "gram.c"
+#line 48586 "gram.c"
     break;
 
   case 1779: /* select_limit: offset_clause limit_clause  */
@@ -48563,7 +48592,7 @@ yyreduce:
 					((yyval.selectlimit))->limitOffset = (yyvsp[-1].node);
 					((yyval.selectlimit))->offsetLoc = (yylsp[-1]);
 				}
-#line 48567 "gram.c"
+#line 48596 "gram.c"
     break;
 
   case 1780: /* select_limit: limit_clause  */
@@ -48571,7 +48600,7 @@ yyreduce:
                                 {
 					(yyval.selectlimit) = (yyvsp[0].selectlimit);
 				}
-#line 48575 "gram.c"
+#line 48604 "gram.c"
     break;
 
   case 1781: /* select_limit: offset_clause  */
@@ -48587,19 +48616,19 @@ yyreduce:
 					n->optionLoc = -1;
 					(yyval.selectlimit) = n;
 				}
-#line 48591 "gram.c"
+#line 48620 "gram.c"
     break;
 
   case 1782: /* opt_select_limit: select_limit  */
 #line 13372 "gram.y"
                                                                                 { (yyval.selectlimit) = (yyvsp[0].selectlimit); }
-#line 48597 "gram.c"
+#line 48626 "gram.c"
     break;
 
   case 1783: /* opt_select_limit: %empty  */
 #line 13373 "gram.y"
                                                                                 { (yyval.selectlimit) = NULL; }
-#line 48603 "gram.c"
+#line 48632 "gram.c"
     break;
 
   case 1784: /* limit_clause: LIMIT select_limit_value  */
@@ -48615,7 +48644,7 @@ yyreduce:
 					n->optionLoc = -1;
 					(yyval.selectlimit) = n;
 				}
-#line 48619 "gram.c"
+#line 48648 "gram.c"
     break;
 
   case 1785: /* limit_clause: LIMIT select_limit_value ',' select_offset_value  */
@@ -48628,7 +48657,7 @@ yyreduce:
 							 errhint("Use separate LIMIT and OFFSET clauses."),
 							 parser_errposition((yylsp[-3]))));
 				}
-#line 48632 "gram.c"
+#line 48661 "gram.c"
     break;
 
   case 1786: /* limit_clause: FETCH first_or_next select_fetch_first_value row_or_rows ONLY  */
@@ -48644,7 +48673,7 @@ yyreduce:
 					n->optionLoc = -1;
 					(yyval.selectlimit) = n;
 				}
-#line 48648 "gram.c"
+#line 48677 "gram.c"
     break;
 
   case 1787: /* limit_clause: FETCH first_or_next select_fetch_first_value row_or_rows WITH TIES  */
@@ -48660,7 +48689,7 @@ yyreduce:
 					n->optionLoc = (yylsp[-1]);
 					(yyval.selectlimit) = n;
 				}
-#line 48664 "gram.c"
+#line 48693 "gram.c"
     break;
 
   case 1788: /* limit_clause: FETCH first_or_next row_or_rows ONLY  */
@@ -48676,7 +48705,7 @@ yyreduce:
 					n->optionLoc = -1;
 					(yyval.selectlimit) = n;
 				}
-#line 48680 "gram.c"
+#line 48709 "gram.c"
     break;
 
   case 1789: /* limit_clause: FETCH first_or_next row_or_rows WITH TIES  */
@@ -48692,25 +48721,25 @@ yyreduce:
 					n->optionLoc = (yylsp[-1]);
 					(yyval.selectlimit) = n;
 				}
-#line 48696 "gram.c"
+#line 48725 "gram.c"
     break;
 
   case 1790: /* offset_clause: OFFSET select_offset_value  */
 #line 13457 "gram.y"
                                 { (yyval.node) = (yyvsp[0].node); }
-#line 48702 "gram.c"
+#line 48731 "gram.c"
     break;
 
   case 1791: /* offset_clause: OFFSET select_fetch_first_value row_or_rows  */
 #line 13460 "gram.y"
                                 { (yyval.node) = (yyvsp[-1].node); }
-#line 48708 "gram.c"
+#line 48737 "gram.c"
     break;
 
   case 1792: /* select_limit_value: a_expr  */
 #line 13464 "gram.y"
                                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 48714 "gram.c"
+#line 48743 "gram.c"
     break;
 
   case 1793: /* select_limit_value: ALL  */
@@ -48719,67 +48748,67 @@ yyreduce:
 					/* LIMIT ALL is represented as a NULL constant */
 					(yyval.node) = makeNullAConst((yylsp[0]));
 				}
-#line 48723 "gram.c"
+#line 48752 "gram.c"
     break;
 
   case 1794: /* select_offset_value: a_expr  */
 #line 13473 "gram.y"
                                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 48729 "gram.c"
+#line 48758 "gram.c"
     break;
 
   case 1795: /* select_fetch_first_value: c_expr  */
 #line 13493 "gram.y"
                                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 48735 "gram.c"
+#line 48764 "gram.c"
     break;
 
   case 1796: /* select_fetch_first_value: '+' I_or_F_const  */
 #line 13495 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "+", NULL, (yyvsp[0].node), (yylsp[-1])); }
-#line 48741 "gram.c"
+#line 48770 "gram.c"
     break;
 
   case 1797: /* select_fetch_first_value: '-' I_or_F_const  */
 #line 13497 "gram.y"
                                 { (yyval.node) = doNegate((yyvsp[0].node), (yylsp[-1])); }
-#line 48747 "gram.c"
+#line 48776 "gram.c"
     break;
 
   case 1798: /* I_or_F_const: Iconst  */
 #line 13501 "gram.y"
                                                                                                 { (yyval.node) = makeIntConst((yyvsp[0].ival),(yylsp[0])); }
-#line 48753 "gram.c"
+#line 48782 "gram.c"
     break;
 
   case 1799: /* I_or_F_const: FCONST  */
 #line 13502 "gram.y"
                                                                                                 { (yyval.node) = makeFloatConst((yyvsp[0].str),(yylsp[0])); }
-#line 48759 "gram.c"
+#line 48788 "gram.c"
     break;
 
   case 1800: /* row_or_rows: ROW  */
 #line 13506 "gram.y"
                                                                                         { (yyval.ival) = 0; }
-#line 48765 "gram.c"
+#line 48794 "gram.c"
     break;
 
   case 1801: /* row_or_rows: ROWS  */
 #line 13507 "gram.y"
                                                                                                 { (yyval.ival) = 0; }
-#line 48771 "gram.c"
+#line 48800 "gram.c"
     break;
 
   case 1802: /* first_or_next: FIRST_P  */
 #line 13510 "gram.y"
                                                                                 { (yyval.ival) = 0; }
-#line 48777 "gram.c"
+#line 48806 "gram.c"
     break;
 
   case 1803: /* first_or_next: NEXT  */
 #line 13511 "gram.y"
                                                                                                 { (yyval.ival) = 0; }
-#line 48783 "gram.c"
+#line 48812 "gram.c"
     break;
 
   case 1804: /* group_clause: GROUP_P BY set_quantifier group_by_list  */
@@ -48791,7 +48820,7 @@ yyreduce:
 					n->list = (yyvsp[0].list);
 					(yyval.groupclause) = n;
 				}
-#line 48795 "gram.c"
+#line 48824 "gram.c"
     break;
 
   case 1805: /* group_clause: %empty  */
@@ -48803,49 +48832,49 @@ yyreduce:
 					n->list = NIL;
 					(yyval.groupclause) = n;
 				}
-#line 48807 "gram.c"
+#line 48836 "gram.c"
     break;
 
   case 1806: /* group_by_list: group_by_item  */
 #line 13555 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 48813 "gram.c"
+#line 48842 "gram.c"
     break;
 
   case 1807: /* group_by_list: group_by_list ',' group_by_item  */
 #line 13556 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list),(yyvsp[0].node)); }
-#line 48819 "gram.c"
+#line 48848 "gram.c"
     break;
 
   case 1808: /* group_by_item: a_expr  */
 #line 13560 "gram.y"
                                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 48825 "gram.c"
+#line 48854 "gram.c"
     break;
 
   case 1809: /* group_by_item: empty_grouping_set  */
 #line 13561 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 48831 "gram.c"
+#line 48860 "gram.c"
     break;
 
   case 1810: /* group_by_item: cube_clause  */
 #line 13562 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 48837 "gram.c"
+#line 48866 "gram.c"
     break;
 
   case 1811: /* group_by_item: rollup_clause  */
 #line 13563 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 48843 "gram.c"
+#line 48872 "gram.c"
     break;
 
   case 1812: /* group_by_item: grouping_sets_clause  */
 #line 13564 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 48849 "gram.c"
+#line 48878 "gram.c"
     break;
 
   case 1813: /* empty_grouping_set: '(' ')'  */
@@ -48853,7 +48882,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeGroupingSet(GROUPING_SET_EMPTY, NIL, (yylsp[-1]));
 				}
-#line 48857 "gram.c"
+#line 48886 "gram.c"
     break;
 
   case 1814: /* rollup_clause: ROLLUP '(' expr_list ')'  */
@@ -48861,7 +48890,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeGroupingSet(GROUPING_SET_ROLLUP, (yyvsp[-1].list), (yylsp[-3]));
 				}
-#line 48865 "gram.c"
+#line 48894 "gram.c"
     break;
 
   case 1815: /* cube_clause: CUBE '(' expr_list ')'  */
@@ -48869,7 +48898,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeGroupingSet(GROUPING_SET_CUBE, (yyvsp[-1].list), (yylsp[-3]));
 				}
-#line 48873 "gram.c"
+#line 48902 "gram.c"
     break;
 
   case 1816: /* grouping_sets_clause: GROUPING SETS '(' group_by_list ')'  */
@@ -48877,55 +48906,55 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeGroupingSet(GROUPING_SET_SETS, (yyvsp[-1].list), (yylsp[-4]));
 				}
-#line 48881 "gram.c"
+#line 48910 "gram.c"
     break;
 
   case 1817: /* having_clause: HAVING a_expr  */
 #line 13602 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 48887 "gram.c"
+#line 48916 "gram.c"
     break;
 
   case 1818: /* having_clause: %empty  */
 #line 13603 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 48893 "gram.c"
+#line 48922 "gram.c"
     break;
 
   case 1819: /* for_locking_clause: for_locking_items  */
 #line 13607 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 48899 "gram.c"
+#line 48928 "gram.c"
     break;
 
   case 1820: /* for_locking_clause: FOR READ ONLY  */
 #line 13608 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 48905 "gram.c"
+#line 48934 "gram.c"
     break;
 
   case 1821: /* opt_for_locking_clause: for_locking_clause  */
 #line 13612 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 48911 "gram.c"
+#line 48940 "gram.c"
     break;
 
   case 1822: /* opt_for_locking_clause: %empty  */
 #line 13613 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 48917 "gram.c"
+#line 48946 "gram.c"
     break;
 
   case 1823: /* for_locking_items: for_locking_item  */
 #line 13617 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 48923 "gram.c"
+#line 48952 "gram.c"
     break;
 
   case 1824: /* for_locking_items: for_locking_items for_locking_item  */
 #line 13618 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].node)); }
-#line 48929 "gram.c"
+#line 48958 "gram.c"
     break;
 
   case 1825: /* for_locking_item: for_locking_strength locked_rels_list opt_nowait_or_skip  */
@@ -48938,43 +48967,43 @@ yyreduce:
 					n->waitPolicy = (yyvsp[0].ival);
 					(yyval.node) = (Node *) n;
 				}
-#line 48942 "gram.c"
+#line 48971 "gram.c"
     break;
 
   case 1826: /* for_locking_strength: FOR UPDATE  */
 #line 13634 "gram.y"
                                                                                         { (yyval.ival) = LCS_FORUPDATE; }
-#line 48948 "gram.c"
+#line 48977 "gram.c"
     break;
 
   case 1827: /* for_locking_strength: FOR NO KEY UPDATE  */
 #line 13635 "gram.y"
                                                                                 { (yyval.ival) = LCS_FORNOKEYUPDATE; }
-#line 48954 "gram.c"
+#line 48983 "gram.c"
     break;
 
   case 1828: /* for_locking_strength: FOR SHARE  */
 #line 13636 "gram.y"
                                                                                         { (yyval.ival) = LCS_FORSHARE; }
-#line 48960 "gram.c"
+#line 48989 "gram.c"
     break;
 
   case 1829: /* for_locking_strength: FOR KEY SHARE  */
 #line 13637 "gram.y"
                                                                                 { (yyval.ival) = LCS_FORKEYSHARE; }
-#line 48966 "gram.c"
+#line 48995 "gram.c"
     break;
 
   case 1830: /* locked_rels_list: OF qualified_name_list  */
 #line 13641 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 48972 "gram.c"
+#line 49001 "gram.c"
     break;
 
   case 1831: /* locked_rels_list: %empty  */
 #line 13642 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 48978 "gram.c"
+#line 49007 "gram.c"
     break;
 
   case 1832: /* values_clause: VALUES '(' expr_list ')'  */
@@ -48985,7 +49014,7 @@ yyreduce:
 					n->valuesLists = list_make1((yyvsp[-1].list));
 					(yyval.node) = (Node *) n;
 				}
-#line 48989 "gram.c"
+#line 49018 "gram.c"
     break;
 
   case 1833: /* values_clause: values_clause ',' '(' expr_list ')'  */
@@ -48996,31 +49025,31 @@ yyreduce:
 					n->valuesLists = lappend(n->valuesLists, (yyvsp[-1].list));
 					(yyval.node) = (Node *) n;
 				}
-#line 49000 "gram.c"
+#line 49029 "gram.c"
     break;
 
   case 1834: /* from_clause: FROM from_list  */
 #line 13678 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 49006 "gram.c"
+#line 49035 "gram.c"
     break;
 
   case 1835: /* from_clause: %empty  */
 #line 13679 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 49012 "gram.c"
+#line 49041 "gram.c"
     break;
 
   case 1836: /* from_list: table_ref  */
 #line 13683 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 49018 "gram.c"
+#line 49047 "gram.c"
     break;
 
   case 1837: /* from_list: from_list ',' table_ref  */
 #line 13684 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 49024 "gram.c"
+#line 49053 "gram.c"
     break;
 
   case 1838: /* table_ref: relation_expr opt_alias_clause  */
@@ -49029,7 +49058,7 @@ yyreduce:
 					(yyvsp[-1].range)->alias = (yyvsp[0].alias);
 					(yyval.node) = (Node *) (yyvsp[-1].range);
 				}
-#line 49033 "gram.c"
+#line 49062 "gram.c"
     break;
 
   case 1839: /* table_ref: relation_expr opt_alias_clause tablesample_clause  */
@@ -49042,7 +49071,7 @@ yyreduce:
 					n->relation = (Node *) (yyvsp[-2].range);
 					(yyval.node) = (Node *) n;
 				}
-#line 49046 "gram.c"
+#line 49075 "gram.c"
     break;
 
   case 1840: /* table_ref: func_table func_alias_clause  */
@@ -49054,7 +49083,7 @@ yyreduce:
 					n->coldeflist = lsecond((yyvsp[0].list));
 					(yyval.node) = (Node *) n;
 				}
-#line 49058 "gram.c"
+#line 49087 "gram.c"
     break;
 
   case 1841: /* table_ref: LATERAL_P func_table func_alias_clause  */
@@ -49067,7 +49096,7 @@ yyreduce:
 					n->coldeflist = lsecond((yyvsp[0].list));
 					(yyval.node) = (Node *) n;
 				}
-#line 49071 "gram.c"
+#line 49100 "gram.c"
     break;
 
   case 1842: /* table_ref: xmltable opt_alias_clause  */
@@ -49078,7 +49107,7 @@ yyreduce:
 					n->alias = (yyvsp[0].alias);
 					(yyval.node) = (Node *) n;
 				}
-#line 49082 "gram.c"
+#line 49111 "gram.c"
     break;
 
   case 1843: /* table_ref: LATERAL_P xmltable opt_alias_clause  */
@@ -49090,7 +49119,7 @@ yyreduce:
 					n->alias = (yyvsp[0].alias);
 					(yyval.node) = (Node *) n;
 				}
-#line 49094 "gram.c"
+#line 49123 "gram.c"
     break;
 
   case 1844: /* table_ref: select_with_parens opt_alias_clause  */
@@ -49103,7 +49132,7 @@ yyreduce:
 					n->alias = (yyvsp[0].alias);
 					(yyval.node) = (Node *) n;
 				}
-#line 49107 "gram.c"
+#line 49136 "gram.c"
     break;
 
   case 1845: /* table_ref: LATERAL_P select_with_parens opt_alias_clause  */
@@ -49116,7 +49145,7 @@ yyreduce:
 					n->alias = (yyvsp[0].alias);
 					(yyval.node) = (Node *) n;
 				}
-#line 49120 "gram.c"
+#line 49149 "gram.c"
     break;
 
   case 1846: /* table_ref: joined_table  */
@@ -49124,7 +49153,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) (yyvsp[0].jexpr);
 				}
-#line 49128 "gram.c"
+#line 49157 "gram.c"
     break;
 
   case 1847: /* table_ref: '(' joined_table ')' alias_clause  */
@@ -49133,7 +49162,7 @@ yyreduce:
 					(yyvsp[-2].jexpr)->alias = (yyvsp[0].alias);
 					(yyval.node) = (Node *) (yyvsp[-2].jexpr);
 				}
-#line 49137 "gram.c"
+#line 49166 "gram.c"
     break;
 
   case 1848: /* table_ref: json_table opt_alias_clause  */
@@ -49144,7 +49173,7 @@ yyreduce:
 					jt->alias = (yyvsp[0].alias);
 					(yyval.node) = (Node *) jt;
 				}
-#line 49148 "gram.c"
+#line 49177 "gram.c"
     break;
 
   case 1849: /* table_ref: LATERAL_P json_table opt_alias_clause  */
@@ -49156,7 +49185,7 @@ yyreduce:
 					jt->lateral = true;
 					(yyval.node) = (Node *) jt;
 				}
-#line 49160 "gram.c"
+#line 49189 "gram.c"
     break;
 
   case 1850: /* joined_table: '(' joined_table ')'  */
@@ -49164,7 +49193,7 @@ yyreduce:
                                 {
 					(yyval.jexpr) = (yyvsp[-1].jexpr);
 				}
-#line 49168 "gram.c"
+#line 49197 "gram.c"
     break;
 
   case 1851: /* joined_table: table_ref CROSS JOIN table_ref  */
@@ -49182,7 +49211,7 @@ yyreduce:
 					n->quals = NULL;
 					(yyval.jexpr) = n;
 				}
-#line 49186 "gram.c"
+#line 49215 "gram.c"
     break;
 
   case 1852: /* joined_table: table_ref join_type JOIN table_ref join_qual  */
@@ -49207,7 +49236,7 @@ yyreduce:
 					}
 					(yyval.jexpr) = n;
 				}
-#line 49211 "gram.c"
+#line 49240 "gram.c"
     break;
 
   case 1853: /* joined_table: table_ref JOIN table_ref join_qual  */
@@ -49233,7 +49262,7 @@ yyreduce:
 					}
 					(yyval.jexpr) = n;
 				}
-#line 49237 "gram.c"
+#line 49266 "gram.c"
     break;
 
   case 1854: /* joined_table: table_ref NATURAL join_type JOIN table_ref  */
@@ -49250,7 +49279,7 @@ yyreduce:
 					n->quals = NULL; /* fill later */
 					(yyval.jexpr) = n;
 				}
-#line 49254 "gram.c"
+#line 49283 "gram.c"
     break;
 
   case 1855: /* joined_table: table_ref NATURAL JOIN table_ref  */
@@ -49268,7 +49297,7 @@ yyreduce:
 					n->quals = NULL; /* fill later */
 					(yyval.jexpr) = n;
 				}
-#line 49272 "gram.c"
+#line 49301 "gram.c"
     break;
 
   case 1856: /* alias_clause: AS ColId '(' name_list ')'  */
@@ -49278,7 +49307,7 @@ yyreduce:
 					(yyval.alias)->aliasname = (yyvsp[-3].str);
 					(yyval.alias)->colnames = (yyvsp[-1].list);
 				}
-#line 49282 "gram.c"
+#line 49311 "gram.c"
     break;
 
   case 1857: /* alias_clause: AS ColId  */
@@ -49287,7 +49316,7 @@ yyreduce:
 					(yyval.alias) = makeNode(Alias);
 					(yyval.alias)->aliasname = (yyvsp[0].str);
 				}
-#line 49291 "gram.c"
+#line 49320 "gram.c"
     break;
 
   case 1858: /* alias_clause: ColId '(' name_list ')'  */
@@ -49297,7 +49326,7 @@ yyreduce:
 					(yyval.alias)->aliasname = (yyvsp[-3].str);
 					(yyval.alias)->colnames = (yyvsp[-1].list);
 				}
-#line 49301 "gram.c"
+#line 49330 "gram.c"
     break;
 
   case 1859: /* alias_clause: ColId  */
@@ -49306,19 +49335,19 @@ yyreduce:
 					(yyval.alias) = makeNode(Alias);
 					(yyval.alias)->aliasname = (yyvsp[0].str);
 				}
-#line 49310 "gram.c"
+#line 49339 "gram.c"
     break;
 
   case 1860: /* opt_alias_clause: alias_clause  */
 #line 13914 "gram.y"
                                                                         { (yyval.alias) = (yyvsp[0].alias); }
-#line 49316 "gram.c"
+#line 49345 "gram.c"
     break;
 
   case 1861: /* opt_alias_clause: %empty  */
 #line 13915 "gram.y"
                                                                                                 { (yyval.alias) = NULL; }
-#line 49322 "gram.c"
+#line 49351 "gram.c"
     break;
 
   case 1862: /* opt_alias_clause_for_join_using: AS ColId  */
@@ -49328,13 +49357,13 @@ yyreduce:
 					(yyval.alias)->aliasname = (yyvsp[0].str);
 					/* the column name list will be inserted later */
 				}
-#line 49332 "gram.c"
+#line 49361 "gram.c"
     break;
 
   case 1863: /* opt_alias_clause_for_join_using: %empty  */
 #line 13931 "gram.y"
                                                                                                 { (yyval.alias) = NULL; }
-#line 49338 "gram.c"
+#line 49367 "gram.c"
     break;
 
   case 1864: /* func_alias_clause: alias_clause  */
@@ -49342,7 +49371,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2((yyvsp[0].alias), NIL);
 				}
-#line 49346 "gram.c"
+#line 49375 "gram.c"
     break;
 
   case 1865: /* func_alias_clause: AS '(' TableFuncElementList ')'  */
@@ -49350,7 +49379,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2(NULL, (yyvsp[-1].list));
 				}
-#line 49354 "gram.c"
+#line 49383 "gram.c"
     break;
 
   case 1866: /* func_alias_clause: AS ColId '(' TableFuncElementList ')'  */
@@ -49361,7 +49390,7 @@ yyreduce:
 					a->aliasname = (yyvsp[-3].str);
 					(yyval.list) = list_make2(a, (yyvsp[-1].list));
 				}
-#line 49365 "gram.c"
+#line 49394 "gram.c"
     break;
 
   case 1867: /* func_alias_clause: ColId '(' TableFuncElementList ')'  */
@@ -49372,7 +49401,7 @@ yyreduce:
 					a->aliasname = (yyvsp[-3].str);
 					(yyval.list) = list_make2(a, (yyvsp[-1].list));
 				}
-#line 49376 "gram.c"
+#line 49405 "gram.c"
     break;
 
   case 1868: /* func_alias_clause: %empty  */
@@ -49380,31 +49409,31 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2(NULL, NIL);
 				}
-#line 49384 "gram.c"
+#line 49413 "gram.c"
     break;
 
   case 1869: /* join_type: FULL opt_outer  */
 #line 13967 "gram.y"
                                                                                 { (yyval.jtype) = JOIN_FULL; }
-#line 49390 "gram.c"
+#line 49419 "gram.c"
     break;
 
   case 1870: /* join_type: LEFT opt_outer  */
 #line 13968 "gram.y"
                                                                                         { (yyval.jtype) = JOIN_LEFT; }
-#line 49396 "gram.c"
+#line 49425 "gram.c"
     break;
 
   case 1871: /* join_type: RIGHT opt_outer  */
 #line 13969 "gram.y"
                                                                                         { (yyval.jtype) = JOIN_RIGHT; }
-#line 49402 "gram.c"
+#line 49431 "gram.c"
     break;
 
   case 1872: /* join_type: INNER_P  */
 #line 13970 "gram.y"
                                                                                                 { (yyval.jtype) = JOIN_INNER; }
-#line 49408 "gram.c"
+#line 49437 "gram.c"
     break;
 
   case 1875: /* join_qual: USING '(' name_list ')' opt_alias_clause_for_join_using  */
@@ -49412,7 +49441,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) list_make2((yyvsp[-2].list), (yyvsp[0].alias));
 				}
-#line 49416 "gram.c"
+#line 49445 "gram.c"
     break;
 
   case 1876: /* join_qual: ON a_expr  */
@@ -49420,7 +49449,7 @@ yyreduce:
                                 {
 					(yyval.node) = (yyvsp[0].node);
 				}
-#line 49424 "gram.c"
+#line 49453 "gram.c"
     break;
 
   case 1877: /* relation_expr: qualified_name  */
@@ -49431,7 +49460,7 @@ yyreduce:
 					(yyval.range)->inh = true;
 					(yyval.range)->alias = NULL;
 				}
-#line 49435 "gram.c"
+#line 49464 "gram.c"
     break;
 
   case 1878: /* relation_expr: extended_relation_expr  */
@@ -49439,7 +49468,7 @@ yyreduce:
                                 {
 					(yyval.range) = (yyvsp[0].range);
 				}
-#line 49443 "gram.c"
+#line 49472 "gram.c"
     break;
 
   case 1879: /* extended_relation_expr: qualified_name '*'  */
@@ -49450,7 +49479,7 @@ yyreduce:
 					(yyval.range)->inh = true;
 					(yyval.range)->alias = NULL;
 				}
-#line 49454 "gram.c"
+#line 49483 "gram.c"
     break;
 
   case 1880: /* extended_relation_expr: ONLY qualified_name  */
@@ -49461,7 +49490,7 @@ yyreduce:
 					(yyval.range)->inh = false;
 					(yyval.range)->alias = NULL;
 				}
-#line 49465 "gram.c"
+#line 49494 "gram.c"
     break;
 
   case 1881: /* extended_relation_expr: ONLY '(' qualified_name ')'  */
@@ -49472,19 +49501,19 @@ yyreduce:
 					(yyval.range)->inh = false;
 					(yyval.range)->alias = NULL;
 				}
-#line 49476 "gram.c"
+#line 49505 "gram.c"
     break;
 
   case 1882: /* relation_expr_list: relation_expr  */
 #line 14041 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].range)); }
-#line 49482 "gram.c"
+#line 49511 "gram.c"
     break;
 
   case 1883: /* relation_expr_list: relation_expr_list ',' relation_expr  */
 #line 14042 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].range)); }
-#line 49488 "gram.c"
+#line 49517 "gram.c"
     break;
 
   case 1884: /* relation_expr_opt_alias: relation_expr  */
@@ -49492,7 +49521,7 @@ yyreduce:
                                 {
 					(yyval.range) = (yyvsp[0].range);
 				}
-#line 49496 "gram.c"
+#line 49525 "gram.c"
     break;
 
   case 1885: /* relation_expr_opt_alias: relation_expr ColId  */
@@ -49504,7 +49533,7 @@ yyreduce:
 					(yyvsp[-1].range)->alias = alias;
 					(yyval.range) = (yyvsp[-1].range);
 				}
-#line 49508 "gram.c"
+#line 49537 "gram.c"
     break;
 
   case 1886: /* relation_expr_opt_alias: relation_expr AS ColId  */
@@ -49516,7 +49545,7 @@ yyreduce:
 					(yyvsp[-2].range)->alias = alias;
 					(yyval.range) = (yyvsp[-2].range);
 				}
-#line 49520 "gram.c"
+#line 49549 "gram.c"
     break;
 
   case 1887: /* tablesample_clause: TABLESAMPLE func_name '(' expr_list ')' opt_repeatable_clause  */
@@ -49531,19 +49560,19 @@ yyreduce:
 					n->location = (yylsp[-4]);
 					(yyval.node) = (Node *) n;
 				}
-#line 49535 "gram.c"
+#line 49564 "gram.c"
     break;
 
   case 1888: /* opt_repeatable_clause: REPEATABLE '(' a_expr ')'  */
 #line 14095 "gram.y"
                                                         { (yyval.node) = (Node *) (yyvsp[-1].node); }
-#line 49541 "gram.c"
+#line 49570 "gram.c"
     break;
 
   case 1889: /* opt_repeatable_clause: %empty  */
 #line 14096 "gram.y"
                                                                         { (yyval.node) = NULL; }
-#line 49547 "gram.c"
+#line 49576 "gram.c"
     break;
 
   case 1890: /* func_table: func_expr_windowless opt_ordinality  */
@@ -49558,7 +49587,7 @@ yyreduce:
 					/* alias and coldeflist are set by table_ref production */
 					(yyval.node) = (Node *) n;
 				}
-#line 49562 "gram.c"
+#line 49591 "gram.c"
     break;
 
   case 1891: /* func_table: ROWS FROM '(' rowsfrom_list ')' opt_ordinality  */
@@ -49573,67 +49602,67 @@ yyreduce:
 					/* alias and coldeflist are set by table_ref production */
 					(yyval.node) = (Node *) n;
 				}
-#line 49577 "gram.c"
+#line 49606 "gram.c"
     break;
 
   case 1892: /* rowsfrom_item: func_expr_windowless opt_col_def_list  */
 #line 14136 "gram.y"
                                 { (yyval.list) = list_make2((yyvsp[-1].node), (yyvsp[0].list)); }
-#line 49583 "gram.c"
+#line 49612 "gram.c"
     break;
 
   case 1893: /* rowsfrom_list: rowsfrom_item  */
 #line 14140 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].list)); }
-#line 49589 "gram.c"
+#line 49618 "gram.c"
     break;
 
   case 1894: /* rowsfrom_list: rowsfrom_list ',' rowsfrom_item  */
 #line 14141 "gram.y"
                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].list)); }
-#line 49595 "gram.c"
+#line 49624 "gram.c"
     break;
 
   case 1895: /* opt_col_def_list: AS '(' TableFuncElementList ')'  */
 #line 14144 "gram.y"
                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 49601 "gram.c"
+#line 49630 "gram.c"
     break;
 
   case 1896: /* opt_col_def_list: %empty  */
 #line 14145 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 49607 "gram.c"
+#line 49636 "gram.c"
     break;
 
   case 1897: /* opt_ordinality: WITH_LA ORDINALITY  */
 #line 14148 "gram.y"
                                                                         { (yyval.boolean) = true; }
-#line 49613 "gram.c"
+#line 49642 "gram.c"
     break;
 
   case 1898: /* opt_ordinality: %empty  */
 #line 14149 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 49619 "gram.c"
+#line 49648 "gram.c"
     break;
 
   case 1899: /* where_clause: WHERE a_expr  */
 #line 14154 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 49625 "gram.c"
+#line 49654 "gram.c"
     break;
 
   case 1900: /* where_clause: %empty  */
 #line 14155 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 49631 "gram.c"
+#line 49660 "gram.c"
     break;
 
   case 1901: /* where_or_current_clause: WHERE a_expr  */
 #line 14160 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 49637 "gram.c"
+#line 49666 "gram.c"
     break;
 
   case 1902: /* where_or_current_clause: WHERE CURRENT_P OF cursor_name  */
@@ -49646,25 +49675,25 @@ yyreduce:
 					n->cursor_param = 0;
 					(yyval.node) = (Node *) n;
 				}
-#line 49650 "gram.c"
+#line 49679 "gram.c"
     break;
 
   case 1903: /* where_or_current_clause: %empty  */
 #line 14170 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 49656 "gram.c"
+#line 49685 "gram.c"
     break;
 
   case 1904: /* OptTableFuncElementList: TableFuncElementList  */
 #line 14175 "gram.y"
                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 49662 "gram.c"
+#line 49691 "gram.c"
     break;
 
   case 1905: /* OptTableFuncElementList: %empty  */
 #line 14176 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 49668 "gram.c"
+#line 49697 "gram.c"
     break;
 
   case 1906: /* TableFuncElementList: TableFuncElement  */
@@ -49672,7 +49701,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].node));
 				}
-#line 49676 "gram.c"
+#line 49705 "gram.c"
     break;
 
   case 1907: /* TableFuncElementList: TableFuncElementList ',' TableFuncElement  */
@@ -49680,7 +49709,7 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node));
 				}
-#line 49684 "gram.c"
+#line 49713 "gram.c"
     break;
 
   case 1908: /* TableFuncElement: ColId Typename opt_collate_clause  */
@@ -49703,7 +49732,7 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.node) = (Node *) n;
 				}
-#line 49707 "gram.c"
+#line 49736 "gram.c"
     break;
 
   case 1909: /* xmltable: XMLTABLE '(' c_expr xmlexists_argument COLUMNS xmltable_column_list ')'  */
@@ -49718,7 +49747,7 @@ yyreduce:
 					n->location = (yylsp[-6]);
 					(yyval.node) = (Node *) n;
 				}
-#line 49722 "gram.c"
+#line 49751 "gram.c"
     break;
 
   case 1910: /* xmltable: XMLTABLE '(' XMLNAMESPACES '(' xml_namespace_list ')' ',' c_expr xmlexists_argument COLUMNS xmltable_column_list ')'  */
@@ -49733,19 +49762,19 @@ yyreduce:
 					n->location = (yylsp[-11]);
 					(yyval.node) = (Node *) n;
 				}
-#line 49737 "gram.c"
+#line 49766 "gram.c"
     break;
 
   case 1911: /* xmltable_column_list: xmltable_column_el  */
 #line 14240 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 49743 "gram.c"
+#line 49772 "gram.c"
     break;
 
   case 1912: /* xmltable_column_list: xmltable_column_list ',' xmltable_column_el  */
 #line 14241 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 49749 "gram.c"
+#line 49778 "gram.c"
     break;
 
   case 1913: /* xmltable_column_el: ColId Typename  */
@@ -49763,7 +49792,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) fc;
 				}
-#line 49767 "gram.c"
+#line 49796 "gram.c"
     break;
 
   case 1914: /* xmltable_column_el: ColId Typename xmltable_column_option_list  */
@@ -49824,7 +49853,7 @@ yyreduce:
 					}
 					(yyval.node) = (Node *) fc;
 				}
-#line 49828 "gram.c"
+#line 49857 "gram.c"
     break;
 
   case 1915: /* xmltable_column_el: ColId FOR ORDINALITY  */
@@ -49839,19 +49868,19 @@ yyreduce:
 
 					(yyval.node) = (Node *) fc;
 				}
-#line 49843 "gram.c"
+#line 49872 "gram.c"
     break;
 
   case 1916: /* xmltable_column_option_list: xmltable_column_option_el  */
 #line 14331 "gram.y"
                                 { (yyval.list) = list_make1((yyvsp[0].defelt)); }
-#line 49849 "gram.c"
+#line 49878 "gram.c"
     break;
 
   case 1917: /* xmltable_column_option_list: xmltable_column_option_list xmltable_column_option_el  */
 #line 14333 "gram.y"
                                 { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].defelt)); }
-#line 49855 "gram.c"
+#line 49884 "gram.c"
     break;
 
   case 1918: /* xmltable_column_option_el: IDENT b_expr  */
@@ -49864,43 +49893,43 @@ yyreduce:
 								 parser_errposition((yylsp[-1]))));
 					(yyval.defelt) = makeDefElem((yyvsp[-1].str), (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 49868 "gram.c"
+#line 49897 "gram.c"
     break;
 
   case 1919: /* xmltable_column_option_el: DEFAULT b_expr  */
 #line 14347 "gram.y"
                                 { (yyval.defelt) = makeDefElem("default", (yyvsp[0].node), (yylsp[-1])); }
-#line 49874 "gram.c"
+#line 49903 "gram.c"
     break;
 
   case 1920: /* xmltable_column_option_el: NOT NULL_P  */
 #line 14349 "gram.y"
                                 { (yyval.defelt) = makeDefElem("__pg__is_not_null", (Node *) makeBoolean(true), (yylsp[-1])); }
-#line 49880 "gram.c"
+#line 49909 "gram.c"
     break;
 
   case 1921: /* xmltable_column_option_el: NULL_P  */
 #line 14351 "gram.y"
                                 { (yyval.defelt) = makeDefElem("__pg__is_not_null", (Node *) makeBoolean(false), (yylsp[0])); }
-#line 49886 "gram.c"
+#line 49915 "gram.c"
     break;
 
   case 1922: /* xmltable_column_option_el: PATH b_expr  */
 #line 14353 "gram.y"
                                 { (yyval.defelt) = makeDefElem("path", (yyvsp[0].node), (yylsp[-1])); }
-#line 49892 "gram.c"
+#line 49921 "gram.c"
     break;
 
   case 1923: /* xml_namespace_list: xml_namespace_el  */
 #line 14358 "gram.y"
                                 { (yyval.list) = list_make1((yyvsp[0].target)); }
-#line 49898 "gram.c"
+#line 49927 "gram.c"
     break;
 
   case 1924: /* xml_namespace_list: xml_namespace_list ',' xml_namespace_el  */
 #line 14360 "gram.y"
                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].target)); }
-#line 49904 "gram.c"
+#line 49933 "gram.c"
     break;
 
   case 1925: /* xml_namespace_el: b_expr AS ColLabel  */
@@ -49912,7 +49941,7 @@ yyreduce:
 					(yyval.target)->val = (yyvsp[-2].node);
 					(yyval.target)->location = (yylsp[-2]);
 				}
-#line 49916 "gram.c"
+#line 49945 "gram.c"
     break;
 
   case 1926: /* xml_namespace_el: DEFAULT b_expr  */
@@ -49924,7 +49953,7 @@ yyreduce:
 					(yyval.target)->val = (yyvsp[0].node);
 					(yyval.target)->location = (yylsp[-1]);
 				}
-#line 49928 "gram.c"
+#line 49957 "gram.c"
     break;
 
   case 1927: /* json_table: JSON_TABLE '(' json_value_expr ',' a_expr json_table_path_name_opt json_passing_clause_opt COLUMNS '(' json_table_column_definition_list ')' json_on_error_clause_opt ')'  */
@@ -49948,31 +49977,31 @@ yyreduce:
 					n->location = (yylsp[-12]);
 					(yyval.node) = (Node *) n;
 				}
-#line 49952 "gram.c"
+#line 49981 "gram.c"
     break;
 
   case 1928: /* json_table_path_name_opt: AS name  */
 #line 14411 "gram.y"
                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 49958 "gram.c"
+#line 49987 "gram.c"
     break;
 
   case 1929: /* json_table_path_name_opt: %empty  */
 #line 14412 "gram.y"
                                         { (yyval.str) = NULL; }
-#line 49964 "gram.c"
+#line 49993 "gram.c"
     break;
 
   case 1930: /* json_table_column_definition_list: json_table_column_definition  */
 #line 14417 "gram.y"
                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 49970 "gram.c"
+#line 49999 "gram.c"
     break;
 
   case 1931: /* json_table_column_definition_list: json_table_column_definition_list ',' json_table_column_definition  */
 #line 14419 "gram.y"
                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 49976 "gram.c"
+#line 50005 "gram.c"
     break;
 
   case 1932: /* json_table_column_definition: ColId FOR ORDINALITY  */
@@ -49985,7 +50014,7 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.node) = (Node *) n;
 				}
-#line 49989 "gram.c"
+#line 50018 "gram.c"
     break;
 
   case 1933: /* json_table_column_definition: ColId Typename json_table_column_path_clause_opt json_wrapper_behavior json_quotes_clause_opt json_behavior_clause_opt  */
@@ -50005,7 +50034,7 @@ yyreduce:
 					n->location = (yylsp[-5]);
 					(yyval.node) = (Node *) n;
 				}
-#line 50009 "gram.c"
+#line 50038 "gram.c"
     break;
 
   case 1934: /* json_table_column_definition: ColId Typename json_format_clause json_table_column_path_clause_opt json_wrapper_behavior json_quotes_clause_opt json_behavior_clause_opt  */
@@ -50025,7 +50054,7 @@ yyreduce:
 					n->location = (yylsp[-6]);
 					(yyval.node) = (Node *) n;
 				}
-#line 50029 "gram.c"
+#line 50058 "gram.c"
     break;
 
   case 1935: /* json_table_column_definition: ColId Typename EXISTS json_table_column_path_clause_opt json_on_error_clause_opt  */
@@ -50045,7 +50074,7 @@ yyreduce:
 					n->location = (yylsp[-4]);
 					(yyval.node) = (Node *) n;
 				}
-#line 50049 "gram.c"
+#line 50078 "gram.c"
     break;
 
   case 1936: /* json_table_column_definition: NESTED path_opt Sconst COLUMNS '(' json_table_column_definition_list ')'  */
@@ -50060,7 +50089,7 @@ yyreduce:
 					n->location = (yylsp[-6]);
 					(yyval.node) = (Node *) n;
 				}
-#line 50064 "gram.c"
+#line 50093 "gram.c"
     break;
 
   case 1937: /* json_table_column_definition: NESTED path_opt Sconst AS name COLUMNS '(' json_table_column_definition_list ')'  */
@@ -50075,19 +50104,19 @@ yyreduce:
 					n->location = (yylsp[-8]);
 					(yyval.node) = (Node *) n;
 				}
-#line 50079 "gram.c"
+#line 50108 "gram.c"
     break;
 
   case 1940: /* json_table_column_path_clause_opt: PATH Sconst  */
 #line 14523 "gram.y"
                                 { (yyval.node) = (Node *) makeJsonTablePathSpec((yyvsp[0].str), NULL, (yylsp[0]), -1); }
-#line 50085 "gram.c"
+#line 50114 "gram.c"
     break;
 
   case 1941: /* json_table_column_path_clause_opt: %empty  */
 #line 14525 "gram.y"
                                 { (yyval.node) = NULL; }
-#line 50091 "gram.c"
+#line 50120 "gram.c"
     break;
 
   case 1942: /* Typename: SimpleTypename opt_array_bounds  */
@@ -50096,7 +50125,7 @@ yyreduce:
 					(yyval.typnam) = (yyvsp[-1].typnam);
 					(yyval.typnam)->arrayBounds = (yyvsp[0].list);
 				}
-#line 50100 "gram.c"
+#line 50129 "gram.c"
     break;
 
   case 1943: /* Typename: SETOF SimpleTypename opt_array_bounds  */
@@ -50106,7 +50135,7 @@ yyreduce:
 					(yyval.typnam)->arrayBounds = (yyvsp[0].list);
 					(yyval.typnam)->setof = true;
 				}
-#line 50110 "gram.c"
+#line 50139 "gram.c"
     break;
 
   case 1944: /* Typename: SimpleTypename ARRAY '[' Iconst ']'  */
@@ -50115,7 +50144,7 @@ yyreduce:
 					(yyval.typnam) = (yyvsp[-4].typnam);
 					(yyval.typnam)->arrayBounds = list_make1(makeInteger((yyvsp[-1].ival)));
 				}
-#line 50119 "gram.c"
+#line 50148 "gram.c"
     break;
 
   case 1945: /* Typename: SETOF SimpleTypename ARRAY '[' Iconst ']'  */
@@ -50125,7 +50154,7 @@ yyreduce:
 					(yyval.typnam)->arrayBounds = list_make1(makeInteger((yyvsp[-1].ival)));
 					(yyval.typnam)->setof = true;
 				}
-#line 50129 "gram.c"
+#line 50158 "gram.c"
     break;
 
   case 1946: /* Typename: SimpleTypename ARRAY  */
@@ -50134,7 +50163,7 @@ yyreduce:
 					(yyval.typnam) = (yyvsp[-1].typnam);
 					(yyval.typnam)->arrayBounds = list_make1(makeInteger(-1));
 				}
-#line 50138 "gram.c"
+#line 50167 "gram.c"
     break;
 
   case 1947: /* Typename: SETOF SimpleTypename ARRAY  */
@@ -50144,55 +50173,55 @@ yyreduce:
 					(yyval.typnam)->arrayBounds = list_make1(makeInteger(-1));
 					(yyval.typnam)->setof = true;
 				}
-#line 50148 "gram.c"
+#line 50177 "gram.c"
     break;
 
   case 1948: /* opt_array_bounds: opt_array_bounds '[' ']'  */
 #line 14576 "gram.y"
                                         {  (yyval.list) = lappend((yyvsp[-2].list), makeInteger(-1)); }
-#line 50154 "gram.c"
+#line 50183 "gram.c"
     break;
 
   case 1949: /* opt_array_bounds: opt_array_bounds '[' Iconst ']'  */
 #line 14578 "gram.y"
                                         {  (yyval.list) = lappend((yyvsp[-3].list), makeInteger((yyvsp[-1].ival))); }
-#line 50160 "gram.c"
+#line 50189 "gram.c"
     break;
 
   case 1950: /* opt_array_bounds: %empty  */
 #line 14580 "gram.y"
                                         {  (yyval.list) = NIL; }
-#line 50166 "gram.c"
+#line 50195 "gram.c"
     break;
 
   case 1951: /* SimpleTypename: GenericType  */
 #line 14584 "gram.y"
                                                                                                 { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50172 "gram.c"
+#line 50201 "gram.c"
     break;
 
   case 1952: /* SimpleTypename: Numeric  */
 #line 14585 "gram.y"
                                                                                                 { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50178 "gram.c"
+#line 50207 "gram.c"
     break;
 
   case 1953: /* SimpleTypename: Bit  */
 #line 14586 "gram.y"
                                                                                                 { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50184 "gram.c"
+#line 50213 "gram.c"
     break;
 
   case 1954: /* SimpleTypename: Character  */
 #line 14587 "gram.y"
                                                                                                 { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50190 "gram.c"
+#line 50219 "gram.c"
     break;
 
   case 1955: /* SimpleTypename: ConstDatetime  */
 #line 14588 "gram.y"
                                                                                         { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50196 "gram.c"
+#line 50225 "gram.c"
     break;
 
   case 1956: /* SimpleTypename: ConstInterval opt_interval  */
@@ -50201,7 +50230,7 @@ yyreduce:
 					(yyval.typnam) = (yyvsp[-1].typnam);
 					(yyval.typnam)->typmods = (yyvsp[0].list);
 				}
-#line 50205 "gram.c"
+#line 50234 "gram.c"
     break;
 
   case 1957: /* SimpleTypename: ConstInterval '(' Iconst ')'  */
@@ -50211,43 +50240,43 @@ yyreduce:
 					(yyval.typnam)->typmods = list_make2(makeIntConst(INTERVAL_FULL_RANGE, -1),
 											 makeIntConst((yyvsp[-1].ival), (yylsp[-1])));
 				}
-#line 50215 "gram.c"
+#line 50244 "gram.c"
     break;
 
   case 1958: /* SimpleTypename: JsonType  */
 #line 14600 "gram.y"
                                                                                                 { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50221 "gram.c"
+#line 50250 "gram.c"
     break;
 
   case 1959: /* ConstTypename: Numeric  */
 #line 14615 "gram.y"
                                                                                                 { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50227 "gram.c"
+#line 50256 "gram.c"
     break;
 
   case 1960: /* ConstTypename: ConstBit  */
 #line 14616 "gram.y"
                                                                                                 { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50233 "gram.c"
+#line 50262 "gram.c"
     break;
 
   case 1961: /* ConstTypename: ConstCharacter  */
 #line 14617 "gram.y"
                                                                                         { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50239 "gram.c"
+#line 50268 "gram.c"
     break;
 
   case 1962: /* ConstTypename: ConstDatetime  */
 #line 14618 "gram.y"
                                                                                         { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50245 "gram.c"
+#line 50274 "gram.c"
     break;
 
   case 1963: /* ConstTypename: JsonType  */
 #line 14619 "gram.y"
                                                                                                 { (yyval.typnam) = (yyvsp[0].typnam); }
-#line 50251 "gram.c"
+#line 50280 "gram.c"
     break;
 
   case 1964: /* GenericType: type_function_name opt_type_modifiers  */
@@ -50257,7 +50286,7 @@ yyreduce:
 					(yyval.typnam)->typmods = (yyvsp[0].list);
 					(yyval.typnam)->location = (yylsp[-1]);
 				}
-#line 50261 "gram.c"
+#line 50290 "gram.c"
     break;
 
   case 1965: /* GenericType: type_function_name attrs opt_type_modifiers  */
@@ -50267,19 +50296,19 @@ yyreduce:
 					(yyval.typnam)->typmods = (yyvsp[0].list);
 					(yyval.typnam)->location = (yylsp[-2]);
 				}
-#line 50271 "gram.c"
+#line 50300 "gram.c"
     break;
 
   case 1966: /* opt_type_modifiers: '(' expr_list ')'  */
 #line 14644 "gram.y"
                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 50277 "gram.c"
+#line 50306 "gram.c"
     break;
 
   case 1967: /* opt_type_modifiers: %empty  */
 #line 14645 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 50283 "gram.c"
+#line 50312 "gram.c"
     break;
 
   case 1968: /* Numeric: INT_P  */
@@ -50288,7 +50317,7 @@ yyreduce:
 					(yyval.typnam) = SystemTypeName("int4");
 					(yyval.typnam)->location = (yylsp[0]);
 				}
-#line 50292 "gram.c"
+#line 50321 "gram.c"
     break;
 
   case 1969: /* Numeric: INTEGER  */
@@ -50297,7 +50326,7 @@ yyreduce:
 					(yyval.typnam) = SystemTypeName("int4");
 					(yyval.typnam)->location = (yylsp[0]);
 				}
-#line 50301 "gram.c"
+#line 50330 "gram.c"
     break;
 
   case 1970: /* Numeric: SMALLINT  */
@@ -50306,7 +50335,7 @@ yyreduce:
 					(yyval.typnam) = SystemTypeName("int2");
 					(yyval.typnam)->location = (yylsp[0]);
 				}
-#line 50310 "gram.c"
+#line 50339 "gram.c"
     break;
 
   case 1971: /* Numeric: BIGINT  */
@@ -50315,7 +50344,7 @@ yyreduce:
 					(yyval.typnam) = SystemTypeName("int8");
 					(yyval.typnam)->location = (yylsp[0]);
 				}
-#line 50319 "gram.c"
+#line 50348 "gram.c"
     break;
 
   case 1972: /* Numeric: REAL  */
@@ -50324,7 +50353,7 @@ yyreduce:
 					(yyval.typnam) = SystemTypeName("float4");
 					(yyval.typnam)->location = (yylsp[0]);
 				}
-#line 50328 "gram.c"
+#line 50357 "gram.c"
     break;
 
   case 1973: /* Numeric: FLOAT_P opt_float  */
@@ -50333,7 +50362,7 @@ yyreduce:
 					(yyval.typnam) = (yyvsp[0].typnam);
 					(yyval.typnam)->location = (yylsp[-1]);
 				}
-#line 50337 "gram.c"
+#line 50366 "gram.c"
     break;
 
   case 1974: /* Numeric: DOUBLE_P PRECISION  */
@@ -50342,7 +50371,7 @@ yyreduce:
 					(yyval.typnam) = SystemTypeName("float8");
 					(yyval.typnam)->location = (yylsp[-1]);
 				}
-#line 50346 "gram.c"
+#line 50375 "gram.c"
     break;
 
   case 1975: /* Numeric: DECIMAL_P opt_type_modifiers  */
@@ -50352,7 +50381,7 @@ yyreduce:
 					(yyval.typnam)->typmods = (yyvsp[0].list);
 					(yyval.typnam)->location = (yylsp[-1]);
 				}
-#line 50356 "gram.c"
+#line 50385 "gram.c"
     break;
 
   case 1976: /* Numeric: DEC opt_type_modifiers  */
@@ -50362,7 +50391,7 @@ yyreduce:
 					(yyval.typnam)->typmods = (yyvsp[0].list);
 					(yyval.typnam)->location = (yylsp[-1]);
 				}
-#line 50366 "gram.c"
+#line 50395 "gram.c"
     break;
 
   case 1977: /* Numeric: NUMERIC opt_type_modifiers  */
@@ -50372,7 +50401,7 @@ yyreduce:
 					(yyval.typnam)->typmods = (yyvsp[0].list);
 					(yyval.typnam)->location = (yylsp[-1]);
 				}
-#line 50376 "gram.c"
+#line 50405 "gram.c"
     break;
 
   case 1978: /* Numeric: BOOLEAN_P  */
@@ -50381,7 +50410,7 @@ yyreduce:
 					(yyval.typnam) = SystemTypeName("bool");
 					(yyval.typnam)->location = (yylsp[0]);
 				}
-#line 50385 "gram.c"
+#line 50414 "gram.c"
     break;
 
   case 1979: /* opt_float: '(' Iconst ')'  */
@@ -50406,7 +50435,7 @@ yyreduce:
 								 errmsg("precision for type float must be less than 54 bits"),
 								 parser_errposition((yylsp[-1]))));
 				}
-#line 50410 "gram.c"
+#line 50439 "gram.c"
     break;
 
   case 1980: /* opt_float: %empty  */
@@ -50414,7 +50443,7 @@ yyreduce:
                                 {
 					(yyval.typnam) = SystemTypeName("float8");
 				}
-#line 50418 "gram.c"
+#line 50447 "gram.c"
     break;
 
   case 1981: /* Bit: BitWithLength  */
@@ -50422,7 +50451,7 @@ yyreduce:
                                 {
 					(yyval.typnam) = (yyvsp[0].typnam);
 				}
-#line 50426 "gram.c"
+#line 50455 "gram.c"
     break;
 
   case 1982: /* Bit: BitWithoutLength  */
@@ -50430,7 +50459,7 @@ yyreduce:
                                 {
 					(yyval.typnam) = (yyvsp[0].typnam);
 				}
-#line 50434 "gram.c"
+#line 50463 "gram.c"
     break;
 
   case 1983: /* ConstBit: BitWithLength  */
@@ -50438,7 +50467,7 @@ yyreduce:
                                 {
 					(yyval.typnam) = (yyvsp[0].typnam);
 				}
-#line 50442 "gram.c"
+#line 50471 "gram.c"
     break;
 
   case 1984: /* ConstBit: BitWithoutLength  */
@@ -50447,7 +50476,7 @@ yyreduce:
 					(yyval.typnam) = (yyvsp[0].typnam);
 					(yyval.typnam)->typmods = NIL;
 				}
-#line 50451 "gram.c"
+#line 50480 "gram.c"
     break;
 
   case 1985: /* BitWithLength: BIT opt_varying '(' expr_list ')'  */
@@ -50460,7 +50489,7 @@ yyreduce:
 					(yyval.typnam)->typmods = (yyvsp[-1].list);
 					(yyval.typnam)->location = (yylsp[-4]);
 				}
-#line 50464 "gram.c"
+#line 50493 "gram.c"
     break;
 
   case 1986: /* BitWithoutLength: BIT opt_varying  */
@@ -50478,7 +50507,7 @@ yyreduce:
 					}
 					(yyval.typnam)->location = (yylsp[-1]);
 				}
-#line 50482 "gram.c"
+#line 50511 "gram.c"
     break;
 
   case 1987: /* Character: CharacterWithLength  */
@@ -50486,7 +50515,7 @@ yyreduce:
                                 {
 					(yyval.typnam) = (yyvsp[0].typnam);
 				}
-#line 50490 "gram.c"
+#line 50519 "gram.c"
     break;
 
   case 1988: /* Character: CharacterWithoutLength  */
@@ -50494,7 +50523,7 @@ yyreduce:
                                 {
 					(yyval.typnam) = (yyvsp[0].typnam);
 				}
-#line 50498 "gram.c"
+#line 50527 "gram.c"
     break;
 
   case 1989: /* ConstCharacter: CharacterWithLength  */
@@ -50502,7 +50531,7 @@ yyreduce:
                                 {
 					(yyval.typnam) = (yyvsp[0].typnam);
 				}
-#line 50506 "gram.c"
+#line 50535 "gram.c"
     break;
 
   case 1990: /* ConstCharacter: CharacterWithoutLength  */
@@ -50517,7 +50546,7 @@ yyreduce:
 					(yyval.typnam) = (yyvsp[0].typnam);
 					(yyval.typnam)->typmods = NIL;
 				}
-#line 50521 "gram.c"
+#line 50550 "gram.c"
     break;
 
   case 1991: /* CharacterWithLength: character '(' Iconst ')'  */
@@ -50527,7 +50556,7 @@ yyreduce:
 					(yyval.typnam)->typmods = list_make1(makeIntConst((yyvsp[-1].ival), (yylsp[-1])));
 					(yyval.typnam)->location = (yylsp[-3]);
 				}
-#line 50531 "gram.c"
+#line 50560 "gram.c"
     break;
 
   case 1992: /* CharacterWithoutLength: character  */
@@ -50539,55 +50568,55 @@ yyreduce:
 						(yyval.typnam)->typmods = list_make1(makeIntConst(1, -1));
 					(yyval.typnam)->location = (yylsp[0]);
 				}
-#line 50543 "gram.c"
+#line 50572 "gram.c"
     break;
 
   case 1993: /* character: CHARACTER opt_varying  */
 #line 14845 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].boolean) ? "varchar": "bpchar"; }
-#line 50549 "gram.c"
+#line 50578 "gram.c"
     break;
 
   case 1994: /* character: CHAR_P opt_varying  */
 #line 14847 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].boolean) ? "varchar": "bpchar"; }
-#line 50555 "gram.c"
+#line 50584 "gram.c"
     break;
 
   case 1995: /* character: VARCHAR  */
 #line 14849 "gram.y"
                                                                                 { (yyval.str) = "varchar"; }
-#line 50561 "gram.c"
+#line 50590 "gram.c"
     break;
 
   case 1996: /* character: NATIONAL CHARACTER opt_varying  */
 #line 14851 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].boolean) ? "varchar": "bpchar"; }
-#line 50567 "gram.c"
+#line 50596 "gram.c"
     break;
 
   case 1997: /* character: NATIONAL CHAR_P opt_varying  */
 #line 14853 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].boolean) ? "varchar": "bpchar"; }
-#line 50573 "gram.c"
+#line 50602 "gram.c"
     break;
 
   case 1998: /* character: NCHAR opt_varying  */
 #line 14855 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].boolean) ? "varchar": "bpchar"; }
-#line 50579 "gram.c"
+#line 50608 "gram.c"
     break;
 
   case 1999: /* opt_varying: VARYING  */
 #line 14859 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 50585 "gram.c"
+#line 50614 "gram.c"
     break;
 
   case 2000: /* opt_varying: %empty  */
 #line 14860 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 50591 "gram.c"
+#line 50620 "gram.c"
     break;
 
   case 2001: /* ConstDatetime: TIMESTAMP '(' Iconst ')' opt_timezone  */
@@ -50600,7 +50629,7 @@ yyreduce:
 					(yyval.typnam)->typmods = list_make1(makeIntConst((yyvsp[-2].ival), (yylsp[-2])));
 					(yyval.typnam)->location = (yylsp[-4]);
 				}
-#line 50604 "gram.c"
+#line 50633 "gram.c"
     break;
 
   case 2002: /* ConstDatetime: TIMESTAMP opt_timezone  */
@@ -50612,7 +50641,7 @@ yyreduce:
 						(yyval.typnam) = SystemTypeName("timestamp");
 					(yyval.typnam)->location = (yylsp[-1]);
 				}
-#line 50616 "gram.c"
+#line 50645 "gram.c"
     break;
 
   case 2003: /* ConstDatetime: TIME '(' Iconst ')' opt_timezone  */
@@ -50625,7 +50654,7 @@ yyreduce:
 					(yyval.typnam)->typmods = list_make1(makeIntConst((yyvsp[-2].ival), (yylsp[-2])));
 					(yyval.typnam)->location = (yylsp[-4]);
 				}
-#line 50629 "gram.c"
+#line 50658 "gram.c"
     break;
 
   case 2004: /* ConstDatetime: TIME opt_timezone  */
@@ -50637,7 +50666,7 @@ yyreduce:
 						(yyval.typnam) = SystemTypeName("time");
 					(yyval.typnam)->location = (yylsp[-1]);
 				}
-#line 50641 "gram.c"
+#line 50670 "gram.c"
     break;
 
   case 2005: /* ConstInterval: INTERVAL  */
@@ -50646,61 +50675,61 @@ yyreduce:
 					(yyval.typnam) = SystemTypeName("interval");
 					(yyval.typnam)->location = (yylsp[0]);
 				}
-#line 50650 "gram.c"
+#line 50679 "gram.c"
     break;
 
   case 2006: /* opt_timezone: WITH_LA TIME ZONE  */
 #line 14912 "gram.y"
                                                                                         { (yyval.boolean) = true; }
-#line 50656 "gram.c"
+#line 50685 "gram.c"
     break;
 
   case 2007: /* opt_timezone: WITHOUT_LA TIME ZONE  */
 #line 14913 "gram.y"
                                                                                 { (yyval.boolean) = false; }
-#line 50662 "gram.c"
+#line 50691 "gram.c"
     break;
 
   case 2008: /* opt_timezone: %empty  */
 #line 14914 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 50668 "gram.c"
+#line 50697 "gram.c"
     break;
 
   case 2009: /* opt_interval: YEAR_P  */
 #line 14919 "gram.y"
                                 { (yyval.list) = list_make1(makeIntConst(INTERVAL_MASK(YEAR), (yylsp[0]))); }
-#line 50674 "gram.c"
+#line 50703 "gram.c"
     break;
 
   case 2010: /* opt_interval: MONTH_P  */
 #line 14921 "gram.y"
                                 { (yyval.list) = list_make1(makeIntConst(INTERVAL_MASK(MONTH), (yylsp[0]))); }
-#line 50680 "gram.c"
+#line 50709 "gram.c"
     break;
 
   case 2011: /* opt_interval: DAY_P  */
 #line 14923 "gram.y"
                                 { (yyval.list) = list_make1(makeIntConst(INTERVAL_MASK(DAY), (yylsp[0]))); }
-#line 50686 "gram.c"
+#line 50715 "gram.c"
     break;
 
   case 2012: /* opt_interval: HOUR_P  */
 #line 14925 "gram.y"
                                 { (yyval.list) = list_make1(makeIntConst(INTERVAL_MASK(HOUR), (yylsp[0]))); }
-#line 50692 "gram.c"
+#line 50721 "gram.c"
     break;
 
   case 2013: /* opt_interval: MINUTE_P  */
 #line 14927 "gram.y"
                                 { (yyval.list) = list_make1(makeIntConst(INTERVAL_MASK(MINUTE), (yylsp[0]))); }
-#line 50698 "gram.c"
+#line 50727 "gram.c"
     break;
 
   case 2014: /* opt_interval: interval_second  */
 #line 14929 "gram.y"
                                 { (yyval.list) = (yyvsp[0].list); }
-#line 50704 "gram.c"
+#line 50733 "gram.c"
     break;
 
   case 2015: /* opt_interval: YEAR_P TO MONTH_P  */
@@ -50709,7 +50738,7 @@ yyreduce:
 					(yyval.list) = list_make1(makeIntConst(INTERVAL_MASK(YEAR) |
 												 INTERVAL_MASK(MONTH), (yylsp[-2])));
 				}
-#line 50713 "gram.c"
+#line 50742 "gram.c"
     break;
 
   case 2016: /* opt_interval: DAY_P TO HOUR_P  */
@@ -50718,7 +50747,7 @@ yyreduce:
 					(yyval.list) = list_make1(makeIntConst(INTERVAL_MASK(DAY) |
 												 INTERVAL_MASK(HOUR), (yylsp[-2])));
 				}
-#line 50722 "gram.c"
+#line 50751 "gram.c"
     break;
 
   case 2017: /* opt_interval: DAY_P TO MINUTE_P  */
@@ -50728,7 +50757,7 @@ yyreduce:
 												 INTERVAL_MASK(HOUR) |
 												 INTERVAL_MASK(MINUTE), (yylsp[-2])));
 				}
-#line 50732 "gram.c"
+#line 50761 "gram.c"
     break;
 
   case 2018: /* opt_interval: DAY_P TO interval_second  */
@@ -50740,7 +50769,7 @@ yyreduce:
 												INTERVAL_MASK(MINUTE) |
 												INTERVAL_MASK(SECOND), (yylsp[-2]));
 				}
-#line 50744 "gram.c"
+#line 50773 "gram.c"
     break;
 
   case 2019: /* opt_interval: HOUR_P TO MINUTE_P  */
@@ -50749,7 +50778,7 @@ yyreduce:
 					(yyval.list) = list_make1(makeIntConst(INTERVAL_MASK(HOUR) |
 												 INTERVAL_MASK(MINUTE), (yylsp[-2])));
 				}
-#line 50753 "gram.c"
+#line 50782 "gram.c"
     break;
 
   case 2020: /* opt_interval: HOUR_P TO interval_second  */
@@ -50760,7 +50789,7 @@ yyreduce:
 												INTERVAL_MASK(MINUTE) |
 												INTERVAL_MASK(SECOND), (yylsp[-2]));
 				}
-#line 50764 "gram.c"
+#line 50793 "gram.c"
     break;
 
   case 2021: /* opt_interval: MINUTE_P TO interval_second  */
@@ -50770,13 +50799,13 @@ yyreduce:
 					linitial((yyval.list)) = makeIntConst(INTERVAL_MASK(MINUTE) |
 												INTERVAL_MASK(SECOND), (yylsp[-2]));
 				}
-#line 50774 "gram.c"
+#line 50803 "gram.c"
     break;
 
   case 2022: /* opt_interval: %empty  */
 #line 14973 "gram.y"
                                 { (yyval.list) = NIL; }
-#line 50780 "gram.c"
+#line 50809 "gram.c"
     break;
 
   case 2023: /* interval_second: SECOND_P  */
@@ -50784,7 +50813,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1(makeIntConst(INTERVAL_MASK(SECOND), (yylsp[0])));
 				}
-#line 50788 "gram.c"
+#line 50817 "gram.c"
     break;
 
   case 2024: /* interval_second: SECOND_P '(' Iconst ')'  */
@@ -50793,7 +50822,7 @@ yyreduce:
 					(yyval.list) = list_make2(makeIntConst(INTERVAL_MASK(SECOND), (yylsp[-3])),
 									makeIntConst((yyvsp[-1].ival), (yylsp[-1])));
 				}
-#line 50797 "gram.c"
+#line 50826 "gram.c"
     break;
 
   case 2025: /* JsonType: JSON  */
@@ -50802,19 +50831,19 @@ yyreduce:
 					(yyval.typnam) = SystemTypeName("json");
 					(yyval.typnam)->location = (yylsp[0]);
 				}
-#line 50806 "gram.c"
+#line 50835 "gram.c"
     break;
 
   case 2026: /* a_expr: c_expr  */
 #line 15024 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 50812 "gram.c"
+#line 50841 "gram.c"
     break;
 
   case 2027: /* a_expr: a_expr TYPECAST Typename  */
 #line 15026 "gram.y"
                                         { (yyval.node) = makeTypeCast((yyvsp[-2].node), (yyvsp[0].typnam), (yylsp[-1])); }
-#line 50818 "gram.c"
+#line 50847 "gram.c"
     break;
 
   case 2028: /* a_expr: a_expr COLLATE any_name  */
@@ -50827,7 +50856,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 50831 "gram.c"
+#line 50860 "gram.c"
     break;
 
   case 2029: /* a_expr: a_expr AT TIME ZONE a_expr  */
@@ -50838,7 +50867,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-3]));
 				}
-#line 50842 "gram.c"
+#line 50871 "gram.c"
     break;
 
   case 2030: /* a_expr: a_expr AT LOCAL  */
@@ -50849,127 +50878,127 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   -1);
 				}
-#line 50853 "gram.c"
+#line 50882 "gram.c"
     break;
 
   case 2031: /* a_expr: '+' a_expr  */
 #line 15060 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "+", NULL, (yyvsp[0].node), (yylsp[-1])); }
-#line 50859 "gram.c"
+#line 50888 "gram.c"
     break;
 
   case 2032: /* a_expr: '-' a_expr  */
 #line 15062 "gram.y"
                                 { (yyval.node) = doNegate((yyvsp[0].node), (yylsp[-1])); }
-#line 50865 "gram.c"
+#line 50894 "gram.c"
     break;
 
   case 2033: /* a_expr: a_expr '+' a_expr  */
 #line 15064 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "+", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50871 "gram.c"
+#line 50900 "gram.c"
     break;
 
   case 2034: /* a_expr: a_expr '-' a_expr  */
 #line 15066 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "-", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50877 "gram.c"
+#line 50906 "gram.c"
     break;
 
   case 2035: /* a_expr: a_expr '*' a_expr  */
 #line 15068 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "*", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50883 "gram.c"
+#line 50912 "gram.c"
     break;
 
   case 2036: /* a_expr: a_expr '/' a_expr  */
 #line 15070 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "/", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50889 "gram.c"
+#line 50918 "gram.c"
     break;
 
   case 2037: /* a_expr: a_expr '%' a_expr  */
 #line 15072 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "%", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50895 "gram.c"
+#line 50924 "gram.c"
     break;
 
   case 2038: /* a_expr: a_expr '^' a_expr  */
 #line 15074 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "^", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50901 "gram.c"
+#line 50930 "gram.c"
     break;
 
   case 2039: /* a_expr: a_expr '<' a_expr  */
 #line 15076 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "<", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50907 "gram.c"
+#line 50936 "gram.c"
     break;
 
   case 2040: /* a_expr: a_expr '>' a_expr  */
 #line 15078 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, ">", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50913 "gram.c"
+#line 50942 "gram.c"
     break;
 
   case 2041: /* a_expr: a_expr '=' a_expr  */
 #line 15080 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "=", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50919 "gram.c"
+#line 50948 "gram.c"
     break;
 
   case 2042: /* a_expr: a_expr LESS_EQUALS a_expr  */
 #line 15082 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "<=", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50925 "gram.c"
+#line 50954 "gram.c"
     break;
 
   case 2043: /* a_expr: a_expr GREATER_EQUALS a_expr  */
 #line 15084 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, ">=", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50931 "gram.c"
+#line 50960 "gram.c"
     break;
 
   case 2044: /* a_expr: a_expr NOT_EQUALS a_expr  */
 #line 15086 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "<>", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50937 "gram.c"
+#line 50966 "gram.c"
     break;
 
   case 2045: /* a_expr: a_expr qual_Op a_expr  */
 #line 15089 "gram.y"
                                 { (yyval.node) = (Node *) makeA_Expr(AEXPR_OP, (yyvsp[-1].list), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50943 "gram.c"
+#line 50972 "gram.c"
     break;
 
   case 2046: /* a_expr: qual_Op a_expr  */
 #line 15091 "gram.y"
                                 { (yyval.node) = (Node *) makeA_Expr(AEXPR_OP, (yyvsp[-1].list), NULL, (yyvsp[0].node), (yylsp[-1])); }
-#line 50949 "gram.c"
+#line 50978 "gram.c"
     break;
 
   case 2047: /* a_expr: a_expr AND a_expr  */
 #line 15094 "gram.y"
                                 { (yyval.node) = makeAndExpr((yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50955 "gram.c"
+#line 50984 "gram.c"
     break;
 
   case 2048: /* a_expr: a_expr OR a_expr  */
 #line 15096 "gram.y"
                                 { (yyval.node) = makeOrExpr((yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 50961 "gram.c"
+#line 50990 "gram.c"
     break;
 
   case 2049: /* a_expr: NOT a_expr  */
 #line 15098 "gram.y"
                                 { (yyval.node) = makeNotExpr((yyvsp[0].node), (yylsp[-1])); }
-#line 50967 "gram.c"
+#line 50996 "gram.c"
     break;
 
   case 2050: /* a_expr: NOT_LA a_expr  */
 #line 15100 "gram.y"
                                 { (yyval.node) = makeNotExpr((yyvsp[0].node), (yylsp[-1])); }
-#line 50973 "gram.c"
+#line 51002 "gram.c"
     break;
 
   case 2051: /* a_expr: a_expr LIKE a_expr  */
@@ -50978,7 +51007,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_LIKE, "~~",
 												   (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 50982 "gram.c"
+#line 51011 "gram.c"
     break;
 
   case 2052: /* a_expr: a_expr LIKE a_expr ESCAPE a_expr  */
@@ -50991,7 +51020,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_LIKE, "~~",
 												   (yyvsp[-4].node), (Node *) n, (yylsp[-3]));
 				}
-#line 50995 "gram.c"
+#line 51024 "gram.c"
     break;
 
   case 2053: /* a_expr: a_expr NOT_LA LIKE a_expr  */
@@ -51000,7 +51029,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_LIKE, "!~~",
 												   (yyvsp[-3].node), (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 51004 "gram.c"
+#line 51033 "gram.c"
     break;
 
   case 2054: /* a_expr: a_expr NOT_LA LIKE a_expr ESCAPE a_expr  */
@@ -51013,7 +51042,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_LIKE, "!~~",
 												   (yyvsp[-5].node), (Node *) n, (yylsp[-4]));
 				}
-#line 51017 "gram.c"
+#line 51046 "gram.c"
     break;
 
   case 2055: /* a_expr: a_expr ILIKE a_expr  */
@@ -51022,7 +51051,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_ILIKE, "~~*",
 												   (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1]));
 				}
-#line 51026 "gram.c"
+#line 51055 "gram.c"
     break;
 
   case 2056: /* a_expr: a_expr ILIKE a_expr ESCAPE a_expr  */
@@ -51035,7 +51064,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_ILIKE, "~~*",
 												   (yyvsp[-4].node), (Node *) n, (yylsp[-3]));
 				}
-#line 51039 "gram.c"
+#line 51068 "gram.c"
     break;
 
   case 2057: /* a_expr: a_expr NOT_LA ILIKE a_expr  */
@@ -51044,7 +51073,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_ILIKE, "!~~*",
 												   (yyvsp[-3].node), (yyvsp[0].node), (yylsp[-2]));
 				}
-#line 51048 "gram.c"
+#line 51077 "gram.c"
     break;
 
   case 2058: /* a_expr: a_expr NOT_LA ILIKE a_expr ESCAPE a_expr  */
@@ -51057,7 +51086,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_ILIKE, "!~~*",
 												   (yyvsp[-5].node), (Node *) n, (yylsp[-4]));
 				}
-#line 51061 "gram.c"
+#line 51090 "gram.c"
     break;
 
   case 2059: /* a_expr: a_expr SIMILAR TO a_expr  */
@@ -51070,7 +51099,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_SIMILAR, "~",
 												   (yyvsp[-3].node), (Node *) n, (yylsp[-2]));
 				}
-#line 51074 "gram.c"
+#line 51103 "gram.c"
     break;
 
   case 2060: /* a_expr: a_expr SIMILAR TO a_expr ESCAPE a_expr  */
@@ -51083,7 +51112,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_SIMILAR, "~",
 												   (yyvsp[-5].node), (Node *) n, (yylsp[-4]));
 				}
-#line 51087 "gram.c"
+#line 51116 "gram.c"
     break;
 
   case 2061: /* a_expr: a_expr NOT_LA SIMILAR TO a_expr  */
@@ -51096,7 +51125,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_SIMILAR, "!~",
 												   (yyvsp[-4].node), (Node *) n, (yylsp[-3]));
 				}
-#line 51100 "gram.c"
+#line 51129 "gram.c"
     break;
 
   case 2062: /* a_expr: a_expr NOT_LA SIMILAR TO a_expr ESCAPE a_expr  */
@@ -51109,7 +51138,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_SIMILAR, "!~",
 												   (yyvsp[-6].node), (Node *) n, (yylsp[-5]));
 				}
-#line 51113 "gram.c"
+#line 51142 "gram.c"
     break;
 
   case 2063: /* a_expr: a_expr IS NULL_P  */
@@ -51122,7 +51151,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51126 "gram.c"
+#line 51155 "gram.c"
     break;
 
   case 2064: /* a_expr: a_expr ISNULL  */
@@ -51135,7 +51164,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51139 "gram.c"
+#line 51168 "gram.c"
     break;
 
   case 2065: /* a_expr: a_expr IS NOT NULL_P  */
@@ -51148,7 +51177,7 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51152 "gram.c"
+#line 51181 "gram.c"
     break;
 
   case 2066: /* a_expr: a_expr NOTNULL  */
@@ -51161,7 +51190,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51165 "gram.c"
+#line 51194 "gram.c"
     break;
 
   case 2067: /* a_expr: row OVERLAPS row  */
@@ -51182,7 +51211,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-1]));
 				}
-#line 51186 "gram.c"
+#line 51215 "gram.c"
     break;
 
   case 2068: /* a_expr: a_expr IS TRUE_P  */
@@ -51195,7 +51224,7 @@ yyreduce:
 					b->location = (yylsp[-1]);
 					(yyval.node) = (Node *) b;
 				}
-#line 51199 "gram.c"
+#line 51228 "gram.c"
     break;
 
   case 2069: /* a_expr: a_expr IS NOT TRUE_P  */
@@ -51208,7 +51237,7 @@ yyreduce:
 					b->location = (yylsp[-2]);
 					(yyval.node) = (Node *) b;
 				}
-#line 51212 "gram.c"
+#line 51241 "gram.c"
     break;
 
   case 2070: /* a_expr: a_expr IS FALSE_P  */
@@ -51221,7 +51250,7 @@ yyreduce:
 					b->location = (yylsp[-1]);
 					(yyval.node) = (Node *) b;
 				}
-#line 51225 "gram.c"
+#line 51254 "gram.c"
     break;
 
   case 2071: /* a_expr: a_expr IS NOT FALSE_P  */
@@ -51234,7 +51263,7 @@ yyreduce:
 					b->location = (yylsp[-2]);
 					(yyval.node) = (Node *) b;
 				}
-#line 51238 "gram.c"
+#line 51267 "gram.c"
     break;
 
   case 2072: /* a_expr: a_expr IS UNKNOWN  */
@@ -51247,7 +51276,7 @@ yyreduce:
 					b->location = (yylsp[-1]);
 					(yyval.node) = (Node *) b;
 				}
-#line 51251 "gram.c"
+#line 51280 "gram.c"
     break;
 
   case 2073: /* a_expr: a_expr IS NOT UNKNOWN  */
@@ -51260,7 +51289,7 @@ yyreduce:
 					b->location = (yylsp[-2]);
 					(yyval.node) = (Node *) b;
 				}
-#line 51264 "gram.c"
+#line 51293 "gram.c"
     break;
 
   case 2074: /* a_expr: a_expr IS DISTINCT FROM a_expr  */
@@ -51268,7 +51297,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_DISTINCT, "=", (yyvsp[-4].node), (yyvsp[0].node), (yylsp[-3]));
 				}
-#line 51272 "gram.c"
+#line 51301 "gram.c"
     break;
 
   case 2075: /* a_expr: a_expr IS NOT DISTINCT FROM a_expr  */
@@ -51276,7 +51305,7 @@ yyreduce:
                                 {
                     (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_NOT_DISTINCT, "=", (yyvsp[-5].node), (yyvsp[0].node), (yylsp[-4]));
 				}
-#line 51280 "gram.c"
+#line 51309 "gram.c"
     break;
 
   case 2076: /* a_expr: a_expr BETWEEN opt_asymmetric b_expr AND a_expr  */
@@ -51288,7 +51317,7 @@ yyreduce:
 												   (Node *) list_make2((yyvsp[-2].node), (yyvsp[0].node)),
 												   (yylsp[-4]));
 				}
-#line 51292 "gram.c"
+#line 51321 "gram.c"
     break;
 
   case 2077: /* a_expr: a_expr NOT_LA BETWEEN opt_asymmetric b_expr AND a_expr  */
@@ -51300,7 +51329,7 @@ yyreduce:
 												   (Node *) list_make2((yyvsp[-2].node), (yyvsp[0].node)),
 												   (yylsp[-5]));
 				}
-#line 51304 "gram.c"
+#line 51333 "gram.c"
     break;
 
   case 2078: /* a_expr: a_expr BETWEEN SYMMETRIC b_expr AND a_expr  */
@@ -51312,7 +51341,7 @@ yyreduce:
 												   (Node *) list_make2((yyvsp[-2].node), (yyvsp[0].node)),
 												   (yylsp[-4]));
 				}
-#line 51316 "gram.c"
+#line 51345 "gram.c"
     break;
 
   case 2079: /* a_expr: a_expr NOT_LA BETWEEN SYMMETRIC b_expr AND a_expr  */
@@ -51324,7 +51353,7 @@ yyreduce:
 												   (Node *) list_make2((yyvsp[-2].node), (yyvsp[0].node)),
 												   (yylsp[-5]));
 				}
-#line 51328 "gram.c"
+#line 51357 "gram.c"
     break;
 
   case 2080: /* a_expr: a_expr IN_P select_with_parens  */
@@ -51341,7 +51370,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51345 "gram.c"
+#line 51374 "gram.c"
     break;
 
   case 2081: /* a_expr: a_expr IN_P '(' expr_list ')'  */
@@ -51354,7 +51383,7 @@ yyreduce:
 					n->rexpr_list_end = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51358 "gram.c"
+#line 51387 "gram.c"
     break;
 
   case 2082: /* a_expr: a_expr NOT_LA IN_P select_with_parens  */
@@ -51372,7 +51401,7 @@ yyreduce:
 					/* Stick a NOT on top; must have same parse location */
 					(yyval.node) = makeNotExpr((Node *) n, (yylsp[-2]));
 				}
-#line 51376 "gram.c"
+#line 51405 "gram.c"
     break;
 
   case 2083: /* a_expr: a_expr NOT_LA IN_P '(' expr_list ')'  */
@@ -51385,7 +51414,7 @@ yyreduce:
 					n->rexpr_list_end = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51389 "gram.c"
+#line 51418 "gram.c"
     break;
 
   case 2084: /* a_expr: a_expr subquery_Op sub_type select_with_parens  */
@@ -51401,7 +51430,7 @@ yyreduce:
 					n->location = (yylsp[-2]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51405 "gram.c"
+#line 51434 "gram.c"
     break;
 
   case 2085: /* a_expr: a_expr subquery_Op sub_type '(' a_expr ')'  */
@@ -51412,7 +51441,7 @@ yyreduce:
 					else
 						(yyval.node) = (Node *) makeA_Expr(AEXPR_OP_ALL, (yyvsp[-4].list), (yyvsp[-5].node), (yyvsp[-1].node), (yylsp[-4]));
 				}
-#line 51416 "gram.c"
+#line 51445 "gram.c"
     break;
 
   case 2086: /* a_expr: UNIQUE opt_unique_null_treatment select_with_parens  */
@@ -51432,7 +51461,7 @@ yyreduce:
 							 errmsg("UNIQUE predicate is not yet implemented"),
 							 parser_errposition((yylsp[-2]))));
 				}
-#line 51436 "gram.c"
+#line 51465 "gram.c"
     break;
 
   case 2087: /* a_expr: a_expr IS DOCUMENT_P  */
@@ -51441,7 +51470,7 @@ yyreduce:
 					(yyval.node) = makeXmlExpr(IS_DOCUMENT, NULL, NIL,
 									 list_make1((yyvsp[-2].node)), (yylsp[-1]));
 				}
-#line 51445 "gram.c"
+#line 51474 "gram.c"
     break;
 
   case 2088: /* a_expr: a_expr IS NOT DOCUMENT_P  */
@@ -51451,7 +51480,7 @@ yyreduce:
 												 list_make1((yyvsp[-3].node)), (yylsp[-2])),
 									 (yylsp[-2]));
 				}
-#line 51455 "gram.c"
+#line 51484 "gram.c"
     break;
 
   case 2089: /* a_expr: a_expr IS NORMALIZED  */
@@ -51462,7 +51491,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-1]));
 				}
-#line 51466 "gram.c"
+#line 51495 "gram.c"
     break;
 
   case 2090: /* a_expr: a_expr IS unicode_normal_form NORMALIZED  */
@@ -51473,7 +51502,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-2]));
 				}
-#line 51477 "gram.c"
+#line 51506 "gram.c"
     break;
 
   case 2091: /* a_expr: a_expr IS NOT NORMALIZED  */
@@ -51485,7 +51514,7 @@ yyreduce:
 														   (yylsp[-2])),
 									 (yylsp[-2]));
 				}
-#line 51489 "gram.c"
+#line 51518 "gram.c"
     break;
 
   case 2092: /* a_expr: a_expr IS NOT unicode_normal_form NORMALIZED  */
@@ -51497,7 +51526,7 @@ yyreduce:
 														   (yylsp[-3])),
 									 (yylsp[-3]));
 				}
-#line 51501 "gram.c"
+#line 51530 "gram.c"
     break;
 
   case 2093: /* a_expr: a_expr IS json_predicate_type_constraint json_key_uniqueness_constraint_opt  */
@@ -51507,7 +51536,7 @@ yyreduce:
 
 					(yyval.node) = makeJsonIsPredicate((yyvsp[-3].node), format, (yyvsp[-1].ival), (yyvsp[0].boolean), (yylsp[-3]));
 				}
-#line 51511 "gram.c"
+#line 51540 "gram.c"
     break;
 
   case 2094: /* a_expr: a_expr IS NOT json_predicate_type_constraint json_key_uniqueness_constraint_opt  */
@@ -51517,7 +51546,7 @@ yyreduce:
 
 					(yyval.node) = makeNotExpr(makeJsonIsPredicate((yyvsp[-4].node), format, (yyvsp[-1].ival), (yyvsp[0].boolean), (yylsp[-4])), (yylsp[-4]));
 				}
-#line 51521 "gram.c"
+#line 51550 "gram.c"
     break;
 
   case 2095: /* a_expr: DEFAULT  */
@@ -51536,115 +51565,115 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51540 "gram.c"
+#line 51569 "gram.c"
     break;
 
   case 2096: /* b_expr: c_expr  */
 #line 15536 "gram.y"
                                 { (yyval.node) = (yyvsp[0].node); }
-#line 51546 "gram.c"
+#line 51575 "gram.c"
     break;
 
   case 2097: /* b_expr: b_expr TYPECAST Typename  */
 #line 15538 "gram.y"
                                 { (yyval.node) = makeTypeCast((yyvsp[-2].node), (yyvsp[0].typnam), (yylsp[-1])); }
-#line 51552 "gram.c"
+#line 51581 "gram.c"
     break;
 
   case 2098: /* b_expr: '+' b_expr  */
 #line 15540 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "+", NULL, (yyvsp[0].node), (yylsp[-1])); }
-#line 51558 "gram.c"
+#line 51587 "gram.c"
     break;
 
   case 2099: /* b_expr: '-' b_expr  */
 #line 15542 "gram.y"
                                 { (yyval.node) = doNegate((yyvsp[0].node), (yylsp[-1])); }
-#line 51564 "gram.c"
+#line 51593 "gram.c"
     break;
 
   case 2100: /* b_expr: b_expr '+' b_expr  */
 #line 15544 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "+", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51570 "gram.c"
+#line 51599 "gram.c"
     break;
 
   case 2101: /* b_expr: b_expr '-' b_expr  */
 #line 15546 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "-", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51576 "gram.c"
+#line 51605 "gram.c"
     break;
 
   case 2102: /* b_expr: b_expr '*' b_expr  */
 #line 15548 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "*", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51582 "gram.c"
+#line 51611 "gram.c"
     break;
 
   case 2103: /* b_expr: b_expr '/' b_expr  */
 #line 15550 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "/", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51588 "gram.c"
+#line 51617 "gram.c"
     break;
 
   case 2104: /* b_expr: b_expr '%' b_expr  */
 #line 15552 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "%", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51594 "gram.c"
+#line 51623 "gram.c"
     break;
 
   case 2105: /* b_expr: b_expr '^' b_expr  */
 #line 15554 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "^", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51600 "gram.c"
+#line 51629 "gram.c"
     break;
 
   case 2106: /* b_expr: b_expr '<' b_expr  */
 #line 15556 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "<", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51606 "gram.c"
+#line 51635 "gram.c"
     break;
 
   case 2107: /* b_expr: b_expr '>' b_expr  */
 #line 15558 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, ">", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51612 "gram.c"
+#line 51641 "gram.c"
     break;
 
   case 2108: /* b_expr: b_expr '=' b_expr  */
 #line 15560 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "=", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51618 "gram.c"
+#line 51647 "gram.c"
     break;
 
   case 2109: /* b_expr: b_expr LESS_EQUALS b_expr  */
 #line 15562 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "<=", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51624 "gram.c"
+#line 51653 "gram.c"
     break;
 
   case 2110: /* b_expr: b_expr GREATER_EQUALS b_expr  */
 #line 15564 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, ">=", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51630 "gram.c"
+#line 51659 "gram.c"
     break;
 
   case 2111: /* b_expr: b_expr NOT_EQUALS b_expr  */
 #line 15566 "gram.y"
                                 { (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_OP, "<>", (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51636 "gram.c"
+#line 51665 "gram.c"
     break;
 
   case 2112: /* b_expr: b_expr qual_Op b_expr  */
 #line 15568 "gram.y"
                                 { (yyval.node) = (Node *) makeA_Expr(AEXPR_OP, (yyvsp[-1].list), (yyvsp[-2].node), (yyvsp[0].node), (yylsp[-1])); }
-#line 51642 "gram.c"
+#line 51671 "gram.c"
     break;
 
   case 2113: /* b_expr: qual_Op b_expr  */
 #line 15570 "gram.y"
                                 { (yyval.node) = (Node *) makeA_Expr(AEXPR_OP, (yyvsp[-1].list), NULL, (yyvsp[0].node), (yylsp[-1])); }
-#line 51648 "gram.c"
+#line 51677 "gram.c"
     break;
 
   case 2114: /* b_expr: b_expr IS DISTINCT FROM b_expr  */
@@ -51652,7 +51681,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_DISTINCT, "=", (yyvsp[-4].node), (yyvsp[0].node), (yylsp[-3]));
 				}
-#line 51656 "gram.c"
+#line 51685 "gram.c"
     break;
 
   case 2115: /* b_expr: b_expr IS NOT DISTINCT FROM b_expr  */
@@ -51660,7 +51689,7 @@ yyreduce:
                                 {
                     (yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_NOT_DISTINCT, "=", (yyvsp[-5].node), (yyvsp[0].node), (yylsp[-4]));
 				}
-#line 51664 "gram.c"
+#line 51693 "gram.c"
     break;
 
   case 2116: /* b_expr: b_expr IS DOCUMENT_P  */
@@ -51669,7 +51698,7 @@ yyreduce:
 					(yyval.node) = makeXmlExpr(IS_DOCUMENT, NULL, NIL,
 									 list_make1((yyvsp[-2].node)), (yylsp[-1]));
 				}
-#line 51673 "gram.c"
+#line 51702 "gram.c"
     break;
 
   case 2117: /* b_expr: b_expr IS NOT DOCUMENT_P  */
@@ -51679,19 +51708,19 @@ yyreduce:
 												 list_make1((yyvsp[-3].node)), (yylsp[-2])),
 									 (yylsp[-2]));
 				}
-#line 51683 "gram.c"
+#line 51712 "gram.c"
     break;
 
   case 2118: /* c_expr: columnref  */
 #line 15600 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 51689 "gram.c"
+#line 51718 "gram.c"
     break;
 
   case 2119: /* c_expr: AexprConst  */
 #line 15601 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 51695 "gram.c"
+#line 51724 "gram.c"
     break;
 
   case 2120: /* c_expr: PARAM opt_indirection  */
@@ -51712,7 +51741,7 @@ yyreduce:
 					else
 						(yyval.node) = (Node *) p;
 				}
-#line 51716 "gram.c"
+#line 51745 "gram.c"
     break;
 
   case 2121: /* c_expr: '(' a_expr ')' opt_indirection  */
@@ -51729,19 +51758,19 @@ yyreduce:
 					else
 						(yyval.node) = (yyvsp[-2].node);
 				}
-#line 51733 "gram.c"
+#line 51762 "gram.c"
     break;
 
   case 2122: /* c_expr: case_expr  */
 #line 15633 "gram.y"
                                 { (yyval.node) = (yyvsp[0].node); }
-#line 51739 "gram.c"
+#line 51768 "gram.c"
     break;
 
   case 2123: /* c_expr: func_expr  */
 #line 15635 "gram.y"
                                 { (yyval.node) = (yyvsp[0].node); }
-#line 51745 "gram.c"
+#line 51774 "gram.c"
     break;
 
   case 2124: /* c_expr: select_with_parens  */
@@ -51757,7 +51786,7 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51761 "gram.c"
+#line 51790 "gram.c"
     break;
 
   case 2125: /* c_expr: select_with_parens indirection  */
@@ -51786,7 +51815,7 @@ yyreduce:
 					a->indirection = check_indirection((yyvsp[0].list), yyscanner);
 					(yyval.node) = (Node *) a;
 				}
-#line 51790 "gram.c"
+#line 51819 "gram.c"
     break;
 
   case 2126: /* c_expr: EXISTS select_with_parens  */
@@ -51802,7 +51831,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51806 "gram.c"
+#line 51835 "gram.c"
     break;
 
   case 2127: /* c_expr: ARRAY select_with_parens  */
@@ -51818,7 +51847,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51822 "gram.c"
+#line 51851 "gram.c"
     break;
 
   case 2128: /* c_expr: ARRAY array_expr  */
@@ -51830,7 +51859,7 @@ yyreduce:
 					n->location = (yylsp[-1]);
 					(yyval.node) = (Node *) n;
 				}
-#line 51834 "gram.c"
+#line 51863 "gram.c"
     break;
 
   case 2129: /* c_expr: explicit_row  */
@@ -51845,7 +51874,7 @@ yyreduce:
 					r->location = (yylsp[0]);
 					(yyval.node) = (Node *) r;
 				}
-#line 51849 "gram.c"
+#line 51878 "gram.c"
     break;
 
   case 2130: /* c_expr: implicit_row  */
@@ -51860,7 +51889,7 @@ yyreduce:
 					r->location = (yylsp[0]);
 					(yyval.node) = (Node *) r;
 				}
-#line 51864 "gram.c"
+#line 51893 "gram.c"
     break;
 
   case 2131: /* c_expr: GROUPING '(' expr_list ')'  */
@@ -51872,7 +51901,7 @@ yyreduce:
 				  g->location = (yylsp[-3]);
 				  (yyval.node) = (Node *) g;
 			  }
-#line 51876 "gram.c"
+#line 51905 "gram.c"
     break;
 
   case 2132: /* func_application: func_name '(' ')'  */
@@ -51882,7 +51911,7 @@ yyreduce:
 											   COERCE_EXPLICIT_CALL,
 											   (yylsp[-2]));
 				}
-#line 51886 "gram.c"
+#line 51915 "gram.c"
     break;
 
   case 2133: /* func_application: func_name '(' func_arg_list opt_sort_clause ')'  */
@@ -51895,7 +51924,7 @@ yyreduce:
 					n->agg_order = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 51899 "gram.c"
+#line 51928 "gram.c"
     break;
 
   case 2134: /* func_application: func_name '(' VARIADIC func_arg_expr opt_sort_clause ')'  */
@@ -51909,7 +51938,7 @@ yyreduce:
 					n->agg_order = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 51913 "gram.c"
+#line 51942 "gram.c"
     break;
 
   case 2135: /* func_application: func_name '(' func_arg_list ',' VARIADIC func_arg_expr opt_sort_clause ')'  */
@@ -51923,7 +51952,7 @@ yyreduce:
 					n->agg_order = (yyvsp[-1].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 51927 "gram.c"
+#line 51956 "gram.c"
     break;
 
   case 2136: /* func_application: func_name '(' ALL func_arg_list opt_sort_clause ')'  */
@@ -51940,7 +51969,7 @@ yyreduce:
 					 */
 					(yyval.node) = (Node *) n;
 				}
-#line 51944 "gram.c"
+#line 51973 "gram.c"
     break;
 
   case 2137: /* func_application: func_name '(' DISTINCT func_arg_list opt_sort_clause ')'  */
@@ -51954,7 +51983,7 @@ yyreduce:
 					n->agg_distinct = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 51958 "gram.c"
+#line 51987 "gram.c"
     break;
 
   case 2138: /* func_application: func_name '(' '*' ')'  */
@@ -51977,7 +52006,7 @@ yyreduce:
 					n->agg_star = true;
 					(yyval.node) = (Node *) n;
 				}
-#line 51981 "gram.c"
+#line 52010 "gram.c"
     break;
 
   case 2139: /* func_expr: func_application within_group_clause filter_clause over_clause  */
@@ -52017,7 +52046,7 @@ yyreduce:
 					n->over = (yyvsp[0].windef);
 					(yyval.node) = (Node *) n;
 				}
-#line 52021 "gram.c"
+#line 52050 "gram.c"
     break;
 
   case 2140: /* func_expr: json_aggregate_func filter_clause over_clause  */
@@ -52031,31 +52060,31 @@ yyreduce:
 					n->over = (yyvsp[0].windef);
 					(yyval.node) = (Node *) (yyvsp[-2].node);
 				}
-#line 52035 "gram.c"
+#line 52064 "gram.c"
     break;
 
   case 2141: /* func_expr: func_expr_common_subexpr  */
 #line 15873 "gram.y"
                                 { (yyval.node) = (yyvsp[0].node); }
-#line 52041 "gram.c"
+#line 52070 "gram.c"
     break;
 
   case 2142: /* func_expr_windowless: func_application  */
 #line 15883 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 52047 "gram.c"
+#line 52076 "gram.c"
     break;
 
   case 2143: /* func_expr_windowless: func_expr_common_subexpr  */
 #line 15884 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 52053 "gram.c"
+#line 52082 "gram.c"
     break;
 
   case 2144: /* func_expr_windowless: json_aggregate_func  */
 #line 15885 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 52059 "gram.c"
+#line 52088 "gram.c"
     break;
 
   case 2145: /* func_expr_common_subexpr: COLLATION FOR '(' a_expr ')'  */
@@ -52066,7 +52095,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-4]));
 				}
-#line 52070 "gram.c"
+#line 52099 "gram.c"
     break;
 
   case 2146: /* func_expr_common_subexpr: CURRENT_DATE  */
@@ -52074,7 +52103,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_CURRENT_DATE, -1, (yylsp[0]));
 				}
-#line 52078 "gram.c"
+#line 52107 "gram.c"
     break;
 
   case 2147: /* func_expr_common_subexpr: CURRENT_TIME  */
@@ -52082,7 +52111,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_CURRENT_TIME, -1, (yylsp[0]));
 				}
-#line 52086 "gram.c"
+#line 52115 "gram.c"
     break;
 
   case 2148: /* func_expr_common_subexpr: CURRENT_TIME '(' Iconst ')'  */
@@ -52090,7 +52119,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_CURRENT_TIME_N, (yyvsp[-1].ival), (yylsp[-3]));
 				}
-#line 52094 "gram.c"
+#line 52123 "gram.c"
     break;
 
   case 2149: /* func_expr_common_subexpr: CURRENT_TIMESTAMP  */
@@ -52098,7 +52127,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_CURRENT_TIMESTAMP, -1, (yylsp[0]));
 				}
-#line 52102 "gram.c"
+#line 52131 "gram.c"
     break;
 
   case 2150: /* func_expr_common_subexpr: CURRENT_TIMESTAMP '(' Iconst ')'  */
@@ -52106,7 +52135,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_CURRENT_TIMESTAMP_N, (yyvsp[-1].ival), (yylsp[-3]));
 				}
-#line 52110 "gram.c"
+#line 52139 "gram.c"
     break;
 
   case 2151: /* func_expr_common_subexpr: LOCALTIME  */
@@ -52114,7 +52143,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_LOCALTIME, -1, (yylsp[0]));
 				}
-#line 52118 "gram.c"
+#line 52147 "gram.c"
     break;
 
   case 2152: /* func_expr_common_subexpr: LOCALTIME '(' Iconst ')'  */
@@ -52122,7 +52151,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_LOCALTIME_N, (yyvsp[-1].ival), (yylsp[-3]));
 				}
-#line 52126 "gram.c"
+#line 52155 "gram.c"
     break;
 
   case 2153: /* func_expr_common_subexpr: LOCALTIMESTAMP  */
@@ -52130,7 +52159,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_LOCALTIMESTAMP, -1, (yylsp[0]));
 				}
-#line 52134 "gram.c"
+#line 52163 "gram.c"
     break;
 
   case 2154: /* func_expr_common_subexpr: LOCALTIMESTAMP '(' Iconst ')'  */
@@ -52138,7 +52167,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_LOCALTIMESTAMP_N, (yyvsp[-1].ival), (yylsp[-3]));
 				}
-#line 52142 "gram.c"
+#line 52171 "gram.c"
     break;
 
   case 2155: /* func_expr_common_subexpr: CURRENT_ROLE  */
@@ -52146,7 +52175,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_CURRENT_ROLE, -1, (yylsp[0]));
 				}
-#line 52150 "gram.c"
+#line 52179 "gram.c"
     break;
 
   case 2156: /* func_expr_common_subexpr: CURRENT_USER  */
@@ -52154,7 +52183,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_CURRENT_USER, -1, (yylsp[0]));
 				}
-#line 52158 "gram.c"
+#line 52187 "gram.c"
     break;
 
   case 2157: /* func_expr_common_subexpr: SESSION_USER  */
@@ -52162,7 +52191,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_SESSION_USER, -1, (yylsp[0]));
 				}
-#line 52166 "gram.c"
+#line 52195 "gram.c"
     break;
 
   case 2158: /* func_expr_common_subexpr: SYSTEM_USER  */
@@ -52173,7 +52202,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[0]));
 				}
-#line 52177 "gram.c"
+#line 52206 "gram.c"
     break;
 
   case 2159: /* func_expr_common_subexpr: USER  */
@@ -52181,7 +52210,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_USER, -1, (yylsp[0]));
 				}
-#line 52185 "gram.c"
+#line 52214 "gram.c"
     break;
 
   case 2160: /* func_expr_common_subexpr: CURRENT_CATALOG  */
@@ -52189,7 +52218,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_CURRENT_CATALOG, -1, (yylsp[0]));
 				}
-#line 52193 "gram.c"
+#line 52222 "gram.c"
     break;
 
   case 2161: /* func_expr_common_subexpr: CURRENT_SCHEMA  */
@@ -52197,13 +52226,13 @@ yyreduce:
                                 {
 					(yyval.node) = makeSQLValueFunction(SVFOP_CURRENT_SCHEMA, -1, (yylsp[0]));
 				}
-#line 52201 "gram.c"
+#line 52230 "gram.c"
     break;
 
   case 2162: /* func_expr_common_subexpr: CAST '(' a_expr AS Typename ')'  */
 #line 15967 "gram.y"
                                 { (yyval.node) = makeTypeCast((yyvsp[-3].node), (yyvsp[-1].typnam), (yylsp[-5])); }
-#line 52207 "gram.c"
+#line 52236 "gram.c"
     break;
 
   case 2163: /* func_expr_common_subexpr: EXTRACT '(' extract_list ')'  */
@@ -52214,7 +52243,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-3]));
 				}
-#line 52218 "gram.c"
+#line 52247 "gram.c"
     break;
 
   case 2164: /* func_expr_common_subexpr: NORMALIZE '(' a_expr ')'  */
@@ -52225,7 +52254,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-3]));
 				}
-#line 52229 "gram.c"
+#line 52258 "gram.c"
     break;
 
   case 2165: /* func_expr_common_subexpr: NORMALIZE '(' a_expr ',' unicode_normal_form ')'  */
@@ -52236,7 +52265,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-5]));
 				}
-#line 52240 "gram.c"
+#line 52269 "gram.c"
     break;
 
   case 2166: /* func_expr_common_subexpr: OVERLAY '(' overlay_list ')'  */
@@ -52247,7 +52276,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-3]));
 				}
-#line 52251 "gram.c"
+#line 52280 "gram.c"
     break;
 
   case 2167: /* func_expr_common_subexpr: OVERLAY '(' func_arg_list_opt ')'  */
@@ -52262,7 +52291,7 @@ yyreduce:
 											   COERCE_EXPLICIT_CALL,
 											   (yylsp[-3]));
 				}
-#line 52266 "gram.c"
+#line 52295 "gram.c"
     break;
 
   case 2168: /* func_expr_common_subexpr: POSITION '(' position_list ')'  */
@@ -52280,7 +52309,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-3]));
 				}
-#line 52284 "gram.c"
+#line 52313 "gram.c"
     break;
 
   case 2169: /* func_expr_common_subexpr: SUBSTRING '(' substr_list ')'  */
@@ -52294,7 +52323,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-3]));
 				}
-#line 52298 "gram.c"
+#line 52327 "gram.c"
     break;
 
   case 2170: /* func_expr_common_subexpr: SUBSTRING '(' func_arg_list_opt ')'  */
@@ -52309,7 +52338,7 @@ yyreduce:
 											   COERCE_EXPLICIT_CALL,
 											   (yylsp[-3]));
 				}
-#line 52313 "gram.c"
+#line 52342 "gram.c"
     break;
 
   case 2171: /* func_expr_common_subexpr: TREAT '(' a_expr AS Typename ')'  */
@@ -52329,7 +52358,7 @@ yyreduce:
 											   COERCE_EXPLICIT_CALL,
 											   (yylsp[-5]));
 				}
-#line 52333 "gram.c"
+#line 52362 "gram.c"
     break;
 
   case 2172: /* func_expr_common_subexpr: TRIM '(' BOTH trim_list ')'  */
@@ -52343,7 +52372,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-4]));
 				}
-#line 52347 "gram.c"
+#line 52376 "gram.c"
     break;
 
   case 2173: /* func_expr_common_subexpr: TRIM '(' LEADING trim_list ')'  */
@@ -52354,7 +52383,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-4]));
 				}
-#line 52358 "gram.c"
+#line 52387 "gram.c"
     break;
 
   case 2174: /* func_expr_common_subexpr: TRIM '(' TRAILING trim_list ')'  */
@@ -52365,7 +52394,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-4]));
 				}
-#line 52369 "gram.c"
+#line 52398 "gram.c"
     break;
 
   case 2175: /* func_expr_common_subexpr: TRIM '(' trim_list ')'  */
@@ -52376,7 +52405,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-3]));
 				}
-#line 52380 "gram.c"
+#line 52409 "gram.c"
     break;
 
   case 2176: /* func_expr_common_subexpr: NULLIF '(' a_expr ',' a_expr ')'  */
@@ -52384,7 +52413,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeSimpleA_Expr(AEXPR_NULLIF, "=", (yyvsp[-3].node), (yyvsp[-1].node), (yylsp[-5]));
 				}
-#line 52388 "gram.c"
+#line 52417 "gram.c"
     break;
 
   case 2177: /* func_expr_common_subexpr: COALESCE '(' expr_list ')'  */
@@ -52396,7 +52425,7 @@ yyreduce:
 					c->location = (yylsp[-3]);
 					(yyval.node) = (Node *) c;
 				}
-#line 52400 "gram.c"
+#line 52429 "gram.c"
     break;
 
   case 2178: /* func_expr_common_subexpr: GREATEST '(' expr_list ')'  */
@@ -52409,7 +52438,7 @@ yyreduce:
 					v->location = (yylsp[-3]);
 					(yyval.node) = (Node *) v;
 				}
-#line 52413 "gram.c"
+#line 52442 "gram.c"
     break;
 
   case 2179: /* func_expr_common_subexpr: LEAST '(' expr_list ')'  */
@@ -52422,7 +52451,7 @@ yyreduce:
 					v->location = (yylsp[-3]);
 					(yyval.node) = (Node *) v;
 				}
-#line 52426 "gram.c"
+#line 52455 "gram.c"
     break;
 
   case 2180: /* func_expr_common_subexpr: XMLCONCAT '(' expr_list ')'  */
@@ -52430,7 +52459,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeXmlExpr(IS_XMLCONCAT, NULL, NIL, (yyvsp[-1].list), (yylsp[-3]));
 				}
-#line 52434 "gram.c"
+#line 52463 "gram.c"
     break;
 
   case 2181: /* func_expr_common_subexpr: XMLELEMENT '(' NAME_P ColLabel ')'  */
@@ -52438,7 +52467,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeXmlExpr(IS_XMLELEMENT, (yyvsp[-1].str), NIL, NIL, (yylsp[-4]));
 				}
-#line 52442 "gram.c"
+#line 52471 "gram.c"
     break;
 
   case 2182: /* func_expr_common_subexpr: XMLELEMENT '(' NAME_P ColLabel ',' xml_attributes ')'  */
@@ -52446,7 +52475,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeXmlExpr(IS_XMLELEMENT, (yyvsp[-3].str), (yyvsp[-1].list), NIL, (yylsp[-6]));
 				}
-#line 52450 "gram.c"
+#line 52479 "gram.c"
     break;
 
   case 2183: /* func_expr_common_subexpr: XMLELEMENT '(' NAME_P ColLabel ',' expr_list ')'  */
@@ -52454,7 +52483,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeXmlExpr(IS_XMLELEMENT, (yyvsp[-3].str), NIL, (yyvsp[-1].list), (yylsp[-6]));
 				}
-#line 52458 "gram.c"
+#line 52487 "gram.c"
     break;
 
   case 2184: /* func_expr_common_subexpr: XMLELEMENT '(' NAME_P ColLabel ',' xml_attributes ',' expr_list ')'  */
@@ -52462,7 +52491,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeXmlExpr(IS_XMLELEMENT, (yyvsp[-5].str), (yyvsp[-3].list), (yyvsp[-1].list), (yylsp[-8]));
 				}
-#line 52466 "gram.c"
+#line 52495 "gram.c"
     break;
 
   case 2185: /* func_expr_common_subexpr: XMLEXISTS '(' c_expr xmlexists_argument ')'  */
@@ -52475,7 +52504,7 @@ yyreduce:
 											   COERCE_SQL_SYNTAX,
 											   (yylsp[-4]));
 				}
-#line 52479 "gram.c"
+#line 52508 "gram.c"
     break;
 
   case 2186: /* func_expr_common_subexpr: XMLFOREST '(' xml_attribute_list ')'  */
@@ -52483,7 +52512,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeXmlExpr(IS_XMLFOREST, NULL, (yyvsp[-1].list), NIL, (yylsp[-3]));
 				}
-#line 52487 "gram.c"
+#line 52516 "gram.c"
     break;
 
   case 2187: /* func_expr_common_subexpr: XMLPARSE '(' document_or_content a_expr xml_whitespace_option ')'  */
@@ -52497,7 +52526,7 @@ yyreduce:
 					x->xmloption = (yyvsp[-3].ival);
 					(yyval.node) = (Node *) x;
 				}
-#line 52501 "gram.c"
+#line 52530 "gram.c"
     break;
 
   case 2188: /* func_expr_common_subexpr: XMLPI '(' NAME_P ColLabel ')'  */
@@ -52505,7 +52534,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeXmlExpr(IS_XMLPI, (yyvsp[-1].str), NULL, NIL, (yylsp[-4]));
 				}
-#line 52509 "gram.c"
+#line 52538 "gram.c"
     break;
 
   case 2189: /* func_expr_common_subexpr: XMLPI '(' NAME_P ColLabel ',' a_expr ')'  */
@@ -52513,7 +52542,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeXmlExpr(IS_XMLPI, (yyvsp[-3].str), NULL, list_make1((yyvsp[-1].node)), (yylsp[-6]));
 				}
-#line 52517 "gram.c"
+#line 52546 "gram.c"
     break;
 
   case 2190: /* func_expr_common_subexpr: XMLROOT '(' a_expr ',' xml_root_version opt_xml_root_standalone ')'  */
@@ -52522,7 +52551,7 @@ yyreduce:
 					(yyval.node) = makeXmlExpr(IS_XMLROOT, NULL, NIL,
 									 list_make3((yyvsp[-4].node), (yyvsp[-2].node), (yyvsp[-1].node)), (yylsp[-6]));
 				}
-#line 52526 "gram.c"
+#line 52555 "gram.c"
     break;
 
   case 2191: /* func_expr_common_subexpr: XMLSERIALIZE '(' document_or_content a_expr AS SimpleTypename xml_indent_option ')'  */
@@ -52537,7 +52566,7 @@ yyreduce:
 					n->location = (yylsp[-7]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52541 "gram.c"
+#line 52570 "gram.c"
     break;
 
   case 2192: /* func_expr_common_subexpr: JSON_OBJECT '(' func_arg_list ')'  */
@@ -52547,7 +52576,7 @@ yyreduce:
 					(yyval.node) = (Node *) makeFuncCall(SystemFuncName("json_object"),
 											   (yyvsp[-1].list), COERCE_EXPLICIT_CALL, (yylsp[-3]));
 				}
-#line 52551 "gram.c"
+#line 52580 "gram.c"
     break;
 
   case 2193: /* func_expr_common_subexpr: JSON_OBJECT '(' json_name_and_value_list json_object_constructor_null_clause_opt json_key_uniqueness_constraint_opt json_returning_clause_opt ')'  */
@@ -52562,7 +52591,7 @@ yyreduce:
 					n->location = (yylsp[-6]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52566 "gram.c"
+#line 52595 "gram.c"
     break;
 
   case 2194: /* func_expr_common_subexpr: JSON_OBJECT '(' json_returning_clause_opt ')'  */
@@ -52577,7 +52606,7 @@ yyreduce:
 					n->location = (yylsp[-3]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52581 "gram.c"
+#line 52610 "gram.c"
     break;
 
   case 2195: /* func_expr_common_subexpr: JSON_ARRAY '(' json_value_expr_list json_array_constructor_null_clause_opt json_returning_clause_opt ')'  */
@@ -52591,7 +52620,7 @@ yyreduce:
 					n->location = (yylsp[-5]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52595 "gram.c"
+#line 52624 "gram.c"
     break;
 
   case 2196: /* func_expr_common_subexpr: JSON_ARRAY '(' select_no_parens json_format_clause_opt json_returning_clause_opt ')'  */
@@ -52606,7 +52635,7 @@ yyreduce:
 					n->location = (yylsp[-5]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52610 "gram.c"
+#line 52639 "gram.c"
     break;
 
   case 2197: /* func_expr_common_subexpr: JSON_ARRAY '(' json_returning_clause_opt ')'  */
@@ -52620,7 +52649,7 @@ yyreduce:
 					n->location = (yylsp[-3]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52624 "gram.c"
+#line 52653 "gram.c"
     break;
 
   case 2198: /* func_expr_common_subexpr: JSON '(' json_value_expr json_key_uniqueness_constraint_opt ')'  */
@@ -52634,7 +52663,7 @@ yyreduce:
 					n->location = (yylsp[-4]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52638 "gram.c"
+#line 52667 "gram.c"
     break;
 
   case 2199: /* func_expr_common_subexpr: JSON_SCALAR '(' a_expr ')'  */
@@ -52647,7 +52676,7 @@ yyreduce:
 					n->location = (yylsp[-3]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52651 "gram.c"
+#line 52680 "gram.c"
     break;
 
   case 2200: /* func_expr_common_subexpr: JSON_SERIALIZE '(' json_value_expr json_returning_clause_opt ')'  */
@@ -52660,7 +52689,7 @@ yyreduce:
 					n->location = (yylsp[-4]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52664 "gram.c"
+#line 52693 "gram.c"
     break;
 
   case 2201: /* func_expr_common_subexpr: MERGE_ACTION '(' ')'  */
@@ -52672,7 +52701,7 @@ yyreduce:
 					m->location = (yylsp[-2]);
 					(yyval.node) = (Node *) m;
 				}
-#line 52676 "gram.c"
+#line 52705 "gram.c"
     break;
 
   case 2202: /* func_expr_common_subexpr: JSON_QUERY '(' json_value_expr ',' a_expr json_passing_clause_opt json_returning_clause_opt json_wrapper_behavior json_quotes_clause_opt json_behavior_clause_opt ')'  */
@@ -52692,7 +52721,7 @@ yyreduce:
 					n->location = (yylsp[-10]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52696 "gram.c"
+#line 52725 "gram.c"
     break;
 
   case 2203: /* func_expr_common_subexpr: JSON_EXISTS '(' json_value_expr ',' a_expr json_passing_clause_opt json_on_error_clause_opt ')'  */
@@ -52709,7 +52738,7 @@ yyreduce:
 					n->location = (yylsp[-7]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52713 "gram.c"
+#line 52742 "gram.c"
     break;
 
   case 2204: /* func_expr_common_subexpr: JSON_VALUE '(' json_value_expr ',' a_expr json_passing_clause_opt json_returning_clause_opt json_behavior_clause_opt ')'  */
@@ -52727,61 +52756,61 @@ yyreduce:
 					n->location = (yylsp[-8]);
 					(yyval.node) = (Node *) n;
 				}
-#line 52731 "gram.c"
+#line 52760 "gram.c"
     break;
 
   case 2205: /* xml_root_version: VERSION_P a_expr  */
 #line 16358 "gram.y"
                                 { (yyval.node) = (yyvsp[0].node); }
-#line 52737 "gram.c"
+#line 52766 "gram.c"
     break;
 
   case 2206: /* xml_root_version: VERSION_P NO VALUE_P  */
 #line 16360 "gram.y"
                                 { (yyval.node) = makeNullAConst(-1); }
-#line 52743 "gram.c"
+#line 52772 "gram.c"
     break;
 
   case 2207: /* opt_xml_root_standalone: ',' STANDALONE_P YES_P  */
 #line 16364 "gram.y"
                                 { (yyval.node) = makeIntConst(XML_STANDALONE_YES, -1); }
-#line 52749 "gram.c"
+#line 52778 "gram.c"
     break;
 
   case 2208: /* opt_xml_root_standalone: ',' STANDALONE_P NO  */
 #line 16366 "gram.y"
                                 { (yyval.node) = makeIntConst(XML_STANDALONE_NO, -1); }
-#line 52755 "gram.c"
+#line 52784 "gram.c"
     break;
 
   case 2209: /* opt_xml_root_standalone: ',' STANDALONE_P NO VALUE_P  */
 #line 16368 "gram.y"
                                 { (yyval.node) = makeIntConst(XML_STANDALONE_NO_VALUE, -1); }
-#line 52761 "gram.c"
+#line 52790 "gram.c"
     break;
 
   case 2210: /* opt_xml_root_standalone: %empty  */
 #line 16370 "gram.y"
                                 { (yyval.node) = makeIntConst(XML_STANDALONE_OMITTED, -1); }
-#line 52767 "gram.c"
+#line 52796 "gram.c"
     break;
 
   case 2211: /* xml_attributes: XMLATTRIBUTES '(' xml_attribute_list ')'  */
 #line 16373 "gram.y"
                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 52773 "gram.c"
+#line 52802 "gram.c"
     break;
 
   case 2212: /* xml_attribute_list: xml_attribute_el  */
 #line 16376 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].target)); }
-#line 52779 "gram.c"
+#line 52808 "gram.c"
     break;
 
   case 2213: /* xml_attribute_list: xml_attribute_list ',' xml_attribute_el  */
 #line 16377 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].target)); }
-#line 52785 "gram.c"
+#line 52814 "gram.c"
     break;
 
   case 2214: /* xml_attribute_el: a_expr AS ColLabel  */
@@ -52793,7 +52822,7 @@ yyreduce:
 					(yyval.target)->val = (Node *) (yyvsp[-2].node);
 					(yyval.target)->location = (yylsp[-2]);
 				}
-#line 52797 "gram.c"
+#line 52826 "gram.c"
     break;
 
   case 2215: /* xml_attribute_el: a_expr  */
@@ -52805,55 +52834,55 @@ yyreduce:
 					(yyval.target)->val = (Node *) (yyvsp[0].node);
 					(yyval.target)->location = (yylsp[0]);
 				}
-#line 52809 "gram.c"
+#line 52838 "gram.c"
     break;
 
   case 2216: /* document_or_content: DOCUMENT_P  */
 #line 16398 "gram.y"
                                                                         { (yyval.ival) = XMLOPTION_DOCUMENT; }
-#line 52815 "gram.c"
+#line 52844 "gram.c"
     break;
 
   case 2217: /* document_or_content: CONTENT_P  */
 #line 16399 "gram.y"
                                                                                                 { (yyval.ival) = XMLOPTION_CONTENT; }
-#line 52821 "gram.c"
+#line 52850 "gram.c"
     break;
 
   case 2218: /* xml_indent_option: INDENT  */
 #line 16402 "gram.y"
                                                                                 { (yyval.boolean) = true; }
-#line 52827 "gram.c"
+#line 52856 "gram.c"
     break;
 
   case 2219: /* xml_indent_option: NO INDENT  */
 #line 16403 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 52833 "gram.c"
+#line 52862 "gram.c"
     break;
 
   case 2220: /* xml_indent_option: %empty  */
 #line 16404 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 52839 "gram.c"
+#line 52868 "gram.c"
     break;
 
   case 2221: /* xml_whitespace_option: PRESERVE WHITESPACE_P  */
 #line 16407 "gram.y"
                                                         { (yyval.boolean) = true; }
-#line 52845 "gram.c"
+#line 52874 "gram.c"
     break;
 
   case 2222: /* xml_whitespace_option: STRIP_P WHITESPACE_P  */
 #line 16408 "gram.y"
                                                                                 { (yyval.boolean) = false; }
-#line 52851 "gram.c"
+#line 52880 "gram.c"
     break;
 
   case 2223: /* xml_whitespace_option: %empty  */
 #line 16409 "gram.y"
                                                                                                 { (yyval.boolean) = false; }
-#line 52857 "gram.c"
+#line 52886 "gram.c"
     break;
 
   case 2224: /* xmlexists_argument: PASSING c_expr  */
@@ -52861,7 +52890,7 @@ yyreduce:
                                 {
 					(yyval.node) = (yyvsp[0].node);
 				}
-#line 52865 "gram.c"
+#line 52894 "gram.c"
     break;
 
   case 2225: /* xmlexists_argument: PASSING c_expr xml_passing_mech  */
@@ -52869,7 +52898,7 @@ yyreduce:
                                 {
 					(yyval.node) = (yyvsp[-1].node);
 				}
-#line 52873 "gram.c"
+#line 52902 "gram.c"
     break;
 
   case 2226: /* xmlexists_argument: PASSING xml_passing_mech c_expr  */
@@ -52877,7 +52906,7 @@ yyreduce:
                                 {
 					(yyval.node) = (yyvsp[0].node);
 				}
-#line 52881 "gram.c"
+#line 52910 "gram.c"
     break;
 
   case 2227: /* xmlexists_argument: PASSING xml_passing_mech c_expr xml_passing_mech  */
@@ -52885,55 +52914,55 @@ yyreduce:
                                 {
 					(yyval.node) = (yyvsp[-1].node);
 				}
-#line 52889 "gram.c"
+#line 52918 "gram.c"
     break;
 
   case 2230: /* within_group_clause: WITHIN GROUP_P '(' sort_clause ')'  */
 #line 16442 "gram.y"
                                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 52895 "gram.c"
+#line 52924 "gram.c"
     break;
 
   case 2231: /* within_group_clause: %empty  */
 #line 16443 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 52901 "gram.c"
+#line 52930 "gram.c"
     break;
 
   case 2232: /* filter_clause: FILTER '(' WHERE a_expr ')'  */
 #line 16447 "gram.y"
                                                                                 { (yyval.node) = (yyvsp[-1].node); }
-#line 52907 "gram.c"
+#line 52936 "gram.c"
     break;
 
   case 2233: /* filter_clause: %empty  */
 #line 16448 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 52913 "gram.c"
+#line 52942 "gram.c"
     break;
 
   case 2234: /* window_clause: WINDOW window_definition_list  */
 #line 16456 "gram.y"
                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 52919 "gram.c"
+#line 52948 "gram.c"
     break;
 
   case 2235: /* window_clause: %empty  */
 #line 16457 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 52925 "gram.c"
+#line 52954 "gram.c"
     break;
 
   case 2236: /* window_definition_list: window_definition  */
 #line 16461 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].windef)); }
-#line 52931 "gram.c"
+#line 52960 "gram.c"
     break;
 
   case 2237: /* window_definition_list: window_definition_list ',' window_definition  */
 #line 16463 "gram.y"
                                                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].windef)); }
-#line 52937 "gram.c"
+#line 52966 "gram.c"
     break;
 
   case 2238: /* window_definition: ColId AS window_specification  */
@@ -52944,13 +52973,13 @@ yyreduce:
 					n->name = (yyvsp[-2].str);
 					(yyval.windef) = n;
 				}
-#line 52948 "gram.c"
+#line 52977 "gram.c"
     break;
 
   case 2239: /* over_clause: OVER window_specification  */
 #line 16477 "gram.y"
                                 { (yyval.windef) = (yyvsp[0].windef); }
-#line 52954 "gram.c"
+#line 52983 "gram.c"
     break;
 
   case 2240: /* over_clause: OVER ColId  */
@@ -52968,13 +52997,13 @@ yyreduce:
 					n->location = (yylsp[0]);
 					(yyval.windef) = n;
 				}
-#line 52972 "gram.c"
+#line 53001 "gram.c"
     break;
 
   case 2241: /* over_clause: %empty  */
 #line 16493 "gram.y"
                                 { (yyval.windef) = NULL; }
-#line 52978 "gram.c"
+#line 53007 "gram.c"
     break;
 
   case 2242: /* window_specification: '(' opt_existing_window_name opt_partition_clause opt_sort_clause opt_frame_clause ')'  */
@@ -52993,31 +53022,31 @@ yyreduce:
 					n->location = (yylsp[-5]);
 					(yyval.windef) = n;
 				}
-#line 52997 "gram.c"
+#line 53026 "gram.c"
     break;
 
   case 2243: /* opt_existing_window_name: ColId  */
 #line 16524 "gram.y"
                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 53003 "gram.c"
+#line 53032 "gram.c"
     break;
 
   case 2244: /* opt_existing_window_name: %empty  */
 #line 16525 "gram.y"
                                                                                         { (yyval.str) = NULL; }
-#line 53009 "gram.c"
+#line 53038 "gram.c"
     break;
 
   case 2245: /* opt_partition_clause: PARTITION BY expr_list  */
 #line 16528 "gram.y"
                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 53015 "gram.c"
+#line 53044 "gram.c"
     break;
 
   case 2246: /* opt_partition_clause: %empty  */
 #line 16529 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 53021 "gram.c"
+#line 53050 "gram.c"
     break;
 
   case 2247: /* opt_frame_clause: RANGE frame_extent opt_window_exclusion_clause  */
@@ -53029,7 +53058,7 @@ yyreduce:
 					n->frameOptions |= (yyvsp[0].ival);
 					(yyval.windef) = n;
 				}
-#line 53033 "gram.c"
+#line 53062 "gram.c"
     break;
 
   case 2248: /* opt_frame_clause: ROWS frame_extent opt_window_exclusion_clause  */
@@ -53041,7 +53070,7 @@ yyreduce:
 					n->frameOptions |= (yyvsp[0].ival);
 					(yyval.windef) = n;
 				}
-#line 53045 "gram.c"
+#line 53074 "gram.c"
     break;
 
   case 2249: /* opt_frame_clause: GROUPS frame_extent opt_window_exclusion_clause  */
@@ -53053,7 +53082,7 @@ yyreduce:
 					n->frameOptions |= (yyvsp[0].ival);
 					(yyval.windef) = n;
 				}
-#line 53057 "gram.c"
+#line 53086 "gram.c"
     break;
 
   case 2250: /* opt_frame_clause: %empty  */
@@ -53066,7 +53095,7 @@ yyreduce:
 					n->endOffset = NULL;
 					(yyval.windef) = n;
 				}
-#line 53070 "gram.c"
+#line 53099 "gram.c"
     break;
 
   case 2251: /* frame_extent: frame_bound  */
@@ -53088,7 +53117,7 @@ yyreduce:
 					n->frameOptions |= FRAMEOPTION_END_CURRENT_ROW;
 					(yyval.windef) = n;
 				}
-#line 53092 "gram.c"
+#line 53121 "gram.c"
     break;
 
   case 2252: /* frame_extent: BETWEEN frame_bound AND frame_bound  */
@@ -53130,7 +53159,7 @@ yyreduce:
 					n1->endOffset = n2->startOffset;
 					(yyval.windef) = n1;
 				}
-#line 53134 "gram.c"
+#line 53163 "gram.c"
     break;
 
   case 2253: /* frame_bound: UNBOUNDED PRECEDING  */
@@ -53143,7 +53172,7 @@ yyreduce:
 					n->endOffset = NULL;
 					(yyval.windef) = n;
 				}
-#line 53147 "gram.c"
+#line 53176 "gram.c"
     break;
 
   case 2254: /* frame_bound: UNBOUNDED FOLLOWING  */
@@ -53156,7 +53185,7 @@ yyreduce:
 					n->endOffset = NULL;
 					(yyval.windef) = n;
 				}
-#line 53160 "gram.c"
+#line 53189 "gram.c"
     break;
 
   case 2255: /* frame_bound: CURRENT_P ROW  */
@@ -53169,7 +53198,7 @@ yyreduce:
 					n->endOffset = NULL;
 					(yyval.windef) = n;
 				}
-#line 53173 "gram.c"
+#line 53202 "gram.c"
     break;
 
   case 2256: /* frame_bound: a_expr PRECEDING  */
@@ -53182,7 +53211,7 @@ yyreduce:
 					n->endOffset = NULL;
 					(yyval.windef) = n;
 				}
-#line 53186 "gram.c"
+#line 53215 "gram.c"
     break;
 
   case 2257: /* frame_bound: a_expr FOLLOWING  */
@@ -53195,235 +53224,235 @@ yyreduce:
 					n->endOffset = NULL;
 					(yyval.windef) = n;
 				}
-#line 53199 "gram.c"
+#line 53228 "gram.c"
     break;
 
   case 2258: /* opt_window_exclusion_clause: EXCLUDE CURRENT_P ROW  */
 #line 16684 "gram.y"
                                                 { (yyval.ival) = FRAMEOPTION_EXCLUDE_CURRENT_ROW; }
-#line 53205 "gram.c"
+#line 53234 "gram.c"
     break;
 
   case 2259: /* opt_window_exclusion_clause: EXCLUDE GROUP_P  */
 #line 16685 "gram.y"
                                                         { (yyval.ival) = FRAMEOPTION_EXCLUDE_GROUP; }
-#line 53211 "gram.c"
+#line 53240 "gram.c"
     break;
 
   case 2260: /* opt_window_exclusion_clause: EXCLUDE TIES  */
 #line 16686 "gram.y"
                                                         { (yyval.ival) = FRAMEOPTION_EXCLUDE_TIES; }
-#line 53217 "gram.c"
+#line 53246 "gram.c"
     break;
 
   case 2261: /* opt_window_exclusion_clause: EXCLUDE NO OTHERS  */
 #line 16687 "gram.y"
                                                         { (yyval.ival) = 0; }
-#line 53223 "gram.c"
+#line 53252 "gram.c"
     break;
 
   case 2262: /* opt_window_exclusion_clause: %empty  */
 #line 16688 "gram.y"
                                                                 { (yyval.ival) = 0; }
-#line 53229 "gram.c"
+#line 53258 "gram.c"
     break;
 
   case 2263: /* row: ROW '(' expr_list ')'  */
 #line 16702 "gram.y"
                                                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 53235 "gram.c"
+#line 53264 "gram.c"
     break;
 
   case 2264: /* row: ROW '(' ')'  */
 #line 16703 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 53241 "gram.c"
+#line 53270 "gram.c"
     break;
 
   case 2265: /* row: '(' expr_list ',' a_expr ')'  */
 #line 16704 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-3].list), (yyvsp[-1].node)); }
-#line 53247 "gram.c"
+#line 53276 "gram.c"
     break;
 
   case 2266: /* explicit_row: ROW '(' expr_list ')'  */
 #line 16707 "gram.y"
                                                                 { (yyval.list) = (yyvsp[-1].list); }
-#line 53253 "gram.c"
+#line 53282 "gram.c"
     break;
 
   case 2267: /* explicit_row: ROW '(' ')'  */
 #line 16708 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 53259 "gram.c"
+#line 53288 "gram.c"
     break;
 
   case 2268: /* implicit_row: '(' expr_list ',' a_expr ')'  */
 #line 16711 "gram.y"
                                                         { (yyval.list) = lappend((yyvsp[-3].list), (yyvsp[-1].node)); }
-#line 53265 "gram.c"
+#line 53294 "gram.c"
     break;
 
   case 2269: /* sub_type: ANY  */
 #line 16714 "gram.y"
                                                                                                 { (yyval.ival) = ANY_SUBLINK; }
-#line 53271 "gram.c"
+#line 53300 "gram.c"
     break;
 
   case 2270: /* sub_type: SOME  */
 #line 16715 "gram.y"
                                                                                                 { (yyval.ival) = ANY_SUBLINK; }
-#line 53277 "gram.c"
+#line 53306 "gram.c"
     break;
 
   case 2271: /* sub_type: ALL  */
 #line 16716 "gram.y"
                                                                                                 { (yyval.ival) = ALL_SUBLINK; }
-#line 53283 "gram.c"
+#line 53312 "gram.c"
     break;
 
   case 2272: /* all_Op: Op  */
 #line 16719 "gram.y"
                                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 53289 "gram.c"
+#line 53318 "gram.c"
     break;
 
   case 2273: /* all_Op: MathOp  */
 #line 16720 "gram.y"
                                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 53295 "gram.c"
+#line 53324 "gram.c"
     break;
 
   case 2274: /* MathOp: '+'  */
 #line 16723 "gram.y"
                                                                                         { (yyval.str) = "+"; }
-#line 53301 "gram.c"
+#line 53330 "gram.c"
     break;
 
   case 2275: /* MathOp: '-'  */
 #line 16724 "gram.y"
                                                                                                 { (yyval.str) = "-"; }
-#line 53307 "gram.c"
+#line 53336 "gram.c"
     break;
 
   case 2276: /* MathOp: '*'  */
 #line 16725 "gram.y"
                                                                                                 { (yyval.str) = "*"; }
-#line 53313 "gram.c"
+#line 53342 "gram.c"
     break;
 
   case 2277: /* MathOp: '/'  */
 #line 16726 "gram.y"
                                                                                                 { (yyval.str) = "/"; }
-#line 53319 "gram.c"
+#line 53348 "gram.c"
     break;
 
   case 2278: /* MathOp: '%'  */
 #line 16727 "gram.y"
                                                                                                 { (yyval.str) = "%"; }
-#line 53325 "gram.c"
+#line 53354 "gram.c"
     break;
 
   case 2279: /* MathOp: '^'  */
 #line 16728 "gram.y"
                                                                                                 { (yyval.str) = "^"; }
-#line 53331 "gram.c"
+#line 53360 "gram.c"
     break;
 
   case 2280: /* MathOp: '<'  */
 #line 16729 "gram.y"
                                                                                                 { (yyval.str) = "<"; }
-#line 53337 "gram.c"
+#line 53366 "gram.c"
     break;
 
   case 2281: /* MathOp: '>'  */
 #line 16730 "gram.y"
                                                                                                 { (yyval.str) = ">"; }
-#line 53343 "gram.c"
+#line 53372 "gram.c"
     break;
 
   case 2282: /* MathOp: '='  */
 #line 16731 "gram.y"
                                                                                                 { (yyval.str) = "="; }
-#line 53349 "gram.c"
+#line 53378 "gram.c"
     break;
 
   case 2283: /* MathOp: LESS_EQUALS  */
 #line 16732 "gram.y"
                                                                                         { (yyval.str) = "<="; }
-#line 53355 "gram.c"
+#line 53384 "gram.c"
     break;
 
   case 2284: /* MathOp: GREATER_EQUALS  */
 #line 16733 "gram.y"
                                                                                         { (yyval.str) = ">="; }
-#line 53361 "gram.c"
+#line 53390 "gram.c"
     break;
 
   case 2285: /* MathOp: NOT_EQUALS  */
 #line 16734 "gram.y"
                                                                                         { (yyval.str) = "<>"; }
-#line 53367 "gram.c"
+#line 53396 "gram.c"
     break;
 
   case 2286: /* qual_Op: Op  */
 #line 16738 "gram.y"
                                         { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 53373 "gram.c"
+#line 53402 "gram.c"
     break;
 
   case 2287: /* qual_Op: OPERATOR '(' any_operator ')'  */
 #line 16740 "gram.y"
                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 53379 "gram.c"
+#line 53408 "gram.c"
     break;
 
   case 2288: /* qual_all_Op: all_Op  */
 #line 16745 "gram.y"
                                         { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 53385 "gram.c"
+#line 53414 "gram.c"
     break;
 
   case 2289: /* qual_all_Op: OPERATOR '(' any_operator ')'  */
 #line 16747 "gram.y"
                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 53391 "gram.c"
+#line 53420 "gram.c"
     break;
 
   case 2290: /* subquery_Op: all_Op  */
 #line 16752 "gram.y"
                                         { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 53397 "gram.c"
+#line 53426 "gram.c"
     break;
 
   case 2291: /* subquery_Op: OPERATOR '(' any_operator ')'  */
 #line 16754 "gram.y"
                                         { (yyval.list) = (yyvsp[-1].list); }
-#line 53403 "gram.c"
+#line 53432 "gram.c"
     break;
 
   case 2292: /* subquery_Op: LIKE  */
 #line 16756 "gram.y"
                                         { (yyval.list) = list_make1(makeString("~~")); }
-#line 53409 "gram.c"
+#line 53438 "gram.c"
     break;
 
   case 2293: /* subquery_Op: NOT_LA LIKE  */
 #line 16758 "gram.y"
                                         { (yyval.list) = list_make1(makeString("!~~")); }
-#line 53415 "gram.c"
+#line 53444 "gram.c"
     break;
 
   case 2294: /* subquery_Op: ILIKE  */
 #line 16760 "gram.y"
                                         { (yyval.list) = list_make1(makeString("~~*")); }
-#line 53421 "gram.c"
+#line 53450 "gram.c"
     break;
 
   case 2295: /* subquery_Op: NOT_LA ILIKE  */
 #line 16762 "gram.y"
                                         { (yyval.list) = list_make1(makeString("!~~*")); }
-#line 53427 "gram.c"
+#line 53456 "gram.c"
     break;
 
   case 2296: /* expr_list: a_expr  */
@@ -53431,7 +53460,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].node));
 				}
-#line 53435 "gram.c"
+#line 53464 "gram.c"
     break;
 
   case 2297: /* expr_list: expr_list ',' a_expr  */
@@ -53439,7 +53468,7 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node));
 				}
-#line 53443 "gram.c"
+#line 53472 "gram.c"
     break;
 
   case 2298: /* func_arg_list: func_arg_expr  */
@@ -53447,7 +53476,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make1((yyvsp[0].node));
 				}
-#line 53451 "gram.c"
+#line 53480 "gram.c"
     break;
 
   case 2299: /* func_arg_list: func_arg_list ',' func_arg_expr  */
@@ -53455,7 +53484,7 @@ yyreduce:
                                 {
 					(yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node));
 				}
-#line 53459 "gram.c"
+#line 53488 "gram.c"
     break;
 
   case 2300: /* func_arg_expr: a_expr  */
@@ -53463,7 +53492,7 @@ yyreduce:
                                 {
 					(yyval.node) = (yyvsp[0].node);
 				}
-#line 53467 "gram.c"
+#line 53496 "gram.c"
     break;
 
   case 2301: /* func_arg_expr: param_name COLON_EQUALS a_expr  */
@@ -53477,7 +53506,7 @@ yyreduce:
 					na->location = (yylsp[-2]);
 					(yyval.node) = (Node *) na;
 				}
-#line 53481 "gram.c"
+#line 53510 "gram.c"
     break;
 
   case 2302: /* func_arg_expr: param_name EQUALS_GREATER a_expr  */
@@ -53491,31 +53520,31 @@ yyreduce:
 					na->location = (yylsp[-2]);
 					(yyval.node) = (Node *) na;
 				}
-#line 53495 "gram.c"
+#line 53524 "gram.c"
     break;
 
   case 2303: /* func_arg_list_opt: func_arg_list  */
 #line 16820 "gram.y"
                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 53501 "gram.c"
+#line 53530 "gram.c"
     break;
 
   case 2304: /* func_arg_list_opt: %empty  */
 #line 16821 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 53507 "gram.c"
+#line 53536 "gram.c"
     break;
 
   case 2305: /* type_list: Typename  */
 #line 16824 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].typnam)); }
-#line 53513 "gram.c"
+#line 53542 "gram.c"
     break;
 
   case 2306: /* type_list: type_list ',' Typename  */
 #line 16825 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].typnam)); }
-#line 53519 "gram.c"
+#line 53548 "gram.c"
     break;
 
   case 2307: /* array_expr: '[' expr_list ']'  */
@@ -53523,7 +53552,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeAArrayExpr((yyvsp[-1].list), (yylsp[-2]), (yylsp[0]));
 				}
-#line 53527 "gram.c"
+#line 53556 "gram.c"
     break;
 
   case 2308: /* array_expr: '[' array_expr_list ']'  */
@@ -53531,7 +53560,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeAArrayExpr((yyvsp[-1].list), (yylsp[-2]), (yylsp[0]));
 				}
-#line 53535 "gram.c"
+#line 53564 "gram.c"
     break;
 
   case 2309: /* array_expr: '[' ']'  */
@@ -53539,19 +53568,19 @@ yyreduce:
                                 {
 					(yyval.node) = makeAArrayExpr(NIL, (yylsp[-1]), (yylsp[0]));
 				}
-#line 53543 "gram.c"
+#line 53572 "gram.c"
     break;
 
   case 2310: /* array_expr_list: array_expr  */
 #line 16842 "gram.y"
                                                                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 53549 "gram.c"
+#line 53578 "gram.c"
     break;
 
   case 2311: /* array_expr_list: array_expr_list ',' array_expr  */
 #line 16843 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 53555 "gram.c"
+#line 53584 "gram.c"
     break;
 
   case 2312: /* extract_list: extract_arg FROM a_expr  */
@@ -53559,79 +53588,79 @@ yyreduce:
                                 {
 					(yyval.list) = list_make2(makeStringConst((yyvsp[-2].str), (yylsp[-2])), (yyvsp[0].node));
 				}
-#line 53563 "gram.c"
+#line 53592 "gram.c"
     break;
 
   case 2313: /* extract_arg: IDENT  */
 #line 16858 "gram.y"
                                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 53569 "gram.c"
+#line 53598 "gram.c"
     break;
 
   case 2314: /* extract_arg: YEAR_P  */
 #line 16859 "gram.y"
                                                                                                 { (yyval.str) = "year"; }
-#line 53575 "gram.c"
+#line 53604 "gram.c"
     break;
 
   case 2315: /* extract_arg: MONTH_P  */
 #line 16860 "gram.y"
                                                                                                 { (yyval.str) = "month"; }
-#line 53581 "gram.c"
+#line 53610 "gram.c"
     break;
 
   case 2316: /* extract_arg: DAY_P  */
 #line 16861 "gram.y"
                                                                                                 { (yyval.str) = "day"; }
-#line 53587 "gram.c"
+#line 53616 "gram.c"
     break;
 
   case 2317: /* extract_arg: HOUR_P  */
 #line 16862 "gram.y"
                                                                                                 { (yyval.str) = "hour"; }
-#line 53593 "gram.c"
+#line 53622 "gram.c"
     break;
 
   case 2318: /* extract_arg: MINUTE_P  */
 #line 16863 "gram.y"
                                                                                                 { (yyval.str) = "minute"; }
-#line 53599 "gram.c"
+#line 53628 "gram.c"
     break;
 
   case 2319: /* extract_arg: SECOND_P  */
 #line 16864 "gram.y"
                                                                                                 { (yyval.str) = "second"; }
-#line 53605 "gram.c"
+#line 53634 "gram.c"
     break;
 
   case 2320: /* extract_arg: Sconst  */
 #line 16865 "gram.y"
                                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 53611 "gram.c"
+#line 53640 "gram.c"
     break;
 
   case 2321: /* unicode_normal_form: NFC  */
 #line 16869 "gram.y"
                                                                                                         { (yyval.str) = "NFC"; }
-#line 53617 "gram.c"
+#line 53646 "gram.c"
     break;
 
   case 2322: /* unicode_normal_form: NFD  */
 #line 16870 "gram.y"
                                                                                                 { (yyval.str) = "NFD"; }
-#line 53623 "gram.c"
+#line 53652 "gram.c"
     break;
 
   case 2323: /* unicode_normal_form: NFKC  */
 #line 16871 "gram.y"
                                                                                                 { (yyval.str) = "NFKC"; }
-#line 53629 "gram.c"
+#line 53658 "gram.c"
     break;
 
   case 2324: /* unicode_normal_form: NFKD  */
 #line 16872 "gram.y"
                                                                                                 { (yyval.str) = "NFKD"; }
-#line 53635 "gram.c"
+#line 53664 "gram.c"
     break;
 
   case 2325: /* overlay_list: a_expr PLACING a_expr FROM a_expr FOR a_expr  */
@@ -53640,7 +53669,7 @@ yyreduce:
 					/* overlay(A PLACING B FROM C FOR D) is converted to overlay(A, B, C, D) */
 					(yyval.list) = list_make4((yyvsp[-6].node), (yyvsp[-4].node), (yyvsp[-2].node), (yyvsp[0].node));
 				}
-#line 53644 "gram.c"
+#line 53673 "gram.c"
     break;
 
   case 2326: /* overlay_list: a_expr PLACING a_expr FROM a_expr  */
@@ -53649,13 +53678,13 @@ yyreduce:
 					/* overlay(A PLACING B FROM C) is converted to overlay(A, B, C) */
 					(yyval.list) = list_make3((yyvsp[-4].node), (yyvsp[-2].node), (yyvsp[0].node));
 				}
-#line 53653 "gram.c"
+#line 53682 "gram.c"
     break;
 
   case 2327: /* position_list: b_expr IN_P b_expr  */
 #line 16891 "gram.y"
                                                                                         { (yyval.list) = list_make2((yyvsp[0].node), (yyvsp[-2].node)); }
-#line 53659 "gram.c"
+#line 53688 "gram.c"
     break;
 
   case 2328: /* substr_list: a_expr FROM a_expr FOR a_expr  */
@@ -53663,7 +53692,7 @@ yyreduce:
                                 {
 					(yyval.list) = list_make3((yyvsp[-4].node), (yyvsp[-2].node), (yyvsp[0].node));
 				}
-#line 53667 "gram.c"
+#line 53696 "gram.c"
     break;
 
   case 2329: /* substr_list: a_expr FOR a_expr FROM a_expr  */
@@ -53672,7 +53701,7 @@ yyreduce:
 					/* not legal per SQL, but might as well allow it */
 					(yyval.list) = list_make3((yyvsp[-4].node), (yyvsp[0].node), (yyvsp[-2].node));
 				}
-#line 53676 "gram.c"
+#line 53705 "gram.c"
     break;
 
   case 2330: /* substr_list: a_expr FROM a_expr  */
@@ -53687,7 +53716,7 @@ yyreduce:
 					 */
 					(yyval.list) = list_make2((yyvsp[-2].node), (yyvsp[0].node));
 				}
-#line 53691 "gram.c"
+#line 53720 "gram.c"
     break;
 
   case 2331: /* substr_list: a_expr FOR a_expr  */
@@ -53708,7 +53737,7 @@ yyreduce:
 									makeTypeCast((yyvsp[0].node),
 												 SystemTypeName("int4"), -1));
 				}
-#line 53712 "gram.c"
+#line 53741 "gram.c"
     break;
 
   case 2332: /* substr_list: a_expr SIMILAR a_expr ESCAPE a_expr  */
@@ -53716,25 +53745,25 @@ yyreduce:
                                 {
 					(yyval.list) = list_make3((yyvsp[-4].node), (yyvsp[-2].node), (yyvsp[0].node));
 				}
-#line 53720 "gram.c"
+#line 53749 "gram.c"
     break;
 
   case 2333: /* trim_list: a_expr FROM expr_list  */
 #line 16955 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[0].list), (yyvsp[-2].node)); }
-#line 53726 "gram.c"
+#line 53755 "gram.c"
     break;
 
   case 2334: /* trim_list: FROM expr_list  */
 #line 16956 "gram.y"
                                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 53732 "gram.c"
+#line 53761 "gram.c"
     break;
 
   case 2335: /* trim_list: expr_list  */
 #line 16957 "gram.y"
                                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 53738 "gram.c"
+#line 53767 "gram.c"
     break;
 
   case 2336: /* case_expr: CASE case_arg when_clause_list case_default END_P  */
@@ -53749,19 +53778,19 @@ yyreduce:
 					c->location = (yylsp[-4]);
 					(yyval.node) = (Node *) c;
 				}
-#line 53753 "gram.c"
+#line 53782 "gram.c"
     break;
 
   case 2337: /* when_clause_list: when_clause  */
 #line 16982 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 53759 "gram.c"
+#line 53788 "gram.c"
     break;
 
   case 2338: /* when_clause_list: when_clause_list when_clause  */
 #line 16983 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].node)); }
-#line 53765 "gram.c"
+#line 53794 "gram.c"
     break;
 
   case 2339: /* when_clause: WHEN a_expr THEN a_expr  */
@@ -53774,31 +53803,31 @@ yyreduce:
 					w->location = (yylsp[-3]);
 					(yyval.node) = (Node *) w;
 				}
-#line 53778 "gram.c"
+#line 53807 "gram.c"
     break;
 
   case 2340: /* case_default: ELSE a_expr  */
 #line 16999 "gram.y"
                                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 53784 "gram.c"
+#line 53813 "gram.c"
     break;
 
   case 2341: /* case_default: %empty  */
 #line 17000 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 53790 "gram.c"
+#line 53819 "gram.c"
     break;
 
   case 2342: /* case_arg: a_expr  */
 #line 17003 "gram.y"
                                                                                         { (yyval.node) = (yyvsp[0].node); }
-#line 53796 "gram.c"
+#line 53825 "gram.c"
     break;
 
   case 2343: /* case_arg: %empty  */
 #line 17004 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 53802 "gram.c"
+#line 53831 "gram.c"
     break;
 
   case 2344: /* columnref: ColId  */
@@ -53806,7 +53835,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeColumnRef((yyvsp[0].str), NIL, (yylsp[0]), yyscanner);
 				}
-#line 53810 "gram.c"
+#line 53839 "gram.c"
     break;
 
   case 2345: /* columnref: ColId indirection  */
@@ -53814,7 +53843,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeColumnRef((yyvsp[-1].str), (yyvsp[0].list), (yylsp[-1]), yyscanner);
 				}
-#line 53818 "gram.c"
+#line 53847 "gram.c"
     break;
 
   case 2346: /* indirection_el: '.' attr_name  */
@@ -53822,7 +53851,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeString((yyvsp[0].str));
 				}
-#line 53826 "gram.c"
+#line 53855 "gram.c"
     break;
 
   case 2347: /* indirection_el: '.' '*'  */
@@ -53830,7 +53859,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeNode(A_Star);
 				}
-#line 53834 "gram.c"
+#line 53863 "gram.c"
     break;
 
   case 2348: /* indirection_el: '[' a_expr ']'  */
@@ -53843,7 +53872,7 @@ yyreduce:
 					ai->uidx = (yyvsp[-1].node);
 					(yyval.node) = (Node *) ai;
 				}
-#line 53847 "gram.c"
+#line 53876 "gram.c"
     break;
 
   case 2349: /* indirection_el: '[' opt_slice_bound ':' opt_slice_bound ']'  */
@@ -53856,67 +53885,67 @@ yyreduce:
 					ai->uidx = (yyvsp[-1].node);
 					(yyval.node) = (Node *) ai;
 				}
-#line 53860 "gram.c"
+#line 53889 "gram.c"
     break;
 
   case 2350: /* opt_slice_bound: a_expr  */
 #line 17047 "gram.y"
                                                                                                 { (yyval.node) = (yyvsp[0].node); }
-#line 53866 "gram.c"
+#line 53895 "gram.c"
     break;
 
   case 2351: /* opt_slice_bound: %empty  */
 #line 17048 "gram.y"
                                                                                                 { (yyval.node) = NULL; }
-#line 53872 "gram.c"
+#line 53901 "gram.c"
     break;
 
   case 2352: /* indirection: indirection_el  */
 #line 17052 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 53878 "gram.c"
+#line 53907 "gram.c"
     break;
 
   case 2353: /* indirection: indirection indirection_el  */
 #line 17053 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].node)); }
-#line 53884 "gram.c"
+#line 53913 "gram.c"
     break;
 
   case 2354: /* opt_indirection: %empty  */
 #line 17057 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 53890 "gram.c"
+#line 53919 "gram.c"
     break;
 
   case 2355: /* opt_indirection: opt_indirection indirection_el  */
 #line 17058 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-1].list), (yyvsp[0].node)); }
-#line 53896 "gram.c"
+#line 53925 "gram.c"
     break;
 
   case 2358: /* json_passing_clause_opt: PASSING json_arguments  */
 #line 17067 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 53902 "gram.c"
+#line 53931 "gram.c"
     break;
 
   case 2359: /* json_passing_clause_opt: %empty  */
 #line 17068 "gram.y"
                                                                                                 { (yyval.list) = NIL; }
-#line 53908 "gram.c"
+#line 53937 "gram.c"
     break;
 
   case 2360: /* json_arguments: json_argument  */
 #line 17072 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 53914 "gram.c"
+#line 53943 "gram.c"
     break;
 
   case 2361: /* json_arguments: json_arguments ',' json_argument  */
 #line 17073 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 53920 "gram.c"
+#line 53949 "gram.c"
     break;
 
   case 2362: /* json_argument: json_value_expr AS ColLabel  */
@@ -53928,157 +53957,157 @@ yyreduce:
 				n->name = (yyvsp[0].str);
 				(yyval.node) = (Node *) n;
 			}
-#line 53932 "gram.c"
+#line 53961 "gram.c"
     break;
 
   case 2363: /* json_wrapper_behavior: WITHOUT WRAPPER  */
 #line 17089 "gram.y"
                                                                                 { (yyval.ival) = JSW_NONE; }
-#line 53938 "gram.c"
+#line 53967 "gram.c"
     break;
 
   case 2364: /* json_wrapper_behavior: WITHOUT ARRAY WRAPPER  */
 #line 17090 "gram.y"
                                                                         { (yyval.ival) = JSW_NONE; }
-#line 53944 "gram.c"
+#line 53973 "gram.c"
     break;
 
   case 2365: /* json_wrapper_behavior: WITH WRAPPER  */
 #line 17091 "gram.y"
                                                                                 { (yyval.ival) = JSW_UNCONDITIONAL; }
-#line 53950 "gram.c"
+#line 53979 "gram.c"
     break;
 
   case 2366: /* json_wrapper_behavior: WITH ARRAY WRAPPER  */
 #line 17092 "gram.y"
                                                                         { (yyval.ival) = JSW_UNCONDITIONAL; }
-#line 53956 "gram.c"
+#line 53985 "gram.c"
     break;
 
   case 2367: /* json_wrapper_behavior: WITH CONDITIONAL ARRAY WRAPPER  */
 #line 17093 "gram.y"
                                                                 { (yyval.ival) = JSW_CONDITIONAL; }
-#line 53962 "gram.c"
+#line 53991 "gram.c"
     break;
 
   case 2368: /* json_wrapper_behavior: WITH UNCONDITIONAL ARRAY WRAPPER  */
 #line 17094 "gram.y"
                                                                 { (yyval.ival) = JSW_UNCONDITIONAL; }
-#line 53968 "gram.c"
+#line 53997 "gram.c"
     break;
 
   case 2369: /* json_wrapper_behavior: WITH CONDITIONAL WRAPPER  */
 #line 17095 "gram.y"
                                                                         { (yyval.ival) = JSW_CONDITIONAL; }
-#line 53974 "gram.c"
+#line 54003 "gram.c"
     break;
 
   case 2370: /* json_wrapper_behavior: WITH UNCONDITIONAL WRAPPER  */
 #line 17096 "gram.y"
                                                                 { (yyval.ival) = JSW_UNCONDITIONAL; }
-#line 53980 "gram.c"
+#line 54009 "gram.c"
     break;
 
   case 2371: /* json_wrapper_behavior: %empty  */
 #line 17097 "gram.y"
                                                                                 { (yyval.ival) = JSW_UNSPEC; }
-#line 53986 "gram.c"
+#line 54015 "gram.c"
     break;
 
   case 2372: /* json_behavior: DEFAULT a_expr  */
 #line 17102 "gram.y"
                                 { (yyval.node) = (Node *) makeJsonBehavior(JSON_BEHAVIOR_DEFAULT, (yyvsp[0].node), (yylsp[-1])); }
-#line 53992 "gram.c"
+#line 54021 "gram.c"
     break;
 
   case 2373: /* json_behavior: json_behavior_type  */
 #line 17104 "gram.y"
                                 { (yyval.node) = (Node *) makeJsonBehavior((yyvsp[0].ival), NULL, (yylsp[0])); }
-#line 53998 "gram.c"
+#line 54027 "gram.c"
     break;
 
   case 2374: /* json_behavior_type: ERROR_P  */
 #line 17108 "gram.y"
                                         { (yyval.ival) = JSON_BEHAVIOR_ERROR; }
-#line 54004 "gram.c"
+#line 54033 "gram.c"
     break;
 
   case 2375: /* json_behavior_type: NULL_P  */
 #line 17109 "gram.y"
                                         { (yyval.ival) = JSON_BEHAVIOR_NULL; }
-#line 54010 "gram.c"
+#line 54039 "gram.c"
     break;
 
   case 2376: /* json_behavior_type: TRUE_P  */
 #line 17110 "gram.y"
                                         { (yyval.ival) = JSON_BEHAVIOR_TRUE; }
-#line 54016 "gram.c"
+#line 54045 "gram.c"
     break;
 
   case 2377: /* json_behavior_type: FALSE_P  */
 #line 17111 "gram.y"
                                         { (yyval.ival) = JSON_BEHAVIOR_FALSE; }
-#line 54022 "gram.c"
+#line 54051 "gram.c"
     break;
 
   case 2378: /* json_behavior_type: UNKNOWN  */
 #line 17112 "gram.y"
                                         { (yyval.ival) = JSON_BEHAVIOR_UNKNOWN; }
-#line 54028 "gram.c"
+#line 54057 "gram.c"
     break;
 
   case 2379: /* json_behavior_type: EMPTY_P ARRAY  */
 #line 17113 "gram.y"
                                         { (yyval.ival) = JSON_BEHAVIOR_EMPTY_ARRAY; }
-#line 54034 "gram.c"
+#line 54063 "gram.c"
     break;
 
   case 2380: /* json_behavior_type: EMPTY_P OBJECT_P  */
 #line 17114 "gram.y"
                                                 { (yyval.ival) = JSON_BEHAVIOR_EMPTY_OBJECT; }
-#line 54040 "gram.c"
+#line 54069 "gram.c"
     break;
 
   case 2381: /* json_behavior_type: EMPTY_P  */
 #line 17116 "gram.y"
                                         { (yyval.ival) = JSON_BEHAVIOR_EMPTY_ARRAY; }
-#line 54046 "gram.c"
+#line 54075 "gram.c"
     break;
 
   case 2382: /* json_behavior_clause_opt: json_behavior ON EMPTY_P  */
 #line 17121 "gram.y"
                                 { (yyval.list) = list_make2((yyvsp[-2].node), NULL); }
-#line 54052 "gram.c"
+#line 54081 "gram.c"
     break;
 
   case 2383: /* json_behavior_clause_opt: json_behavior ON ERROR_P  */
 #line 17123 "gram.y"
                                 { (yyval.list) = list_make2(NULL, (yyvsp[-2].node)); }
-#line 54058 "gram.c"
+#line 54087 "gram.c"
     break;
 
   case 2384: /* json_behavior_clause_opt: json_behavior ON EMPTY_P json_behavior ON ERROR_P  */
 #line 17125 "gram.y"
                                 { (yyval.list) = list_make2((yyvsp[-5].node), (yyvsp[-2].node)); }
-#line 54064 "gram.c"
+#line 54093 "gram.c"
     break;
 
   case 2385: /* json_behavior_clause_opt: %empty  */
 #line 17127 "gram.y"
                                 { (yyval.list) = list_make2(NULL, NULL); }
-#line 54070 "gram.c"
+#line 54099 "gram.c"
     break;
 
   case 2386: /* json_on_error_clause_opt: json_behavior ON ERROR_P  */
 #line 17132 "gram.y"
                                 { (yyval.node) = (yyvsp[-2].node); }
-#line 54076 "gram.c"
+#line 54105 "gram.c"
     break;
 
   case 2387: /* json_on_error_clause_opt: %empty  */
 #line 17134 "gram.y"
                                 { (yyval.node) = NULL; }
-#line 54082 "gram.c"
+#line 54111 "gram.c"
     break;
 
   case 2388: /* json_value_expr: a_expr json_format_clause_opt  */
@@ -54088,7 +54117,7 @@ yyreduce:
 				(yyval.node) = (Node *) makeJsonValueExpr((Expr *) (yyvsp[-1].node), NULL,
 												castNode(JsonFormat, (yyvsp[0].node)));
 			}
-#line 54092 "gram.c"
+#line 54121 "gram.c"
     break;
 
   case 2389: /* json_format_clause: FORMAT_LA JSON ENCODING name  */
@@ -54110,7 +54139,7 @@ yyreduce:
 
 					(yyval.node) = (Node *) makeJsonFormat(JS_FORMAT_JSON, encoding, (yylsp[-3]));
 				}
-#line 54114 "gram.c"
+#line 54143 "gram.c"
     break;
 
   case 2390: /* json_format_clause: FORMAT_LA JSON  */
@@ -54118,7 +54147,7 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeJsonFormat(JS_FORMAT_JSON, JS_ENC_DEFAULT, (yylsp[-1]));
 				}
-#line 54122 "gram.c"
+#line 54151 "gram.c"
     break;
 
   case 2391: /* json_format_clause_opt: json_format_clause  */
@@ -54126,7 +54155,7 @@ yyreduce:
                                 {
 					(yyval.node) = (yyvsp[0].node);
 				}
-#line 54130 "gram.c"
+#line 54159 "gram.c"
     break;
 
   case 2392: /* json_format_clause_opt: %empty  */
@@ -54134,37 +54163,37 @@ yyreduce:
                                 {
 					(yyval.node) = (Node *) makeJsonFormat(JS_FORMAT_DEFAULT, JS_ENC_DEFAULT, -1);
 				}
-#line 54138 "gram.c"
+#line 54167 "gram.c"
     break;
 
   case 2393: /* json_quotes_clause_opt: KEEP QUOTES ON SCALAR STRING_P  */
 #line 17183 "gram.y"
                                                                 { (yyval.ival) = JS_QUOTES_KEEP; }
-#line 54144 "gram.c"
+#line 54173 "gram.c"
     break;
 
   case 2394: /* json_quotes_clause_opt: KEEP QUOTES  */
 #line 17184 "gram.y"
                                                                                 { (yyval.ival) = JS_QUOTES_KEEP; }
-#line 54150 "gram.c"
+#line 54179 "gram.c"
     break;
 
   case 2395: /* json_quotes_clause_opt: OMIT QUOTES ON SCALAR STRING_P  */
 #line 17185 "gram.y"
                                                                 { (yyval.ival) = JS_QUOTES_OMIT; }
-#line 54156 "gram.c"
+#line 54185 "gram.c"
     break;
 
   case 2396: /* json_quotes_clause_opt: OMIT QUOTES  */
 #line 17186 "gram.y"
                                                                                 { (yyval.ival) = JS_QUOTES_OMIT; }
-#line 54162 "gram.c"
+#line 54191 "gram.c"
     break;
 
   case 2397: /* json_quotes_clause_opt: %empty  */
 #line 17187 "gram.y"
                                                                                 { (yyval.ival) = JS_QUOTES_UNSPEC; }
-#line 54168 "gram.c"
+#line 54197 "gram.c"
     break;
 
   case 2398: /* json_returning_clause_opt: RETURNING Typename json_format_clause_opt  */
@@ -54177,145 +54206,145 @@ yyreduce:
 					n->returning->format = (JsonFormat *) (yyvsp[0].node);
 					(yyval.node) = (Node *) n;
 				}
-#line 54181 "gram.c"
+#line 54210 "gram.c"
     break;
 
   case 2399: /* json_returning_clause_opt: %empty  */
 #line 17200 "gram.y"
                                                                                         { (yyval.node) = NULL; }
-#line 54187 "gram.c"
+#line 54216 "gram.c"
     break;
 
   case 2400: /* json_predicate_type_constraint: JSON  */
 #line 17214 "gram.y"
                                                                                 { (yyval.ival) = JS_TYPE_ANY; }
-#line 54193 "gram.c"
+#line 54222 "gram.c"
     break;
 
   case 2401: /* json_predicate_type_constraint: JSON VALUE_P  */
 #line 17215 "gram.y"
                                                                                         { (yyval.ival) = JS_TYPE_ANY; }
-#line 54199 "gram.c"
+#line 54228 "gram.c"
     break;
 
   case 2402: /* json_predicate_type_constraint: JSON ARRAY  */
 #line 17216 "gram.y"
                                                                                         { (yyval.ival) = JS_TYPE_ARRAY; }
-#line 54205 "gram.c"
+#line 54234 "gram.c"
     break;
 
   case 2403: /* json_predicate_type_constraint: JSON OBJECT_P  */
 #line 17217 "gram.y"
                                                                                         { (yyval.ival) = JS_TYPE_OBJECT; }
-#line 54211 "gram.c"
+#line 54240 "gram.c"
     break;
 
   case 2404: /* json_predicate_type_constraint: JSON SCALAR  */
 #line 17218 "gram.y"
                                                                                         { (yyval.ival) = JS_TYPE_SCALAR; }
-#line 54217 "gram.c"
+#line 54246 "gram.c"
     break;
 
   case 2405: /* json_key_uniqueness_constraint_opt: WITH UNIQUE KEYS  */
 #line 17227 "gram.y"
                                                                                                 { (yyval.boolean) = true; }
-#line 54223 "gram.c"
+#line 54252 "gram.c"
     break;
 
   case 2406: /* json_key_uniqueness_constraint_opt: WITH UNIQUE  */
 #line 17228 "gram.y"
                                                                                 { (yyval.boolean) = true; }
-#line 54229 "gram.c"
+#line 54258 "gram.c"
     break;
 
   case 2407: /* json_key_uniqueness_constraint_opt: WITHOUT UNIQUE KEYS  */
 #line 17229 "gram.y"
                                                                                         { (yyval.boolean) = false; }
-#line 54235 "gram.c"
+#line 54264 "gram.c"
     break;
 
   case 2408: /* json_key_uniqueness_constraint_opt: WITHOUT UNIQUE  */
 #line 17230 "gram.y"
                                                                                 { (yyval.boolean) = false; }
-#line 54241 "gram.c"
+#line 54270 "gram.c"
     break;
 
   case 2409: /* json_key_uniqueness_constraint_opt: %empty  */
 #line 17231 "gram.y"
                                                                                 { (yyval.boolean) = false; }
-#line 54247 "gram.c"
+#line 54276 "gram.c"
     break;
 
   case 2410: /* json_name_and_value_list: json_name_and_value  */
 #line 17236 "gram.y"
                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 54253 "gram.c"
+#line 54282 "gram.c"
     break;
 
   case 2411: /* json_name_and_value_list: json_name_and_value_list ',' json_name_and_value  */
 #line 17238 "gram.y"
                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node)); }
-#line 54259 "gram.c"
+#line 54288 "gram.c"
     break;
 
   case 2412: /* json_name_and_value: c_expr VALUE_P json_value_expr  */
 #line 17248 "gram.y"
                                 { (yyval.node) = makeJsonKeyValue((yyvsp[-2].node), (yyvsp[0].node)); }
-#line 54265 "gram.c"
+#line 54294 "gram.c"
     break;
 
   case 2413: /* json_name_and_value: a_expr ':' json_value_expr  */
 #line 17251 "gram.y"
                                 { (yyval.node) = makeJsonKeyValue((yyvsp[-2].node), (yyvsp[0].node)); }
-#line 54271 "gram.c"
+#line 54300 "gram.c"
     break;
 
   case 2414: /* json_object_constructor_null_clause_opt: NULL_P ON NULL_P  */
 #line 17256 "gram.y"
                                                                                 { (yyval.boolean) = false; }
-#line 54277 "gram.c"
+#line 54306 "gram.c"
     break;
 
   case 2415: /* json_object_constructor_null_clause_opt: ABSENT ON NULL_P  */
 #line 17257 "gram.y"
                                                                                 { (yyval.boolean) = true; }
-#line 54283 "gram.c"
+#line 54312 "gram.c"
     break;
 
   case 2416: /* json_object_constructor_null_clause_opt: %empty  */
 #line 17258 "gram.y"
                                                                                 { (yyval.boolean) = false; }
-#line 54289 "gram.c"
+#line 54318 "gram.c"
     break;
 
   case 2417: /* json_array_constructor_null_clause_opt: NULL_P ON NULL_P  */
 #line 17262 "gram.y"
                                                                                         { (yyval.boolean) = false; }
-#line 54295 "gram.c"
+#line 54324 "gram.c"
     break;
 
   case 2418: /* json_array_constructor_null_clause_opt: ABSENT ON NULL_P  */
 #line 17263 "gram.y"
                                                                                         { (yyval.boolean) = true; }
-#line 54301 "gram.c"
+#line 54330 "gram.c"
     break;
 
   case 2419: /* json_array_constructor_null_clause_opt: %empty  */
 #line 17264 "gram.y"
                                                                                         { (yyval.boolean) = true; }
-#line 54307 "gram.c"
+#line 54336 "gram.c"
     break;
 
   case 2420: /* json_value_expr_list: json_value_expr  */
 #line 17268 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].node)); }
-#line 54313 "gram.c"
+#line 54342 "gram.c"
     break;
 
   case 2421: /* json_value_expr_list: json_value_expr_list ',' json_value_expr  */
 #line 17269 "gram.y"
                                                                         { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].node));}
-#line 54319 "gram.c"
+#line 54348 "gram.c"
     break;
 
   case 2422: /* json_aggregate_func: JSON_OBJECTAGG '(' json_name_and_value json_object_constructor_null_clause_opt json_key_uniqueness_constraint_opt json_returning_clause_opt ')'  */
@@ -54332,7 +54361,7 @@ yyreduce:
 					n->constructor->location = (yylsp[-6]);
 					(yyval.node) = (Node *) n;
 				}
-#line 54336 "gram.c"
+#line 54365 "gram.c"
     break;
 
   case 2423: /* json_aggregate_func: JSON_ARRAYAGG '(' json_value_expr json_array_aggregate_order_by_clause_opt json_array_constructor_null_clause_opt json_returning_clause_opt ')'  */
@@ -54348,43 +54377,43 @@ yyreduce:
 					n->constructor->location = (yylsp[-6]);
 					(yyval.node) = (Node *) n;
 				}
-#line 54352 "gram.c"
+#line 54381 "gram.c"
     break;
 
   case 2424: /* json_array_aggregate_order_by_clause_opt: ORDER BY sortby_list  */
 #line 17311 "gram.y"
                                                                                 { (yyval.list) = (yyvsp[0].list); }
-#line 54358 "gram.c"
+#line 54387 "gram.c"
     break;
 
   case 2425: /* json_array_aggregate_order_by_clause_opt: %empty  */
 #line 17312 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 54364 "gram.c"
+#line 54393 "gram.c"
     break;
 
   case 2426: /* opt_target_list: target_list  */
 #line 17321 "gram.y"
                                                                         { (yyval.list) = (yyvsp[0].list); }
-#line 54370 "gram.c"
+#line 54399 "gram.c"
     break;
 
   case 2427: /* opt_target_list: %empty  */
 #line 17322 "gram.y"
                                                                                         { (yyval.list) = NIL; }
-#line 54376 "gram.c"
+#line 54405 "gram.c"
     break;
 
   case 2428: /* target_list: target_el  */
 #line 17326 "gram.y"
                                                                                                 { (yyval.list) = list_make1((yyvsp[0].target)); }
-#line 54382 "gram.c"
+#line 54411 "gram.c"
     break;
 
   case 2429: /* target_list: target_list ',' target_el  */
 #line 17327 "gram.y"
                                                                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].target)); }
-#line 54388 "gram.c"
+#line 54417 "gram.c"
     break;
 
   case 2430: /* target_el: a_expr AS ColLabel  */
@@ -54396,7 +54425,7 @@ yyreduce:
 					(yyval.target)->val = (Node *) (yyvsp[-2].node);
 					(yyval.target)->location = (yylsp[-2]);
 				}
-#line 54400 "gram.c"
+#line 54429 "gram.c"
     break;
 
   case 2431: /* target_el: a_expr BareColLabel  */
@@ -54408,7 +54437,7 @@ yyreduce:
 					(yyval.target)->val = (Node *) (yyvsp[-1].node);
 					(yyval.target)->location = (yylsp[-1]);
 				}
-#line 54412 "gram.c"
+#line 54441 "gram.c"
     break;
 
   case 2432: /* target_el: a_expr  */
@@ -54420,7 +54449,7 @@ yyreduce:
 					(yyval.target)->val = (Node *) (yyvsp[0].node);
 					(yyval.target)->location = (yylsp[0]);
 				}
-#line 54424 "gram.c"
+#line 54453 "gram.c"
     break;
 
   case 2433: /* target_el: '*'  */
@@ -54437,19 +54466,19 @@ yyreduce:
 					(yyval.target)->val = (Node *) n;
 					(yyval.target)->location = (yylsp[0]);
 				}
-#line 54441 "gram.c"
+#line 54470 "gram.c"
     break;
 
   case 2434: /* qualified_name_list: qualified_name  */
 #line 17377 "gram.y"
                                                                                         { (yyval.list) = list_make1((yyvsp[0].range)); }
-#line 54447 "gram.c"
+#line 54476 "gram.c"
     break;
 
   case 2435: /* qualified_name_list: qualified_name_list ',' qualified_name  */
 #line 17378 "gram.y"
                                                                  { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].range)); }
-#line 54453 "gram.c"
+#line 54482 "gram.c"
     break;
 
   case 2436: /* qualified_name: ColId  */
@@ -54457,7 +54486,7 @@ yyreduce:
                                 {
 					(yyval.range) = makeRangeVar(NULL, (yyvsp[0].str), (yylsp[0]));
 				}
-#line 54461 "gram.c"
+#line 54490 "gram.c"
     break;
 
   case 2437: /* qualified_name: ColId indirection  */
@@ -54465,43 +54494,43 @@ yyreduce:
                                 {
 					(yyval.range) = makeRangeVarFromQualifiedName((yyvsp[-1].str), (yyvsp[0].list), (yylsp[-1]), yyscanner);
 				}
-#line 54469 "gram.c"
+#line 54498 "gram.c"
     break;
 
   case 2438: /* name_list: name  */
 #line 17400 "gram.y"
                                         { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 54475 "gram.c"
+#line 54504 "gram.c"
     break;
 
   case 2439: /* name_list: name_list ',' name  */
 #line 17402 "gram.y"
                                         { (yyval.list) = lappend((yyvsp[-2].list), makeString((yyvsp[0].str))); }
-#line 54481 "gram.c"
+#line 54510 "gram.c"
     break;
 
   case 2440: /* name: ColId  */
 #line 17406 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 54487 "gram.c"
+#line 54516 "gram.c"
     break;
 
   case 2441: /* attr_name: ColLabel  */
 #line 17408 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 54493 "gram.c"
+#line 54522 "gram.c"
     break;
 
   case 2442: /* file_name: Sconst  */
 #line 17410 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 54499 "gram.c"
+#line 54528 "gram.c"
     break;
 
   case 2443: /* func_name: type_function_name  */
 #line 17421 "gram.y"
                                         { (yyval.list) = list_make1(makeString((yyvsp[0].str))); }
-#line 54505 "gram.c"
+#line 54534 "gram.c"
     break;
 
   case 2444: /* func_name: ColId indirection  */
@@ -54510,7 +54539,7 @@ yyreduce:
 						(yyval.list) = check_func_name(lcons(makeString((yyvsp[-1].str)), (yyvsp[0].list)),
 											 yyscanner);
 					}
-#line 54514 "gram.c"
+#line 54543 "gram.c"
     break;
 
   case 2445: /* AexprConst: Iconst  */
@@ -54518,7 +54547,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeIntConst((yyvsp[0].ival), (yylsp[0]));
 				}
-#line 54522 "gram.c"
+#line 54551 "gram.c"
     break;
 
   case 2446: /* AexprConst: FCONST  */
@@ -54526,7 +54555,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeFloatConst((yyvsp[0].str), (yylsp[0]));
 				}
-#line 54530 "gram.c"
+#line 54559 "gram.c"
     break;
 
   case 2447: /* AexprConst: Sconst  */
@@ -54534,7 +54563,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeStringConst((yyvsp[0].str), (yylsp[0]));
 				}
-#line 54538 "gram.c"
+#line 54567 "gram.c"
     break;
 
   case 2448: /* AexprConst: BCONST  */
@@ -54542,7 +54571,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeBitStringConst((yyvsp[0].str), (yylsp[0]));
 				}
-#line 54546 "gram.c"
+#line 54575 "gram.c"
     break;
 
   case 2449: /* AexprConst: XCONST  */
@@ -54555,7 +54584,7 @@ yyreduce:
 					 */
 					(yyval.node) = makeBitStringConst((yyvsp[0].str), (yylsp[0]));
 				}
-#line 54559 "gram.c"
+#line 54588 "gram.c"
     break;
 
   case 2450: /* AexprConst: func_name Sconst  */
@@ -54567,7 +54596,7 @@ yyreduce:
 					t->location = (yylsp[-1]);
 					(yyval.node) = makeStringConstCast((yyvsp[0].str), (yylsp[0]), t);
 				}
-#line 54571 "gram.c"
+#line 54600 "gram.c"
     break;
 
   case 2451: /* AexprConst: func_name '(' func_arg_list opt_sort_clause ')' Sconst  */
@@ -54603,7 +54632,7 @@ yyreduce:
 					t->location = (yylsp[-5]);
 					(yyval.node) = makeStringConstCast((yyvsp[0].str), (yylsp[0]), t);
 				}
-#line 54607 "gram.c"
+#line 54636 "gram.c"
     break;
 
   case 2452: /* AexprConst: ConstTypename Sconst  */
@@ -54611,7 +54640,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeStringConstCast((yyvsp[0].str), (yylsp[0]), (yyvsp[-1].typnam));
 				}
-#line 54615 "gram.c"
+#line 54644 "gram.c"
     break;
 
   case 2453: /* AexprConst: ConstInterval Sconst opt_interval  */
@@ -54622,7 +54651,7 @@ yyreduce:
 					t->typmods = (yyvsp[0].list);
 					(yyval.node) = makeStringConstCast((yyvsp[-1].str), (yylsp[-1]), t);
 				}
-#line 54626 "gram.c"
+#line 54655 "gram.c"
     break;
 
   case 2454: /* AexprConst: ConstInterval '(' Iconst ')' Sconst  */
@@ -54634,7 +54663,7 @@ yyreduce:
 											makeIntConst((yyvsp[-2].ival), (yylsp[-2])));
 					(yyval.node) = makeStringConstCast((yyvsp[0].str), (yylsp[0]), t);
 				}
-#line 54638 "gram.c"
+#line 54667 "gram.c"
     break;
 
   case 2455: /* AexprConst: TRUE_P  */
@@ -54642,7 +54671,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeBoolAConst(true, (yylsp[0]));
 				}
-#line 54646 "gram.c"
+#line 54675 "gram.c"
     break;
 
   case 2456: /* AexprConst: FALSE_P  */
@@ -54650,7 +54679,7 @@ yyreduce:
                                 {
 					(yyval.node) = makeBoolAConst(false, (yylsp[0]));
 				}
-#line 54654 "gram.c"
+#line 54683 "gram.c"
     break;
 
   case 2457: /* AexprConst: NULL_P  */
@@ -54658,37 +54687,37 @@ yyreduce:
                                 {
 					(yyval.node) = makeNullAConst((yylsp[0]));
 				}
-#line 54662 "gram.c"
+#line 54691 "gram.c"
     break;
 
   case 2458: /* Iconst: ICONST  */
 #line 17531 "gram.y"
                                                                                         { (yyval.ival) = (yyvsp[0].ival); }
-#line 54668 "gram.c"
+#line 54697 "gram.c"
     break;
 
   case 2459: /* Sconst: SCONST  */
 #line 17532 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 54674 "gram.c"
+#line 54703 "gram.c"
     break;
 
   case 2460: /* SignedIconst: Iconst  */
 #line 17534 "gram.y"
                                                                                 { (yyval.ival) = (yyvsp[0].ival); }
-#line 54680 "gram.c"
+#line 54709 "gram.c"
     break;
 
   case 2461: /* SignedIconst: '+' Iconst  */
 #line 17535 "gram.y"
                                                                                         { (yyval.ival) = + (yyvsp[0].ival); }
-#line 54686 "gram.c"
+#line 54715 "gram.c"
     break;
 
   case 2462: /* SignedIconst: '-' Iconst  */
 #line 17536 "gram.y"
                                                                                         { (yyval.ival) = - (yyvsp[0].ival); }
-#line 54692 "gram.c"
+#line 54721 "gram.c"
     break;
 
   case 2463: /* RoleId: RoleSpec  */
@@ -54731,7 +54760,7 @@ yyreduce:
 							break;
 					}
 				}
-#line 54735 "gram.c"
+#line 54764 "gram.c"
     break;
 
   case 2464: /* RoleSpec: NonReservedWord  */
@@ -54763,7 +54792,7 @@ yyreduce:
 					}
 					(yyval.rolespec) = n;
 				}
-#line 54767 "gram.c"
+#line 54796 "gram.c"
     break;
 
   case 2465: /* RoleSpec: CURRENT_ROLE  */
@@ -54771,7 +54800,7 @@ yyreduce:
                                 {
 					(yyval.rolespec) = makeRoleSpec(ROLESPEC_CURRENT_ROLE, (yylsp[0]));
 				}
-#line 54775 "gram.c"
+#line 54804 "gram.c"
     break;
 
   case 2466: /* RoleSpec: CURRENT_USER  */
@@ -54779,7 +54808,7 @@ yyreduce:
                                 {
 					(yyval.rolespec) = makeRoleSpec(ROLESPEC_CURRENT_USER, (yylsp[0]));
 				}
-#line 54783 "gram.c"
+#line 54812 "gram.c"
     break;
 
   case 2467: /* RoleSpec: SESSION_USER  */
@@ -54787,19 +54816,19 @@ yyreduce:
                                 {
 					(yyval.rolespec) = makeRoleSpec(ROLESPEC_SESSION_USER, (yylsp[0]));
 				}
-#line 54791 "gram.c"
+#line 54820 "gram.c"
     break;
 
   case 2468: /* role_list: RoleSpec  */
 #line 17624 "gram.y"
                                 { (yyval.list) = list_make1((yyvsp[0].rolespec)); }
-#line 54797 "gram.c"
+#line 54826 "gram.c"
     break;
 
   case 2469: /* role_list: role_list ',' RoleSpec  */
 #line 17626 "gram.y"
                                 { (yyval.list) = lappend((yyvsp[-2].list), (yyvsp[0].rolespec)); }
-#line 54803 "gram.c"
+#line 54832 "gram.c"
     break;
 
   case 2470: /* PLpgSQL_Expr: opt_distinct_clause opt_target_list from_clause where_clause group_clause having_clause window_clause opt_sort_clause opt_select_limit opt_for_locking_clause  */
@@ -54831,7 +54860,7 @@ yyreduce:
 					n->lockingClause = (yyvsp[0].list);
 					(yyval.node) = (Node *) n;
 				}
-#line 54835 "gram.c"
+#line 54864 "gram.c"
     break;
 
   case 2471: /* PLAssignStmt: plassign_target opt_indirection plassign_equals PLpgSQL_Expr  */
@@ -54846,125 +54875,125 @@ yyreduce:
 					n->location = (yylsp[-3]);
 					(yyval.node) = (Node *) n;
 				}
-#line 54850 "gram.c"
+#line 54879 "gram.c"
     break;
 
   case 2472: /* plassign_target: ColId  */
 #line 17689 "gram.y"
                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 54856 "gram.c"
+#line 54885 "gram.c"
     break;
 
   case 2473: /* plassign_target: PARAM  */
 #line 17690 "gram.y"
                                                                                         { (yyval.str) = psprintf("$%d", (yyvsp[0].ival)); }
-#line 54862 "gram.c"
+#line 54891 "gram.c"
     break;
 
   case 2476: /* ColId: IDENT  */
 #line 17711 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 54868 "gram.c"
+#line 54897 "gram.c"
     break;
 
   case 2477: /* ColId: unreserved_keyword  */
 #line 17712 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54874 "gram.c"
+#line 54903 "gram.c"
     break;
 
   case 2478: /* ColId: col_name_keyword  */
 #line 17713 "gram.y"
                                                                                         { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54880 "gram.c"
+#line 54909 "gram.c"
     break;
 
   case 2479: /* type_function_name: IDENT  */
 #line 17718 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 54886 "gram.c"
+#line 54915 "gram.c"
     break;
 
   case 2480: /* type_function_name: unreserved_keyword  */
 #line 17719 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54892 "gram.c"
+#line 54921 "gram.c"
     break;
 
   case 2481: /* type_function_name: type_func_name_keyword  */
 #line 17720 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54898 "gram.c"
+#line 54927 "gram.c"
     break;
 
   case 2482: /* NonReservedWord: IDENT  */
 #line 17725 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 54904 "gram.c"
+#line 54933 "gram.c"
     break;
 
   case 2483: /* NonReservedWord: unreserved_keyword  */
 #line 17726 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54910 "gram.c"
+#line 54939 "gram.c"
     break;
 
   case 2484: /* NonReservedWord: col_name_keyword  */
 #line 17727 "gram.y"
                                                                                         { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54916 "gram.c"
+#line 54945 "gram.c"
     break;
 
   case 2485: /* NonReservedWord: type_func_name_keyword  */
 #line 17728 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54922 "gram.c"
+#line 54951 "gram.c"
     break;
 
   case 2486: /* ColLabel: IDENT  */
 #line 17734 "gram.y"
                                                                                         { (yyval.str) = (yyvsp[0].str); }
-#line 54928 "gram.c"
+#line 54957 "gram.c"
     break;
 
   case 2487: /* ColLabel: unreserved_keyword  */
 #line 17735 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54934 "gram.c"
+#line 54963 "gram.c"
     break;
 
   case 2488: /* ColLabel: col_name_keyword  */
 #line 17736 "gram.y"
                                                                                         { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54940 "gram.c"
+#line 54969 "gram.c"
     break;
 
   case 2489: /* ColLabel: type_func_name_keyword  */
 #line 17737 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54946 "gram.c"
+#line 54975 "gram.c"
     break;
 
   case 2490: /* ColLabel: reserved_keyword  */
 #line 17738 "gram.y"
                                                                                         { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54952 "gram.c"
+#line 54981 "gram.c"
     break;
 
   case 2491: /* BareColLabel: IDENT  */
 #line 17744 "gram.y"
                                                                                 { (yyval.str) = (yyvsp[0].str); }
-#line 54958 "gram.c"
+#line 54987 "gram.c"
     break;
 
   case 2492: /* BareColLabel: bare_label_keyword  */
 #line 17745 "gram.y"
                                                                                 { (yyval.str) = pstrdup((yyvsp[0].keyword)); }
-#line 54964 "gram.c"
+#line 54993 "gram.c"
     break;
 
 
-#line 54968 "gram.c"
+#line 54997 "gram.c"
 
       default: break;
     }
@@ -55048,7 +55077,6 @@ yyerrorlab:
      label yyerrorlab therefore never appears in user code.  */
   if (0)
     YYERROR;
-  ++yynerrs;
 
   /* Do not reclaim the symbols of the rule whose action triggered
      this YYERROR.  */
@@ -55112,7 +55140,7 @@ yyerrlab1:
 `-------------------------------------*/
 yyacceptlab:
   yyresult = 0;
-  goto yyreturnlab;
+  goto yyreturn;
 
 
 /*-----------------------------------.
@@ -55120,22 +55148,24 @@ yyacceptlab:
 `-----------------------------------*/
 yyabortlab:
   yyresult = 1;
-  goto yyreturnlab;
+  goto yyreturn;
 
 
-/*-----------------------------------------------------------.
-| yyexhaustedlab -- YYNOMEM (memory exhaustion) comes here.  |
-`-----------------------------------------------------------*/
+#if !defined yyoverflow
+/*-------------------------------------------------.
+| yyexhaustedlab -- memory exhaustion comes here.  |
+`-------------------------------------------------*/
 yyexhaustedlab:
   yyerror (&yylloc, yyscanner, YY_("memory exhausted"));
   yyresult = 2;
-  goto yyreturnlab;
+  goto yyreturn;
+#endif
 
 
-/*----------------------------------------------------------.
-| yyreturnlab -- parsing is finished, clean up and return.  |
-`----------------------------------------------------------*/
-yyreturnlab:
+/*-------------------------------------------------------.
+| yyreturn -- parsing is finished, clean up and return.  |
+`-------------------------------------------------------*/
+yyreturn:
   if (yychar != YYEMPTY)
     {
       /* Make sure we have latest lookahead translation.  See comments at
