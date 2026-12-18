@@ -1,7 +1,7 @@
 %define PG_VER @pgver@
 %define PROG_NAME pgpool-II
 %define SNAME pgpool
-%define PG_NUM %(echo %PG_VER | sed 's/^postgres\(ql\|pro-1c-\)\([0-9]*\).*/\2/')
+%define PG_NUM %(echo %PG_VER | grep -o '[0-9][0-9]' | head -1)
 # 1C edition from p11 (postgresqlNN-1C): its libpq/ecpg packages are libpq5-NN-1C-devel
 %define PG_1C %(echo %PG_VER | grep -q -- "-1C$" && echo "-1C" || :)
 %define PG_PRO %(echo %PG_VER | grep -q "pro" && echo 1 || echo 0)
