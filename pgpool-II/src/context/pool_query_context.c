@@ -1033,7 +1033,7 @@ send_to_where(Node *node)
 	else if (IsA(node, VariableSetStmt))
 	{
 		ListCell   *list_item;
-		bool		ret = POOL_BOTH;
+		POOL_DEST	ret = POOL_BOTH;
 
 		/*
 		 * SET transaction_read_only TO off
@@ -1056,7 +1056,7 @@ send_to_where(Node *node)
 							ret = POOL_PRIMARY;
 						break;
 					case T_Integer:
-						if (v->val.ival.ival)
+						if (!v->val.ival.ival)
 							ret = POOL_PRIMARY;
 					default:
 						break;
@@ -2046,13 +2046,11 @@ where_to_send_main_replica(POOL_QUERY_CONTEXT *query_context, char *query, Node 
 			 * isolation level is not SERIALIZABLE) we might be able to load
 			 * balance.
 			 */
-
 			ereport(DEBUG1,
-					(errmsg("checking load balance preconditions. TSTATE:%c writing_transaction:%d failed_transaction:%d isolation:%d",
+					(errmsg("checking load balance preconditions. TSTATE:%c writing_transaction:%d failed_transaction:%d",
 							TSTATE(backend, PRIMARY_NODE_ID),
 							pool_is_writing_transaction(),
-							pool_is_failed_transaction(),
-							pool_get_transaction_isolation()),
+							pool_is_failed_transaction()),
 					 errdetail("destination = %d for query= \"%s\"", dest, query)));
 
 			if (TSTATE(backend, PRIMARY_NODE_ID) == 'I' ||
@@ -2148,12 +2146,15 @@ where_to_send_main_replica(POOL_QUERY_CONTEXT *query_context, char *query, Node 
 					 * balance node which is lowest delayed, false then send
 					 * to the primary.
 					 */
-					if (STREAM && check_replication_delay(session_context->load_balance_node_id))
+					if (check_replication_delay(session_context->load_balance_node_id))
 					{
 						ereport(DEBUG1,
 								(errmsg("could not load balance because of too much replication delay"),
 								 errdetail("destination = %d for query= \"%s\"", dest, query)));
 
+						/*
+						 * If prefer_lower_delay_standby is on, choose lower delay standby.
+						 */
 						if (pool_config->prefer_lower_delay_standby)
 						{
 							int			new_load_balancing_node = select_load_balancing_node();
@@ -2162,12 +2163,17 @@ where_to_send_main_replica(POOL_QUERY_CONTEXT *query_context, char *query, Node 
 							session_context->query_context->load_balance_node_id = session_context->load_balance_node_id;
 							pool_set_node_to_be_sent(query_context, session_context->query_context->load_balance_node_id);
 						}
-						else
+						else	/* delay is too much. prefer to send to primary */
 						{
 							pool_set_node_to_be_sent(query_context, PRIMARY_NODE_ID);
 						}
 					}
-					else
+
+					/*
+					 * Not streaming replication mode, or delay_threshold is 0
+					 * or replication delay is small enough.
+					 */
+					else	
 					{
 						session_context->query_context->load_balance_node_id = session_context->load_balance_node_id;
 						pool_set_node_to_be_sent(query_context,
@@ -2288,11 +2294,10 @@ where_to_send_native_replication(POOL_QUERY_CONTEXT *query_context, char *query,
 				  !pool_is_failed_transaction() &&
 				  pool_get_transaction_isolation() != POOL_SERIALIZABLE))
 		{
-			elog(DEBUG1, "load balance TSTATE: %c pool_is_writing_transaction: %d pool_is_failed_transaction: %d pool_get_transaction_isolation: %d",
+			elog(DEBUG1, "load balance TSTATE: %c pool_is_writing_transaction: %d pool_is_failed_transaction: %d",
 				 TSTATE(backend, MAIN_NODE_ID),
 				 pool_is_writing_transaction(),
-				 pool_is_failed_transaction(),
-				 pool_get_transaction_isolation());
+				 pool_is_failed_transaction());
 			set_load_balance_info(query_context);
 		}
 		else

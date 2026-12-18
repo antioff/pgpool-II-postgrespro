@@ -3,11 +3,11 @@
 .\"    Author: The Pgpool Global Development Group
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
 .\"      Date: 2023
-.\"    Manual: pgpool-II 4.7.1 Documentation
-.\"    Source: pgpool-II 4.7.1
+.\"    Manual: pgpool-II 4.7.2 Documentation
+.\"    Source: pgpool-II 4.7.2
 .\"  Language: English
 .\"
-.TH "PGPROTO" "1" "2023" "pgpool-II 4.7.1" "pgpool-II 4.7.1 Documentation"
+.TH "PGPROTO" "1" "2023" "pgpool-II 4.7.2" "pgpool-II 4.7.2 Documentation"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -125,6 +125,23 @@ If you want to include a " (double quotation) in a string data type, for example
 .RE
 .\}
 .PP
+You can insert a new line by using "\en" if you want to use some commands like COPY\&. Below is an example\&.
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+    \*(AqQ\*(Aq	"COPY t1 FROM STDIN"
+    \*(Aqd\*(Aq	"1\en"
+    \*(Aqd\*(Aq	"2\en"
+    \*(Aqc\*(Aq
+    \*(AqY\*(Aq
+   
+.fi
+.if n \{\
+.RE
+.\}
+.PP
 Here is an example input file:
 .sp
 .if n \{\
@@ -215,7 +232,7 @@ Copy
     #
     \*(AqQ\*(Aq	"COPY t1 FROM STDIN"
     # CopyData
-    \*(Aqd\*(Aq	"abc"
+    \*(Aqd\*(Aq	"abc\en"
     # CopyDone
     \*(Aqc\*(Aq
     \*(AqY\*(Aq
@@ -230,7 +247,7 @@ Copy
     #
     \*(AqQ\*(Aq	"COPY t1 FROM STDIN"
     # CopyData
-    \*(Aqd\*(Aq	"abc"
+    \*(Aqd\*(Aq	"abc\en"
     # CopyFail
     \*(Aqf\*(Aq	"pgproto copy fail test"
     \*(AqY\*(Aq

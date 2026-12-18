@@ -1,0 +1,478 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<HTML
+><HEAD
+><TITLE
+>リリース 4.4.17</TITLE
+><META
+NAME="GENERATOR"
+CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
+REV="MADE"
+HREF="mailto:pgsql-docs@postgresql.org"><LINK
+REL="HOME"
+TITLE="Pgpool-II 4.7.2 文書"
+HREF="index.html"><LINK
+REL="UP"
+TITLE="リリースノート"
+HREF="release.html"><LINK
+REL="PREVIOUS"
+TITLE="リリース 4.5.0"
+HREF="release-4-5-0.html"><LINK
+REL="NEXT"
+TITLE="リリース 4.4.16"
+HREF="release-4-4-16.html"><LINK
+REL="STYLESHEET"
+TYPE="text/css"
+HREF="stylesheet.css"><META
+HTTP-EQUIV="Content-Type"
+CONTENT="text/html; charset=utf-8"><META
+NAME="creation"
+CONTENT="2026-06-04T00:46:58"></HEAD
+><BODY
+CLASS="SECT1"
+><DIV
+CLASS="NAVHEADER"
+><TABLE
+SUMMARY="Header navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TH
+COLSPAN="4"
+ALIGN="center"
+VALIGN="bottom"
+><A
+HREF="index.html"
+>Pgpool-II 4.7.2 文書</A
+></TH
+></TR
+><TR
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+TITLE="リリース 4.5.0"
+HREF="release-4-5-0.html"
+ACCESSKEY="P"
+>前のページ</A
+></TD
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>上に戻る</A
+></TD
+><TD
+WIDTH="60%"
+ALIGN="center"
+VALIGN="bottom"
+>付録 A. リリースノート</TD
+><TD
+WIDTH="20%"
+ALIGN="right"
+VALIGN="top"
+><A
+TITLE="リリース 4.4.16"
+HREF="release-4-4-16.html"
+ACCESSKEY="N"
+>次のページ</A
+></TD
+></TR
+></TABLE
+><HR
+ALIGN="LEFT"
+WIDTH="100%"></DIV
+><DIV
+CLASS="SECT1"
+><H1
+CLASS="SECT1"
+><A
+NAME="RELEASE-4-4-17"
+>A.25. リリース 4.4.17</A
+></H1
+><DIV
+CLASS="NOTE"
+><BLOCKQUOTE
+CLASS="NOTE"
+><P
+><B
+>リリース日: </B
+>2026-06-04</P
+></BLOCKQUOTE
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN14780"
+>A.25.1. 不具合修正</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     <TT
+CLASS="LITERAL"
+>pgproto</TT
+>で改行データを扱えるようにしました。(Tatsuo Ishii)
+    </P
+><P
+>     現在は<TT
+CLASS="LITERAL"
+>\n</TT
+>が改行として認識されます。
+     これは<TT
+CLASS="COMMAND"
+>COPY</TT
+>に必要な修正です。
+    </P
+></LI
+><LI
+><P
+>     watchdogのリーダーノードが初期値-2を報告した場合にローカルのprimary_node_idを維持するようにしました。(Tatsuo Ishii)
+    </P
+><P
+>     すべてのpgpoolノードを同時に再起動した際に、スタンバイノードが有効なprimary_node_idを初期値-2値で上書きし、未初期化状態のままになる問題を修正しました。
+     この修正により、リーダーが初期値-2を報告した場合はローカルのprimary_node_idを維持するようになりました。
+    </P
+><P
+>     この問題はEmond PapegaaijとClaude Codeによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/CAGXsc%2BZmBoLs3Mz%3DG-Bdm4JJG%2BfH1NpHfR3qVJVwW4eBKWwStQ%40mail.gmail.com"
+TARGET="_top"
+>Primary node detection race at clean startup</A
+>
+    </P
+></LI
+><LI
+><P
+>     アボート状態のトランザクションでの空クエリ処理を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     アボート状態のトランザクションで空クエリが誤ってエラーになる問題を修正しました。
+     空クエリはアボート状態のトランザクションでも許可されるべきですが、以前のコミットにより<CODE
+CLASS="FUNCTION"
+>check_transaction_state_and_abort()</CODE
+>が空クエリを拒否していました。
+     この修正により、<CODE
+CLASS="FUNCTION"
+>SimpleQuery()</CODE
+>で空クエリを検出し、チェックを通さないようにしました。
+    </P
+><P
+>     この問題はRonaldo Raivilによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/161"
+TARGET="_top"
+>pgpool ≥ 4.3.2 synthesizes 25P02 on driver health-check probes inside aborted savepoints, breaking ORMs that need to call ROLLBACK TO SAVEPOINT</A
+>
+    </P
+></LI
+><LI
+><P
+>     <TT
+CLASS="VARNAME"
+>ssl_dh_params_file</TT
+>の説明を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     パラメータが空の場合だけでなく、不正なパラメータが指定された場合も、組み込みのデフォルト値にフォールバックするようになっていました。
+    </P
+></LI
+><LI
+><P
+>     PCPのメインプロセスが再起動時に子プロセスのPIDを保持するように修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     フェイルオーバー/フェイルバック時にPCPのメインプロセスが再起動すると、子PCPワーカープロセスのPID一覧を失ってしまう問題を修正しました。
+
+     その結果、<TT
+CLASS="COMMAND"
+>pcp_promote_node</TT
+>などのコマンドが無限にハングする可能性がありました。
+     この修正により、PCPワーカープロセスのPIDを共有メモリに保持し、PCPのメインプロセス再起動後も利用できるようにしました。
+    </P
+><P
+>     この問題はTaiki Koshinoによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260425.223051.1207744844622514060.ishii%40postgresql.org"
+TARGET="_top"
+>Problem with pcp process</A
+>
+    </P
+></LI
+><LI
+><P
+>     バージョンの不一致があったため 4.4.16 用にコンフィギュアファイルを再作成しました。(Bo Peng)
+    </P
+></LI
+><LI
+><P
+>     <TT
+CLASS="COMMAND"
+>MERGE</TT
+>文使用時にクエリキャッシュを無効化するように修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     <TT
+CLASS="COMMAND"
+>MERGE</TT
+>は<SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> 15で導入され、<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.4では<SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> 15のパーサを取り込んでいました。
+     しかしクエリキャッシュサブモジュールに考慮漏れがあり、<TT
+CLASS="COMMAND"
+>MERGE</TT
+>文実行時にクエリキャッシュが無効化されていませんでした。
+    </P
+><P
+>     この問題はNadav Shatzによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260407.090802.1335576118037412011.ishii%40postgresql.org"
+TARGET="_top"
+>Re: Proposal: Recent mutated table tracking in memory</A
+>
+    </P
+></LI
+><LI
+><P
+>     SSLモジュールでのメモリリークを修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     不正なDHパラメータが指定された場合に、<CODE
+CLASS="FUNCTION"
+>load_dh_file()</CODE
+>でメモリリークが発生する問題を修正しました。
+     この関数は<CODE
+CLASS="FUNCTION"
+>PEM_read_DHparams()</CODE
+>が返したメモリを解放していませんでした。
+
+     また同じファイル内のコピーライト表示を修正し、元の<SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+>のコピーライトを保持するようにしました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260403.091842.102589579921239540.ishii%40postgresql.org"
+TARGET="_top"
+>Memory leak in SSL module</A
+>
+    </P
+></LI
+><LI
+><P
+>     <TT
+CLASS="COMMAND"
+>SET transaction_read_only = 0</TT
+>の誤ったルーティングを修正しました。(Bo Peng)
+    </P
+><P
+>     <TT
+CLASS="COMMAND"
+>SET transaction_read_only = 0</TT
+>がstandbyノードに誤って送られ、クエリエラーが発生する問題を修正しました。
+     また、不適切なbool型の<TT
+CLASS="VARNAME"
+>ret = POOL_BOTH</TT
+>を適切なenum型に修正しました。
+    </P
+><P
+>     この問題はliujinyang-highgoによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/155"
+TARGET="_top"
+>set command ‘set transaction_read_only = 0;‘ routed to standby node and execute failed.</A
+>
+    </P
+></LI
+><LI
+><P
+>     セッションローカルのリレーションのキャッシュの処理を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>pool_search_relcache()</CODE
+>において、セッションローカルのリレーションのキャッシュが誤って共有リレーションのキャッシュに登録される問題を修正しました。
+     一時テーブル情報が共有リレーションのキャッシュに登録されることで、後続クエリが古いキャッシュ情報を使用し、クエリが誤ったノードにルーティングされる可能性がありました。
+     この修正により、セッションローカルのキャッシュの一時テーブル情報は共有リレーションのキャッシュに登録しないようにしました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/154"
+TARGET="_top"
+>query temp table is routed to standby node.</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>pool_search_relcache()</CODE
+>のロック解放漏れを修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     共有リレーションのキャッシュ更新時に、排他ロックを再取得した後のロック状態が正しく更新されず、共有メモリのロックが解放されない可能性がありました。
+     また、分かりづらい変数名<TT
+CLASS="VARNAME"
+>locked</TT
+>を<TT
+CLASS="VARNAME"
+>locked_by_others</TT
+>に変更し、不要な<TT
+CLASS="VARNAME"
+>per_node_statement_log</TT
+>出力も修正しました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260317.182615.1046517700474336117.ishii%40postgresql.org"
+TARGET="_top"
+>Lock release leak in pool_search_relcache</A
+>
+    </P
+></LI
+><LI
+><P
+>     フォーク前に不要なリッスン中のソケットを閉じるようにしました。(Tatsuo Ishii)
+    </P
+><P
+>     フォークされた子プロセスが不要なpgpoolおよびPCPがリッスン中のソケットを継承してしまう問題を修正しました。
+     以前はpcpのメインプロセス、ヘルスチェックプロセス、ライフチェックプロセスなどが使用しないリッスン中のソケットを保持していました。
+     その結果、次回pgpool起動時にポートのバインドに失敗する可能性がありました。
+     この修正により、<CODE
+CLASS="FUNCTION"
+>close_listening_sockets()</CODE
+>を使用して、
+     フォーク後に不要なリッスン中のソケットを閉じるようにしました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260302.100028.1346768433787074248.ishii%40postgresql.org"
+TARGET="_top"
+>Close listening socokets before forking</A
+>
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN14866"
+>A.25.2. ドキュメント修正</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     <TT
+CLASS="VARNAME"
+>ignore_leading_white_space</TT
+>および<TT
+CLASS="VARNAME"
+>allow_sql_comments</TT
+>のドキュメントを修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     デフォルト値の説明が不足していました。
+    </P
+></LI
+></UL
+></DIV
+></DIV
+><DIV
+CLASS="NAVFOOTER"
+><HR
+ALIGN="LEFT"
+WIDTH="100%"><TABLE
+SUMMARY="Footer navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release-4-5-0.html"
+ACCESSKEY="P"
+>前のページ</A
+></TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="index.html"
+ACCESSKEY="H"
+>ホーム</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+><A
+HREF="release-4-4-16.html"
+ACCESSKEY="N"
+>次のページ</A
+></TD
+></TR
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+>リリース 4.5.0</TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>上に戻る</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+>リリース 4.4.16</TD
+></TR
+></TABLE
+></DIV
+></BODY
+></HTML
+>
