@@ -4,7 +4,6 @@
 %define PG_NUM %(expr `echo %PG_VER | tail -c 3` + 0)
 %define PG_PRO %(echo %PG_VER | grep -q "pro" && echo 1 || echo 0)
 %define PG_PREFIX  %([ %PG_PRO -eq 1 ] && echo "/opt/pgpro/1c-%PG_NUM" || echo "%_usr")
-%define ALT_ID %(expr `grep VERSION_ID /etc/os-release | cut -d= -f2 | cut -d. -f1` + 0)
 
 %if %PG_NUM > 17
 ExcludeArch: %ix86
@@ -18,7 +17,7 @@ ExcludeArch: %ix86
 Packager:       antioff <nobody@altlinux.org>
 Name: %PG_VER-%PROG_NAME
 Version: 4.7.2
-Release: alt1
+Release: alt2
 Summary: Pgpool is a connection pooling/replication server for PostgreSQL
 License: BSD
 Group: Databases
@@ -41,9 +40,9 @@ BuildRequires: flex
 BuildRequires: libpam-devel
 BuildRequires: libmemcached-devel
 BuildRequires: libssl-devel
-BuildRequires: %([ %ALT_ID -lt 11 ] && echo "libecpg6-devel" || echo "libecpg6-%PG_NUM-devel")
+BuildRequires: libecpg6-%PG_NUM-devel
 BuildRequires: %([ %PG_PRO -eq 1 ] && echo "%PG_VER-devel" || echo "%PG_VER-server-devel")
-BuildRequires: %([ %ALT_ID -lt 11 ] && echo "libpq-devel" || echo "libpq5-%PG_NUM-devel")
+BuildRequires: libpq5-%PG_NUM-devel
 
 Provides: pgpool2 = %EVR
 Conflicts: pgpool2 < %EVR
@@ -152,6 +151,10 @@ fi
 %attr(1775,root,postgres) %dir %_logdir/%SNAME
 
 %changelog
+* Fri Dec 18 2026 Anton Zamilov <noname@altlinux.org> 4.7.2-alt2
+- p11 only: drop p10 (ALT_ID) conditionals
+- tmpfiles: /run instead of /var/run
+
 * Tue Jun 16 2026 Anton Zamilov <noname@altlinux.org> 4.7.2-alt1
 - new version
 

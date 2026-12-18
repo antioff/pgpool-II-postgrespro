@@ -1,2 +1,2 @@
-d /var/run/pgpool 0775 root postgres -
+d /run/pgpool 0775 root postgres -
 

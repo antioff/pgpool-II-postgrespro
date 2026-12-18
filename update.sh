@@ -23,4 +23,5 @@ git commit -m "Update version PGPOOL $PGPOOL_VER"
 
 gear-create-tag -f -n "postgrespro-1c-18-$PGPOOL_VER" -s pgver=postgrespro-1c-18
 gear-create-tag -f -n "postgresql17-$PGPOOL_VER" -s pgver=postgresql17
+gear-create-tag -f -n "postgresql18-$PGPOOL_VER" -s pgver=postgresql18
 
