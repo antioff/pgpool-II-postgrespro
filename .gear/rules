@@ -1,4 +1,4 @@
-# pgver: postgrespro-1c-18 (варианты в .gear/variants)
+# pgver: postgresql17-1C, postgresql18-1C, postgrespro-1c-18 (варианты в .gear/variants)
 specsubst: pgver
 copy?: *.conf
 copy?: *.init

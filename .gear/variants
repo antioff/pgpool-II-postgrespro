@@ -1,5 +1,8 @@
 # Варианты сборки (build-gear.sh собирает каждый; тег ИМЯ-<Version>-<Release>)
-# Только Postgres Pro: для postgresql16/17/18 в p11 есть официальные
-# postgresqlNN-pgpool-II (решение 18.12.2026, как с wal-g).
+# Только сборки для 1С: для обычных postgresql14..18 в p11 есть официальные
+# postgresqlNN-pgpool-II (решение 18.12.2026, как с wal-g), а для
+# postgresqlNN-1C и Postgres Pro 1C их нет.
 # имя              specsubst                 apt.conf (~/apt/apt.conf.<имя>.x86_64)
+postgresql17-1C    pgver=postgresql17-1C
+postgresql18-1C    pgver=postgresql18-1C
 postgrespro-1c-18  pgver=postgrespro-1c-18   p11-pgpro

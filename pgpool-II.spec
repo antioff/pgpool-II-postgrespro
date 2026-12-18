@@ -1,7 +1,9 @@
 %define PG_VER @pgver@
 %define PROG_NAME pgpool-II
 %define SNAME pgpool
-%define PG_NUM %(expr `echo %PG_VER | tail -c 3` + 0)
+%define PG_NUM %(echo %PG_VER | sed 's/^postgres\(ql\|pro-1c-\)\([0-9]*\).*/\2/')
+# 1C edition from p11 (postgresqlNN-1C): its libpq/ecpg packages are libpq5-NN-1C-devel
+%define PG_1C %(echo %PG_VER | grep -q -- "-1C$" && echo "-1C" || :)
 %define PG_PRO %(echo %PG_VER | grep -q "pro" && echo 1 || echo 0)
 %define PG_PREFIX  %([ %PG_PRO -eq 1 ] && echo "/opt/pgpro/1c-%PG_NUM" || echo "%_usr")
 
@@ -37,7 +39,7 @@ BuildRequires: libssl-devel
 %if %PG_PRO
 BuildRequires: %PG_VER-devel
 %else
-BuildRequires: %PG_VER-server-devel libpq5-%PG_NUM-devel libecpg6-%PG_NUM-devel
+BuildRequires: %PG_VER-server-devel libpq5-%PG_NUM%PG_1C-devel libecpg6-%PG_NUM%PG_1C-devel
 %endif
 
 Provides: pgpool2 = %EVR
