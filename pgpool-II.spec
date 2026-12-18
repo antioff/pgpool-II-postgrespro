@@ -68,11 +68,15 @@ export CC=%__cc
 export CXX=%__cxx
 
 %autoreconf
+%if %PG_PRO
+# Postgres Pro keeps libpq in %PG_PREFIX/lib (not in ld.so path): link with rpath to it
+export LDFLAGS="$LDFLAGS -Wl,-rpath,%PG_PREFIX/lib"
+%endif
 %configure \
     --disable-static \
     --with-pam \
     --with-openssl \
-    --disable-rpath \
+    $([ %PG_PRO -eq 1 ] || echo --disable-rpath) \
     --with-memcached=%_includedir/libmemcached \
     --with-pgsql=%PG_PREFIX \
     --with-pgsql-includedir=`%PG_PREFIX/bin/pg_config --includedir` \
