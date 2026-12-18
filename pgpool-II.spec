@@ -6,6 +6,8 @@
 %define PG_1C %(echo %PG_VER | grep -q -- "-1C$" && echo "-1C" || :)
 %define PG_PRO %(echo %PG_VER | grep -q "pro" && echo 1 || echo 0)
 %define PG_PREFIX  %([ %PG_PRO -eq 1 ] && echo "/opt/pgpro/1c-%PG_NUM" || echo "%_usr")
+%define PG_LIB     %([ %PG_PRO -eq 1 ] && echo "%PG_PREFIX/lib" || echo "%_libdir/pgsql")
+%define PG_DATADIR %([ %PG_PRO -eq 1 ] && echo "%PG_PREFIX/share" || echo "%_datadir/pgsql")
 
 %if %PG_NUM > 17
 ExcludeArch: %ix86
@@ -96,7 +98,7 @@ export LDFLAGS="$LDFLAGS -Wl,-rpath,%PG_PREFIX/lib"
 %make PG_CONFIG=%PG_PREFIX/bin/pg_config DESTDIR=%buildroot install -C src/sql/pgpool-regclass
 %make PG_CONFIG=%PG_PREFIX/bin/pg_config DESTDIR=%buildroot install -C src/sql/pgpool_adm
 
-mkdir -p %buildroot{{%_logdir,%_datadir}/%SNAME,%_unitdir,%_initdir,%_tmpfilesdir,%_man1dir,%_man8dir}
+mkdir -p %buildroot{%_logdir/%SNAME,%_unitdir,%_initdir,%_tmpfilesdir,%_man1dir,%_man8dir}
 
 install -p -m644 %SOURCE1 %buildroot%_unitdir/%SNAME.service
 install -p -m644 %SOURCE2 %buildroot%_tmpfilesdir/%SNAME.conf
@@ -136,20 +138,20 @@ fi
 %config(noreplace) %attr(640,root,postgres) %_sysconfdir/%SNAME/*
 %config(noreplace) %_sysconfdir/sysconfig/%SNAME
 
-%_initdir/*
-
-%_unitdir/*
-%_tmpfilesdir/*
+%_initdir/%SNAME
+%_unitdir/%SNAME.service
+%_tmpfilesdir/%SNAME.conf
 
 %_bindir/*
-%_datadir/*
-%_libdir/*
-
-%if %PG_PRO
-/opt/*
+%_libdir/libpgpoolpcp.so*
+%_datadir/%PROG_NAME
+%_man1dir/*
+%_man8dir/*
+%PG_LIB/pgpool*
+%PG_DATADIR/extension/pgpool*
+%if !%PG_PRO
+%_libdir/pgsql/bitcode/pgpool*
 %endif
-
-%_var/*
 
 %attr(1775,root,postgres) %dir %_logdir/%SNAME
 
@@ -158,6 +160,7 @@ fi
 - p11 only: drop p10 (ALT_ID) conditionals
 - build for postgresqlNN-1C and postgrespro-1c-18 (PG_NUM, PG_1C from pgver)
 - tmpfiles: /run instead of /var/run
+- own only pgpool files (not /usr/share/man, /var/log, /opt/pgpro, ...)
 - use prebuilt docs from tarball (openjade fails on p11), drop doc BuildRequires
 
 * Tue Jun 16 2026 Anton Zamilov <noname@altlinux.org> 4.7.2-alt1
