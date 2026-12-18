@@ -85,7 +85,8 @@ export CXX=%__cxx
 %make_build PG_CONFIG=%PG_PREFIX/bin/pg_config -C src/sql/pgpool-recovery
 %make_build PG_CONFIG=%PG_PREFIX/bin/pg_config -C src/sql/pgpool-regclass
 %make_build PG_CONFIG=%PG_PREFIX/bin/pg_config -C src/sql/pgpool_adm
-%make_build -C doc all
+# docs: parallel openjade runs race on pgpool.xml/HTML.index
+%make -C doc all
 
 %install
 %make DESTDIR=%buildroot install
