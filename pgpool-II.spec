@@ -152,6 +152,7 @@ fi
 %changelog
 * Fri Dec 18 2026 Anton Zamilov <noname@altlinux.org> 4.7.2-alt2
 - p11 only: drop p10 (ALT_ID) conditionals
+- build for postgresqlNN-1C and postgrespro-1c-18 (PG_NUM, PG_1C from pgver)
 - tmpfiles: /run instead of /var/run
 - use prebuilt docs from tarball (openjade fails on p11), drop doc BuildRequires
 
