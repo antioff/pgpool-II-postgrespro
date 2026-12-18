@@ -30,23 +30,19 @@ Source3: pgpool.init
 Source4: pgpool.sysconfig
 Patch0:  %PROG_NAME-%version-%release.patch
 
-BuildRequires: OpenSP
-BuildRequires: docbook-style-dsssl
-BuildRequires: docbook-style-dsssl-utils
-BuildRequires: docbook-style-xsl
-BuildRequires: perl-parent
-BuildRequires: xsltproc
 BuildRequires: flex
 BuildRequires: libpam-devel
 BuildRequires: libmemcached-devel
 BuildRequires: libssl-devel
-BuildRequires: libecpg6-%PG_NUM-devel
-BuildRequires: %([ %PG_PRO -eq 1 ] && echo "%PG_VER-devel" || echo "%PG_VER-server-devel")
-BuildRequires: libpq5-%PG_NUM-devel
+%if %PG_PRO
+BuildRequires: %PG_VER-devel
+%else
+BuildRequires: %PG_VER-server-devel libpq5-%PG_NUM-devel libecpg6-%PG_NUM-devel
+%endif
 
 Provides: pgpool2 = %EVR
 Conflicts: pgpool2 < %EVR
-Requires:  %([ %PG_PRO -eq 1 ] && echo "%PG_VER" || echo "%PG_VER-server")
+Requires:  %PG_VER-server
 
 %description
 pgpool-II is a inherited project of pgpool (to classify from
@@ -85,8 +81,8 @@ export CXX=%__cxx
 %make_build PG_CONFIG=%PG_PREFIX/bin/pg_config -C src/sql/pgpool-recovery
 %make_build PG_CONFIG=%PG_PREFIX/bin/pg_config -C src/sql/pgpool-regclass
 %make_build PG_CONFIG=%PG_PREFIX/bin/pg_config -C src/sql/pgpool_adm
-# docs: parallel openjade runs race on pgpool.xml/HTML.index
-%make -C doc all
+# html and man pages are shipped prebuilt in the tarball (doc/src/sgml/{html,man1,man8});
+# rebuilding them fails on p11 openjade (NAMELEN 44 limit)
 
 %install
 %make DESTDIR=%buildroot install
@@ -155,6 +151,7 @@ fi
 * Fri Dec 18 2026 Anton Zamilov <noname@altlinux.org> 4.7.2-alt2
 - p11 only: drop p10 (ALT_ID) conditionals
 - tmpfiles: /run instead of /var/run
+- use prebuilt docs from tarball (openjade fails on p11), drop doc BuildRequires
 
 * Tue Jun 16 2026 Anton Zamilov <noname@altlinux.org> 4.7.2-alt1
 - new version
