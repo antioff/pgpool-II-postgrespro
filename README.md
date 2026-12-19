@@ -32,22 +32,22 @@ openjade в p11 падает (предел NAMELEN 44).
 ## Сборка и выкладка
 
 ```bash
-~/claude-desktop/git/RPM/build-gear.sh pgpool-II-postgrespro
+~/aflinux/git/RPM/build-gear.sh pgpool-II-postgrespro
 ```
 
 Для каждого варианта `build-gear.sh` ставит на HEAD тег
 `<вариант>-<Version>-<Release>` (`gear-create-tag -s pgver=...`), собирает
 его в hasher `~/hasher_p11` (Postgres Pro: с `~/apt/apt.conf.p11-pgpro.x86_64`,
 p11 + repo.postgrespro.ru/1c/1c-18) и кладёт rpm в
-`~/claude-desktop/repo/x86_64/RPMS.aflinux`, src.rpm в
-`~/claude-desktop/repo/srpm`. Если тег уже стоит на другом коммите,
+`~/aflinux/repo/x86_64/RPMS.aflinux`, src.rpm в
+`~/aflinux/repo/srpm`. Если тег уже стоит на другом коммите,
 поднимите `Release`. Только один вариант:
-`VARIANTS="postgresql18-1C" ~/claude-desktop/git/RPM/build-gear.sh pgpool-II-postgrespro`.
+`VARIANTS="postgresql18-1C" ~/aflinux/git/RPM/build-gear.sh pgpool-II-postgrespro`.
 
 Вручную:
 
 ```bash
-cd ~/claude-desktop/git/RPM/pgpool-II-postgrespro
+cd ~/aflinux/git/RPM/pgpool-II-postgrespro
 gear-create-tag -n postgrespro-1c-18-4.7.2-alt2 -s pgver=postgrespro-1c-18
 gear -t postgrespro-1c-18-4.7.2-alt2 --hasher -- hsh --apt-config=$HOME/apt/apt.conf.p11-pgpro.x86_64 --no-sisyphus-check ~/hasher_p11
 ```
@@ -60,7 +60,7 @@ gear -t postgrespro-1c-18-4.7.2-alt2 --hasher -- hsh --apt-config=$HOME/apt/apt.
 ### Скриптом
 
 ```bash
-cd ~/claude-desktop/git/RPM/pgpool-II-postgrespro
+cd ~/aflinux/git/RPM/pgpool-II-postgrespro
 ./update-sources.sh            # самая новая версия (теги V4_x_y в git.postgresql.org/git/pgpool2.git)
 ./update-sources.sh -v 4.7.4   # конкретная версия
 ./update-sources.sh -c         # то же + gear-commit, сборка и выкладка

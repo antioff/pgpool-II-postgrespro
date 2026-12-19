@@ -10,7 +10,7 @@
 #     upstream и сохраняет теги (gear-store-tags);
 #  3) ставит в spec Version, Release: alt1 и запись в changelog;
 #  4) с ключом -c: gear-commit и сборка всех вариантов из .gear/variants с
-#     выкладкой (~/claude-desktop/git/RPM/build-gear.sh pgpool-II-postgrespro).
+#     выкладкой (~/aflinux/git/RPM/build-gear.sh pgpool-II-postgrespro).
 #
 # pgpool.net иногда отдаёт архив со скоростью ~0 (обрыв на 12 КБ); тогда
 # берётся тот же архив из Debian (pgpool2_<версия>.orig.tar.gz, совпадает
