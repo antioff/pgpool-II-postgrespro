@@ -46,7 +46,7 @@ fi
 
 T="$(mktemp -d "${TMPDIR:-/tmp}/$NAME-src.XXXXXX")"
 trap 'rm -rf "$T"' EXIT
-curl -fsSL -o "$T/$NAME-$VER.tar.gz" "https://www.pgpool.net/source/$NAME-$VER.tar.gz"
+curl -fsSL --retry 5 --retry-all-errors --connect-timeout 30 --speed-limit 1000 --speed-time 60 -o "$T/$NAME-$VER.tar.gz" "https://www.pgpool.net/source/$NAME-$VER.tar.gz"
 
 # ветка upstream: содержимое архива
 git switch -q upstream
