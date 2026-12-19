@@ -9,7 +9,7 @@ CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
 REV="MADE"
 HREF="mailto:pgsql-docs@postgresql.org"><LINK
 REL="HOME"
-TITLE="Pgpool-II 4.7.2 文書"
+TITLE="Pgpool-II 4.7.4 文書"
 HREF="index.html"><LINK
 REL="UP"
 TITLE="はじめに"
@@ -26,7 +26,7 @@ HREF="stylesheet.css"><META
 HTTP-EQUIV="Content-Type"
 CONTENT="text/html; charset=utf-8"><META
 NAME="creation"
-CONTENT="2026-06-04T00:46:58"></HEAD
+CONTENT="2026-12-09T01:48:41"></HEAD
 ><BODY
 CLASS="SECT1"
 ><DIV
@@ -44,7 +44,7 @@ ALIGN="center"
 VALIGN="bottom"
 ><A
 HREF="index.html"
->Pgpool-II 4.7.2 文書</A
+>Pgpool-II 4.7.4 文書</A
 ></TH
 ></TR
 ><TR
@@ -543,8 +543,8 @@ CLASS="LITERAL"
 CLASS="PRODUCTNAME"
 >Pgpool-II</SPAN
 >はその値のひとつだけをクライアントに返さなければならないことです。
-       この場合は、プライマリサーバの値が選択されます。
-       ですから、<CODE
+       この場合は、メインサーバ(ダウンしていない一番ノード番号が小さいノード)の値が選択されます。
+       ですから、もしノード0がプライマリでかつダウンしていなければ<CODE
 CLASS="FUNCTION"
 >PQParameterStatus</CODE
 >は<TT
@@ -563,17 +563,18 @@ CLASS="LITERAL"
 >が返ります。
      </P
 ><P
->       その値が<TT
-CLASS="LITERAL"
->in_hot_standby</TT
->以外で異なる時には、<SPAN
+>       ParameterStatus値がサーバ間で異なるとき、<SPAN
 CLASS="PRODUCTNAME"
 >Pgpool-II</SPAN
 >はログメッセージを出力することに注意してください。
+       ただし、ParameterStatusが<TT
+CLASS="LITERAL"
+>in_hot_standby</TT
+>のときはログは出力されません。
        これは、<TT
 CLASS="LITERAL"
 >in_hot_standby</TT
->の値は常に異なるからです。
+>の値はサーバ間で常に異なり、もしログを出力してしまうとログファイルが溢れるからです。
      </P
 ></DD
 ><DT
@@ -639,6 +640,56 @@ CLASS="FUNCTION"
 >set_config</CODE
 >だけでなく、そのセッションで負荷分散機能を使わないようにする必要があります)。
        性能は犠牲になりますが、問題は回避できます。
+     </P
+></DD
+><DT
+>target_session_attrs</DT
+><DD
+><P
+>      libpqの接続パラメータ<TT
+CLASS="LITERAL"
+>target_session_attrs</TT
+>を<TT
+CLASS="LITERAL"
+>any</TT
+>以外に設定して<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>に接続しないでください。
+      <TT
+CLASS="LITERAL"
+>target_session_attrs</TT
+>は、接続したい<SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+>の種別を指定して接続するホストを選択できるlibpqの機能です。
+      たとえば<TT
+CLASS="LITERAL"
+>target_session_attrs</TT
+> = primaryがlibpqで接続パラメータに指定されていると、libpqは接続時に<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>が返却するParameterStatusのin_hot_standbyの値がoffであるかどうかをチェックします。
+      <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>は常にメインサーバ(ダウンしていない一番ノード番号が小さいノード)の値を返します。
+      たまたまノード0がメインノードでスタンバイであったとすると、libpq側にはin_hot_standby = onが返却され、期待していたin_hot_standby = offが返らないため、libpq側ではエラーになるでしょう。
+     </P
+><P
+>      ノード0がメインノードかつスタンバイで、<TT
+CLASS="LITERAL"
+>target_session_attrs</TT
+> = read-onlyならどうなるでしょう？
+      この場合、libpqは正常に<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>に接続できます。
+      しかし、更新クエリを投げても<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>がそのクエリをプライマリに振り分けてくれるため、エラーになりません。
+      これはlibpqを使用するアプリケーションにとって、予期しない動作になるかもしれません。
      </P
 ></DD
 ></DL

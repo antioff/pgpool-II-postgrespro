@@ -1,0 +1,781 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<HTML
+><HEAD
+><TITLE
+>リリース 4.7.4</TITLE
+><META
+NAME="GENERATOR"
+CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
+REV="MADE"
+HREF="mailto:pgsql-docs@postgresql.org"><LINK
+REL="HOME"
+TITLE="Pgpool-II 4.7.4 文書"
+HREF="index.html"><LINK
+REL="UP"
+TITLE="リリースノート"
+HREF="release.html"><LINK
+REL="PREVIOUS"
+TITLE="リリースノート"
+HREF="release.html"><LINK
+REL="NEXT"
+TITLE="リリース 4.7.3"
+HREF="release-4-7-3.html"><LINK
+REL="STYLESHEET"
+TYPE="text/css"
+HREF="stylesheet.css"><META
+HTTP-EQUIV="Content-Type"
+CONTENT="text/html; charset=utf-8"><META
+NAME="creation"
+CONTENT="2026-12-09T01:48:41"></HEAD
+><BODY
+CLASS="SECT1"
+><DIV
+CLASS="NAVHEADER"
+><TABLE
+SUMMARY="Header navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TH
+COLSPAN="4"
+ALIGN="center"
+VALIGN="bottom"
+><A
+HREF="index.html"
+>Pgpool-II 4.7.4 文書</A
+></TH
+></TR
+><TR
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+TITLE="リリースノート"
+HREF="release.html"
+ACCESSKEY="P"
+>前のページ</A
+></TD
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>上に戻る</A
+></TD
+><TD
+WIDTH="60%"
+ALIGN="center"
+VALIGN="bottom"
+>付録 A. リリースノート</TD
+><TD
+WIDTH="20%"
+ALIGN="right"
+VALIGN="top"
+><A
+TITLE="リリース 4.7.3"
+HREF="release-4-7-3.html"
+ACCESSKEY="N"
+>次のページ</A
+></TD
+></TR
+></TABLE
+><HR
+ALIGN="LEFT"
+WIDTH="100%"></DIV
+><DIV
+CLASS="SECT1"
+><H1
+CLASS="SECT1"
+><A
+NAME="RELEASE-4-7-4"
+>A.1. リリース 4.7.4</A
+></H1
+><DIV
+CLASS="NOTE"
+><BLOCKQUOTE
+CLASS="NOTE"
+><P
+><B
+>リリース日: </B
+>2026-12-10</P
+></BLOCKQUOTE
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12370"
+>A.1.1. 不具合修正</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     <TT
+CLASS="COMMAND"
+>PGPOOL SET</TT
+>で真偽値パラメータに不正な値を設定できてしまう不具合を修正しました。(Rojalin Swain)
+    </P
+><P
+>     不正な値を指定すると暗黙的に<TT
+CLASS="LITERAL"
+>on</TT
+>に設定されていましたが、不正な値を拒否し、現在の設定を維持するようにしました。<TT
+CLASS="FILENAME"
+>pgpool.conf</TT
+>にも同じ検査を適用し、不正な値を起動時には<TT
+CLASS="LITERAL"
+>FATAL</TT
+>、リロード時には<TT
+CLASS="LITERAL"
+>WARNING</TT
+>として報告するようにしました。
+    </P
+><P
+>     この問題はAjit Tripathiによって報告され、パッチはRojalin Swainによって提供されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/189"
+TARGET="_top"
+>PGPOOL SET accepts invalid values for boolean parameters and silently sets them to on #189</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>reset_removed_parameters()</CODE
+>の重複した宣言を削除しました。(Taiki Koshino)
+    </P
+><P
+>     この関数は、<TT
+CLASS="FILENAME"
+>pool_config_variables.c</TT
+>がインクルードする<TT
+CLASS="FILENAME"
+>pool_config_variables.h</TT
+>で既に宣言されていました。
+    </P
+></LI
+><LI
+><P
+>     長すぎるUnixドメインソケットのパスをスキップした場合のヒープオーバーフローを修正しました。(Jakub Jirutka)
+    </P
+><P
+>     <A
+HREF="runtime-config-connection.html#GUC-UNIX-SOCKET-DIRECTORIES"
+>unix_socket_directories</A
+>と<A
+HREF="runtime-config-connection.html#GUC-PCP-SOCKET-DIR"
+>pcp_socket_dir</A
+>からソケットアドレスのリストを作成する際、長すぎるパスの後に有効なパスがあると、ヒープバッファオーバーフローや未初期化の要素が発生していました。最初の空き要素にアドレスを書き込むようにしました。
+    </P
+><P
+>     パッチはJakub Jirutkaによって提供されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20261128.182312.305787946098028286.ishii%40postgresql.org"
+TARGET="_top"
+>Heap overflow when a Unix-domain socket path is skipped as too long</A
+>
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/pull/185"
+TARGET="_top"
+>Fix heap overflow when a Unix-domain socket path is skipped as too long. #185</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>parse_before_bind()</CODE
+>でクラッシュする可能性がある不具合を修正しました。(Nathan J Mehl (n-oden))
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>pool_query_context_shallow_copy()</CODE
+>は<TT
+CLASS="VARNAME"
+>original_query</TT
+>と<TT
+CLASS="VARNAME"
+>parse_tree</TT
+>のポインタのみをコピーしていたため、解放済みのメモリを参照してセグメンテーション違反が発生する可能性がありました。これらの内容もコピーするようにしました。
+    </P
+><P
+>     パッチはNathan J Mehl (n-oden)によって提供されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/179"
+TARGET="_top"
+>Use-after-free of the parse tree after parse_before_bind() (SIGSEGV in Bind/Execute) #179</A
+>
+    </P
+></LI
+><LI
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> 19で<TT
+CLASS="LITERAL"
+>pgpool_regclass</TT
+>のコンパイルが失敗する不具合を修正しました。(Bo Peng)
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> 19では、<CODE
+CLASS="FUNCTION"
+>get_database_name()</CODE
+>の宣言が<TT
+CLASS="FILENAME"
+>commands/dbcommands.h</TT
+>から<TT
+CLASS="FILENAME"
+>utils/lsyscache.h</TT
+>に移動しました。
+    </P
+><P
+>     <TT
+CLASS="FILENAME"
+>pgpool-regclass.c</TT
+>で<TT
+CLASS="FILENAME"
+>utils/lsyscache.h</TT
+>をインクルードするようにしました。
+    </P
+></LI
+><LI
+><P
+>     <TT
+CLASS="LITERAL"
+>Describe</TT
+>と<TT
+CLASS="LITERAL"
+>Close</TT
+>のメッセージ本体の長さと名前のNUL終端を検査するようにしました。(Emond Papegaaij)
+    </P
+><P
+>     拡張問い合わせプロトコルの<TT
+CLASS="LITERAL"
+>Describe</TT
+>(<TT
+CLASS="LITERAL"
+>D</TT
+>)と<TT
+CLASS="LITERAL"
+>Close</TT
+>(<TT
+CLASS="LITERAL"
+>C</TT
+>)の処理では、最小の長さやNUL終端を確認せずにメッセージ本体を受け取っていたため、ヒープの範囲外を読み取る可能性がありました。
+    </P
+><P
+>     各処理の先頭で、最小の長さとNUL文字の有無を検査するようにしました。
+    </P
+><P
+>     パッチはEmond Papegaaijによって提供されました。
+    </P
+></LI
+><LI
+><P
+>     <TT
+CLASS="LITERAL"
+>Execute</TT
+>のメッセージ本体の長さとポータル名のNUL終端を検査するようにしました。(Emond Papegaaij)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>Execute()</CODE
+>は<CODE
+CLASS="FUNCTION"
+>ProcessFrontendResponse()</CODE
+>から受け取ったメッセージ本体を再検査していなかったため、短いメッセージによってヒープの範囲外を読み取る可能性がありました。
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>Execute()</CODE
+>の先頭で、<TT
+CLASS="VARNAME"
+>len</TT
+>が5未満の場合は拒否し、末尾の<TT
+CLASS="LITERAL"
+>int32</TT
+>より前にポータル名を終端する<TT
+CLASS="LITERAL"
+>NUL</TT
+>があることを確認するようにしました。
+    </P
+><P
+>     パッチはEmond Papegaaijによって提供されました。
+    </P
+></LI
+><LI
+><P
+>     <TT
+CLASS="COMMAND"
+>pgproto</TT
+>のエラーメッセージの誤りを修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     エラーメッセージのコピー&#38;ペーストによる誤りを修正しました。
+    </P
+></LI
+><LI
+><P
+>     プロトコルバージョンのネゴシエーションメッセージの処理を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>ProcessNegotiateProtocol()</CODE
+>はバックエンドへの初回接続時に<TT
+CLASS="LITERAL"
+>NegotiateProtocolVersion</TT
+>メッセージをスタートアップパケットに保存しますが、未対応のオプションに関する部分を保存していませんでした。このため、フロントエンドがこの部分を確認すると、接続を再利用できませんでした。
+    </P
+><P
+>     この問題は、<SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> 19ベータ版での「greasing」によって発見されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/DDZ539Z6JWSB.1BF62QDLBANQA%40jeltef.nl"
+TARGET="_top"
+>Re: libpq: Bump protocol version to version 3.2 at least until the first/second beta</A
+>
+    </P
+></LI
+><LI
+><P
+>     バッファオーバーランが発生する可能性がある不具合を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     キャンセルキーの長さが負の場合、認証処理でバッファオーバーランが発生する可能性がありました。
+    </P
+><P
+>     この問題はCoverityによって検出されました。
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>terminate_all_childrens()</CODE
+>が<CODE
+CLASS="FUNCTION"
+>waitpid()</CODE
+>でブロックしないようにしました。(Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>terminate_all_childrens()</CODE
+>は<TT
+CLASS="LITERAL"
+>WNOHANG</TT
+>を指定せずに<CODE
+CLASS="FUNCTION"
+>waitpid()</CODE
+>で子プロセスの終了を待っていたため、ハングする可能性がありました。<TT
+CLASS="LITERAL"
+>WNOHANG</TT
+>を指定してこれを防ぐようにしました。
+    </P
+></LI
+><LI
+><P
+>     存在しないプリペアド文に対する<TT
+CLASS="LITERAL"
+>Describe</TT
+>で<TT
+CLASS="LITERAL"
+>FATAL</TT
+>エラーが発生する不具合を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     以前は<CODE
+CLASS="FUNCTION"
+>Describe()</CODE
+>に存在しないプリペアド文を指定すると、<TT
+CLASS="LITERAL"
+>FATAL</TT
+>エラーが発生して接続が切断されていました。<SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+>は<TT
+CLASS="LITERAL"
+>ERROR</TT
+>を返してセッションを継続できるため、互換性がありませんでした。
+    </P
+><P
+>     ダミーのクエリコンテキストを作成し、<TT
+CLASS="LITERAL"
+>Describe</TT
+>メッセージをプライマリノードに送信して、<SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+>からエラー応答を返すようにしました。
+    </P
+><P
+>     この問題はapkipaによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/169"
+TARGET="_top"
+>Pgpool closes a frontend connection after a Describe of a nonexistent named prepared statement #169</A
+>
+    </P
+></LI
+><LI
+><P
+>     watchdogの同期によってプライマリが変更されると、稼働中の子プロセスでセグメンテーション違反が発生する不具合を修正しました。(Emond Papegaaij)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>sync_backend_from_watchdog()</CODE
+>はリーダーのwatchdogノードで行われたフェイルオーバを反映しますが、<CODE
+CLASS="FUNCTION"
+>failover()</CODE
+>と異なり<TT
+CLASS="VARNAME"
+>Req_info-&#62;switching</TT
+>を設定していませんでした。このため、問い合わせを処理中の子プロセスが新しいプライマリを参照し、<TT
+CLASS="LITERAL"
+>NULL</TT
+>の接続スロットを参照する可能性がありました。
+    </P
+><P
+>     同期中は<TT
+CLASS="VARNAME"
+>Req_info-&#62;switching</TT
+>を設定し、子プロセスが同期の完了または終了指示を待つようにしました。また、同期終了時に未処理の要求がある場合はフェイルオーバの割り込みを発生させるようにしました。
+    </P
+><P
+>     パッチはEmond Papegaaijによって提供されました。
+    </P
+></LI
+><LI
+><P
+>     拡張問い合わせプロトコルの<TT
+CLASS="COMMAND"
+>DISCARD ALL</TT
+>と、<TT
+CLASS="COMMAND"
+>DISCARD PLANS</TT
+>後のプリペアド文の再利用に関する不具合を修正しました。(Taiki Koshino)
+    </P
+><P
+>     <TT
+CLASS="COMMAND"
+>DISCARD ALL</TT
+>の後始末を遅らせ、「no query context」エラーと接続の切断を防ぐようにしました。また、<TT
+CLASS="COMMAND"
+>DISCARD PLANS</TT
+>後もプリペアド文の記録を保持し、後続の<TT
+CLASS="LITERAL"
+>Bind</TT
+>メッセージで再利用できるようにしました。
+    </P
+><P
+>     この問題はapkipaによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/175"
+TARGET="_top"
+>Pgpool closes the frontend for extended-protocol DISCARD ALL #175</A
+>
+    </P
+></LI
+><LI
+><P
+>     存在しないプリペアド文を参照する<TT
+CLASS="LITERAL"
+>Bind</TT
+>の<TT
+CLASS="LITERAL"
+>SQLSTATE</TT
+>を修正しました。(Taiki Koshino)
+    </P
+><P
+>     存在しないプリペアド文を<TT
+CLASS="LITERAL"
+>Bind</TT
+>が参照した場合、<TT
+CLASS="LITERAL"
+>XX000</TT
+>ではなく<TT
+CLASS="LITERAL"
+>26000</TT
+>(<TT
+CLASS="LITERAL"
+>invalid_sql_statement_name</TT
+>)を返し、<SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+>と一致させるようにしました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/180"
+TARGET="_top"
+>Bind returns XX000 instead of 26000 for a nonexistent prepared statement #180</A
+>
+    </P
+></LI
+><LI
+><P
+>     lifecheckのバッファオーバーランを修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     watchdogのlifecheckで状態名のバッファサイズを揃え、バッファオーバーランを防ぐようにしました。また、<CODE
+CLASS="FUNCTION"
+>strcpy()</CODE
+>を<CODE
+CLASS="FUNCTION"
+>strlcpy()</CODE
+>に置き換え、<TT
+CLASS="VARNAME"
+>WDNodeInfo.nodeName</TT
+>のサイズを修正しました。
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>pool_read2()</CODE
+>で負の読み取り長を拒否するようにしました。(Tatsuo Ishii)
+    </P
+><P
+>     不正なバックエンドメッセージによって読み取り長が負になると、同じ接続の以前の応答に含まれていたデータがフロントエンドに転送される可能性がありました。負の長さを拒否するようにし、長さが0の場合の動作は維持しました。
+    </P
+><P
+>     この問題はEmond Papegaaij and Claude codeによって報告されました。
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12530"
+>A.1.2. ドキュメント修正</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     <TT
+CLASS="FILENAME"
+>pool_hba.conf</TT
+>の変更は設定のリロードで反映できることを明記しました。(Bo Peng)
+    </P
+></LI
+><LI
+><P
+>     libpqの<TT
+CLASS="VARNAME"
+>target_session_attrs</TT
+>に関する制限事項を追加しました。(Tatsuo Ishii)
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>が<TT
+CLASS="VARNAME"
+>target_session_attrs</TT
+>を適切に扱えない理由を明記しました。
+    </P
+></LI
+><LI
+><P
+>     リリースノートの貢献者名の誤りを修正しました。(Taiki Koshino)
+    </P
+></LI
+><LI
+><P
+>     <A
+HREF="runtime-config-connection.html#GUC-ALLOW-CLEAR-TEXT-FRONTEND-AUTH"
+>allow_clear_text_frontend_auth</A
+>の注記を改善しました。(Tatsuo Ishii)
+    </P
+><P
+>     <A
+HREF="runtime-config-connection.html#GUC-ENABLE-POOL-HBA"
+>enable_pool_hba</A
+>が有効な場合の<A
+HREF="runtime-config-connection.html#GUC-ALLOW-CLEAR-TEXT-FRONTEND-AUTH"
+>allow_clear_text_frontend_auth</A
+>の注記を明確にしました。
+    </P
+></LI
+><LI
+><P
+>     「制限事項」の<TT
+CLASS="LITERAL"
+>ParameterStatus</TT
+>に関する記述を明確にしました。(Tatsuo Ishii)
+    </P
+><P
+>     この問題はYugo Nagataによって報告されました。
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12554"
+>A.1.3. 回帰テスト修正</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     135.describe_bugsを修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     テスト結果と期待する結果をテキストで比較していましたが、ソースコードの行番号などが異なる場合がありました。ソースコードに依存する文字列を取り除くようにしました。
+    </P
+></LI
+><LI
+><P
+>     038.pcp_commandsを安定化しました。(Tatsuo Ishii)
+    </P
+><P
+>     テスト中に拡張機能を作成しますが、レプリケーション遅延によってテストが失敗する場合がありました。同期レプリケーションを使用するようにしました。
+    </P
+></LI
+><LI
+><P
+>     020.allow_clear_text_frontend_authと022.pool_passwd_alternative_authを安定化しました。(Tatsuo Ishii)
+    </P
+><P
+>     非同期ストリーミングレプリケーションを使用していたため、スタンバイにテスト用ユーザがまだ反映されていない状態で<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>が古いデータを読み取り、テストが失敗する場合がありました。同期レプリケーションを使用するようにしました。
+    </P
+></LI
+><LI
+><P
+>     021.pool_passwd_authを安定化しました。(Tatsuo Ishii)
+    </P
+><P
+>     非同期ストリーミングレプリケーションを使用していたため、スタンバイにテスト用ユーザがまだ反映されていない状態で<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>が古いデータを読み取り、テストが失敗する場合がありました。同期レプリケーションを使用するようにしました。
+    </P
+></LI
+><LI
+><P
+>     006.memqcache回帰テストを安定化しました。(Tatsuo Ishii)
+    </P
+><P
+>     <TT
+CLASS="COMMAND"
+>pgproto</TT
+>がエラーを処理する前にタイムアウトで終了する場合があったため、タイムアウトを1秒から5秒に延ばしました。
+    </P
+></LI
+></UL
+></DIV
+></DIV
+><DIV
+CLASS="NAVFOOTER"
+><HR
+ALIGN="LEFT"
+WIDTH="100%"><TABLE
+SUMMARY="Footer navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="P"
+>前のページ</A
+></TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="index.html"
+ACCESSKEY="H"
+>ホーム</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+><A
+HREF="release-4-7-3.html"
+ACCESSKEY="N"
+>次のページ</A
+></TD
+></TR
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+>リリースノート</TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>上に戻る</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+>リリース 4.7.3</TD
+></TR
+></TABLE
+></DIV
+></BODY
+></HTML
+>

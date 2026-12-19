@@ -9,7 +9,7 @@ CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
 REV="MADE"
 HREF="mailto:pgsql-docs@postgresql.org"><LINK
 REL="HOME"
-TITLE="pgpool-II 4.7.2 Documentation"
+TITLE="pgpool-II 4.7.4 Documentation"
 HREF="index.html"><LINK
 REL="UP"
 TITLE="Preface"
@@ -26,7 +26,7 @@ HREF="stylesheet.css"><META
 HTTP-EQUIV="Content-Type"
 CONTENT="text/html; charset=ISO-8859-1"><META
 NAME="creation"
-CONTENT="2026-06-04T00:46:12"></HEAD
+CONTENT="2026-12-09T01:48:29"></HEAD
 ><BODY
 CLASS="SECT1"
 ><DIV
@@ -44,7 +44,7 @@ ALIGN="center"
 VALIGN="bottom"
 ><A
 HREF="index.html"
->pgpool-II 4.7.2 Documentation</A
+>pgpool-II 4.7.4 Documentation</A
 ></TH
 ></TR
 ><TR
@@ -577,15 +577,15 @@ CLASS="PRODUCTNAME"
 >Pgpool-II</SPAN
 > has
        to return client only one of them. In this case it chooses the
-       value reported by the primary
-       server. So <CODE
+       value reported by the main
+       server (the smallest node id which is not down). So <CODE
 CLASS="FUNCTION"
 >PQParameterStatus</CODE
 > will
        return <TT
 CLASS="LITERAL"
 >off</TT
->. On the other hand, when the
+> if node 0 is primary and is not down. On the other hand, when the
        client issues <TT
 CLASS="LITERAL"
 >show in_hot_standby</TT
@@ -705,6 +705,61 @@ CLASS="FUNCTION"
 >, load balancing should be
        disabled in the whole session).  You can avoid the issue by
        sacrificing performance.
+     </P
+></DD
+><DT
+>target_session_attrs</DT
+><DD
+><P
+>      Do not set libpq's connection parameter <TT
+CLASS="LITERAL"
+>target_session_attrs2</TT
+> to other than <TT
+CLASS="LITERAL"
+>any</TT
+> to connect to <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>.
+      <TT
+CLASS="LITERAL"
+>target_session_attrs</TT
+> is a libpq's feature to select <SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> to connect to by specifying its kind.
+      For example, if <TT
+CLASS="LITERAL"
+>target_session_attrs</TT
+> is set to <TT
+CLASS="LITERAL"
+>primary</TT
+>, libpq will check in_hot_standby ParameterStatus value while connecting to <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> to make sure that it is off.
+      <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> always returns the value of the main server (the smallest node id server which is not in down status).
+      If the node 0 is the main server and it's a standby by chance, libpq will receive in_hot_standby = on, which is not the expected value (in_hot_standby = off). Therefore it's treated as an error in libpq side.
+     </P
+><P
+>      What happens if <TT
+CLASS="LITERAL"
+>target_session_attrs</TT
+> = read-only and
+      the node 0 is the main server and it's a standby? In this case libpq can
+      connect to <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> normally. However, even
+      if a write query is sent, it does not raise an error
+      as <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> redirects the query to
+      primary. This may be an unexpected behavior for libpq applications.
      </P
 ></DD
 ></DL

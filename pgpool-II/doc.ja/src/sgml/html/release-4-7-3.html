@@ -1,0 +1,1145 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<HTML
+><HEAD
+><TITLE
+>リリース 4.7.3</TITLE
+><META
+NAME="GENERATOR"
+CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
+REV="MADE"
+HREF="mailto:pgsql-docs@postgresql.org"><LINK
+REL="HOME"
+TITLE="Pgpool-II 4.7.4 文書"
+HREF="index.html"><LINK
+REL="UP"
+TITLE="リリースノート"
+HREF="release.html"><LINK
+REL="PREVIOUS"
+TITLE="リリース 4.7.4"
+HREF="release-4-7-4.html"><LINK
+REL="NEXT"
+TITLE="リリース 4.7.2"
+HREF="release-4-7-2.html"><LINK
+REL="STYLESHEET"
+TYPE="text/css"
+HREF="stylesheet.css"><META
+HTTP-EQUIV="Content-Type"
+CONTENT="text/html; charset=utf-8"><META
+NAME="creation"
+CONTENT="2026-12-09T01:48:41"></HEAD
+><BODY
+CLASS="SECT1"
+><DIV
+CLASS="NAVHEADER"
+><TABLE
+SUMMARY="Header navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TH
+COLSPAN="4"
+ALIGN="center"
+VALIGN="bottom"
+><A
+HREF="index.html"
+>Pgpool-II 4.7.4 文書</A
+></TH
+></TR
+><TR
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+TITLE="リリース 4.7.4"
+HREF="release-4-7-4.html"
+ACCESSKEY="P"
+>前のページ</A
+></TD
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>上に戻る</A
+></TD
+><TD
+WIDTH="60%"
+ALIGN="center"
+VALIGN="bottom"
+>付録 A. リリースノート</TD
+><TD
+WIDTH="20%"
+ALIGN="right"
+VALIGN="top"
+><A
+TITLE="リリース 4.7.2"
+HREF="release-4-7-2.html"
+ACCESSKEY="N"
+>次のページ</A
+></TD
+></TR
+></TABLE
+><HR
+ALIGN="LEFT"
+WIDTH="100%"></DIV
+><DIV
+CLASS="SECT1"
+><H1
+CLASS="SECT1"
+><A
+NAME="RELEASE-4-7-3"
+>A.2. リリース 4.7.3</A
+></H1
+><DIV
+CLASS="NOTE"
+><BLOCKQUOTE
+CLASS="NOTE"
+><P
+><B
+>リリース日: </B
+>2026-09-29</P
+></BLOCKQUOTE
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12580"
+>A.2.1. 概要</A
+></H2
+><P
+>   このリリースには、以下の脆弱性に対するセキュリティ修正が含まれています。
+  </P
+><P
+></P
+><UL
+><LI
+><P
+>     フェイルオーバ時の<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のwatchdogのメッセージ処理において、攻撃者が不正なメッセージを渡すことにより、任意のメモリアドレスに任意の32ビット値を書き込むことができる脆弱性があります。(CVE-2026-92867)
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のwatchdogには、攻撃者が不正なフェイルオーバ要求メッセージを送信することにより、意図しないメモリアドレスに値を書き込み、メモリ破壊を引き起こすことが可能な脆弱性があります。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>の3.5系から4.2系までのすべてのバージョン、4.3.0から4.3.20、4.4.0から4.4.17、4.5.0から4.5.12、4.6.0から4.6.7、および4.7.0から4.7.2が影響を受けます。
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3、4.6.8、4.5.13、4.4.18、4.3.21、または各系列のそれ以降のリリースへのアップグレードを強く推奨します。
+     サポートが終了している3.5系から4.2系には修正版は提供されません。
+     これらのバージョンを使用している場合は、修正を含むサポート対象のバージョンにアップグレードしてください。
+    </P
+><P
+>     その他の回避策として、watchdogを無効にする（<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>）か、信頼できるネットワークからのみwatchdogに接続できるようにアクセスを制限してください。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>プロジェクトは、この問題を報告してくださったEmond Papegaaijに感謝します。
+    </P
+></LI
+><LI
+><P
+>     クライアントが証明書認証を使って<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>に接続する際に、<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>がクライアントのX.509証明書のCommon Name (CN)フィールド内のドメイン名にある'\0'を適切に処理しないため、悪意のあるクライアントがパスワードなしに他のユーザ名で<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>サーバに接続できる脆弱性があります。(CVE-2026-92868)
+    </P
+><P
+>     クライアント証明書認証では、クライアント証明書から取得したCommon Name (CN)を接続ユーザ名と比較して認証を行います。
+     しかし、CNに埋め込みNUL文字(\0)を含む細工された証明書を適切に検証していなかったため、本来とは異なるCNが正当なユーザ名として扱われる可能性があります。
+     攻撃者が埋め込みNUL文字を含む細工されたクライアント証明書を提示することで、本来認証されるべきでない利用者が正当な利用者として認証される可能性があります。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>の4.0系から4.2系までのすべてのバージョン、4.3.0から4.3.20、4.4.0から4.4.17、4.5.0から4.5.12、4.6.0から4.6.7、および4.7.0から4.7.2が影響を受けます。
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3、4.6.8、4.5.13、4.4.18、4.3.21、または各系列のそれ以降のリリースへのアップグレードを強く推奨します。
+     サポートが終了している4.0系から4.2系には修正版は提供されません。
+     これらのバージョンを使用している場合は、修正を含むサポート対象のバージョンにアップグレードしてください。
+    </P
+><P
+>     その他の回避策として、クライアント証明書認証以外の認証方式を使用してください。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>プロジェクトは、この問題を報告してくださったEmond Papegaaijに感謝します。
+    </P
+></LI
+><LI
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のwatchdogのメッセージ処理において、攻撃者が不正なメッセージを渡すことにより、固定長配列の境界を超えてメモリ領域が書き換えられる脆弱性があります。(CVE-2026-92869)
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のwatchdog機能において、Watchdog peerから受信した設定情報を処理するメッセージ解析処理に境界外書き込みの脆弱性があります。
+     Watchdog peerから受信したbackend_descおよびwd_nodesのJSON配列長に対する上限チェックが不十分であるため、細工されたメッセージを処理した場合、固定長配列の境界外へ書き込みが発生する可能性があります。
+     本脆弱性が悪用された場合、<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>プロセスの異常終了やメモリ破壊が発生する可能性があります。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>の3.5系から4.2系までのすべてのバージョン、4.3.0から4.3.20、4.4.0から4.4.17、4.5.0から4.5.12、4.6.0から4.6.7、および4.7.0から4.7.2が影響を受けます。
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3、4.6.8、4.5.13、4.4.18、4.3.21、または各系列のそれ以降のリリースへのアップグレードを強く推奨します。
+     サポートが終了している3.5系から4.2系には修正版は提供されません。
+     これらのバージョンを使用している場合は、修正を含むサポート対象のバージョンにアップグレードしてください。
+    </P
+><P
+>     その他の回避策として、watchdogを無効にする（<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>）か、信頼できるネットワークからのみwatchdogに接続できるようにアクセスを制限してください。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>プロジェクトは、この問題を報告してくださったEmond Papegaaijに感謝します。
+    </P
+></LI
+><LI
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のwatchdogにおいて、フェイルオーバ処理メッセージの扱いに脆弱性があり、任意の長さの値を書き込むことによりスタックを破壊し、<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のプロセスをクラッシュさせることができます。(CVE-2026-92870)
+    </P
+><P
+>     wd_authkeyが設定されていない場合、<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のwatchdogには、攻撃者が不正なフェイルオーバ処理メッセージを渡すことによって<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>メインプロセスのスタックに任意の長さの値を書き込むことが可能な脆弱性があり、それによって<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のプロセスをクラッシュさせることができます。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>の3.5系から4.2系までのすべてのバージョン、4.3.0から4.3.20、4.4.0から4.4.17、4.5.0から4.5.12、4.6.0から4.6.7、および4.7.0から4.7.2が影響を受けます。
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3、4.6.8、4.5.13、4.4.18、4.3.21、または各系列のそれ以降のリリースへのアップグレードを強く推奨します。
+     サポートが終了している3.5系から4.2系には修正版は提供されません。
+     これらのバージョンを使用している場合は、修正を含むサポート対象のバージョンにアップグレードしてください。
+    </P
+><P
+>     その他の回避策として、watchdogを無効にする（<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>）か、信頼できるネットワークからのみwatchdogに接続できるようにアクセスを制限してください。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>プロジェクトは、この問題を報告してくださったEmond Papegaaijに感謝します。
+    </P
+></LI
+><LI
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のwatchdogノード間認証において、認証キーが設定されている環境で、認証情報を含まない細工されたwatchdogメッセージを適切に処理できないことに起因するNULLポインタ参照の脆弱性があります。(CVE-2026-92871)
+    </P
+><P
+>     watchdogポートへ接続可能な攻撃者が、認証情報を含まない細工されたwatchdogメッセージを送信することにより、対象ノードのwatchdogプロセスを異常終了させる可能性があります。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>の3.5系から4.2系までのすべてのバージョン、4.3.0から4.3.20、4.4.0から4.4.17、4.5.0から4.5.12、4.6.0から4.6.7、および4.7.0から4.7.2が影響を受けます。
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3、4.6.8、4.5.13、4.4.18、4.3.21、または各系列のそれ以降のリリースへのアップグレードを強く推奨します。
+     サポートが終了している3.5系から4.2系には修正版は提供されません。
+     これらのバージョンを使用している場合は、修正を含むサポート対象のバージョンにアップグレードしてください。
+    </P
+><P
+>     その他の回避策として、watchdogを無効にする（<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>）か、信頼できるネットワークからのみwatchdogに接続できるようにアクセスを制限してください。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>プロジェクトは、この問題を報告してくださったEmond Papegaaijに感謝します。
+    </P
+></LI
+><LI
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のハートビート受信プロセスには、情報を漏洩する可能性がある脆弱性があります。(CVE-2026-92872)
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のハートビート受信プロセスが不正なメッセージを受信した際に、スタックメモリ上の情報をログファイルを通じて漏洩する可能性がある脆弱性があります。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>の3.5系から4.2系までのすべてのバージョン、4.3.0から4.3.20、4.4.0から4.4.17、4.5.0から4.5.12、4.6.0から4.6.7、および4.7.0から4.7.2が影響を受けます。
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3、4.6.8、4.5.13、4.4.18、4.3.21、または各系列のそれ以降のリリースへのアップグレードを強く推奨します。
+     サポートが終了している3.5系から4.2系には修正版は提供されません。
+     これらのバージョンを使用している場合は、修正を含むサポート対象のバージョンにアップグレードしてください。
+    </P
+><P
+>     その他の回避策として、watchdogを無効にする（<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>）か、ハートビートの代わりにクエリによる死活監視（<TT
+CLASS="LITERAL"
+>wd_lifecheck_method = 'query'</TT
+>）を使用してください。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>プロジェクトは、この問題を報告してくださったEmond Papegaaijに感謝します。
+    </P
+></LI
+><LI
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のwatchdogの昇格処理において、攻撃者が認証キーチェックをバイパスして、任意のwatchdogノードをリーダーノードに昇格できる脆弱性があります。(CVE-2026-92873)
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>のクラスタ管理モジュールであるwatchdogの昇格処理において、攻撃者が認証キーチェックをバイパスして、任意のwatchdogノードをリーダーノードに昇格できる脆弱性があります。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>の3.5系から4.2系までのすべてのバージョン、4.3.0から4.3.20、4.4.0から4.4.17、4.5.0から4.5.12、4.6.0から4.6.7、および4.7.0から4.7.2が影響を受けます。
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3、4.6.8、4.5.13、4.4.18、4.3.21、または各系列のそれ以降のリリースへのアップグレードを強く推奨します。
+     サポートが終了している3.5系から4.2系には修正版は提供されません。
+     これらのバージョンを使用している場合は、修正を含むサポート対象のバージョンにアップグレードしてください。
+    </P
+><P
+>     その他の回避策として、watchdogを無効にする（<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>）か、信頼できるネットワークからのみwatchdogに接続できるようにアクセスを制限してください。
+    </P
+><P
+>     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>プロジェクトは、この問題を報告してくださったEmond Papegaaijに感謝します。
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12672"
+>A.2.2. 不具合修正</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     拡張クエリのパイプライン処理中にSyncが早期に送信される問題を修正しました。(Taiki Koshino)
+    </P
+><P
+>     拡張クエリのパイプライン処理が進行中であるにもかかわらず、内部の<TT
+CLASS="LITERAL"
+>Sync</TT
+>メッセージによって暗黙のトランザクションが早期にコミットされることを防ぐようにしました。
+     また、バックエンドノード間でエラー処理とトランザクションの終了処理を調整し、パイプライン内の後続処理でエラーが発生した場合に、それ以前の変更がロールバックされるようにしました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/174"
+TARGET="_top"
+>Pgpool injects Sync before a pipelined Parse and drops temporary tables #174</A
+>
+    </P
+></LI
+><LI
+><P
+>     パイプラインモードで遅延制約エラーが発生するとハングする問題を修正しました。(Taiki Koshino)
+    </P
+><P
+>     バックエンドから<TT
+CLASS="LITERAL"
+>ErrorResponse</TT
+>を受信した際に、保留中の<TT
+CLASS="LITERAL"
+>Sync</TT
+>メッセージを保持し、<TT
+CLASS="LITERAL"
+>ReadyForQuery</TT
+>まで処理を継続できるようにしました。
+     以前は、コミット時に遅延制約違反が発生すると、フロントエンドが既に送信済みのSyncをPgpool-IIが無期限に待つ可能性がありました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486B54CF8A848176B90539C94A42%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>[PATCH v1] Fix hang on deferred constraint errors in pipeline mode</A
+>
+    </P
+></LI
+><LI
+><P
+>     Parseでの内部トランザクション処理の不整合を修正しました。(Taiki Koshino)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>Parse()</CODE
+>での内部トランザクションの開始をレプリケーションモードに限定し、<CODE
+CLASS="FUNCTION"
+>Bind()</CODE
+>と一致させました。
+     以前は、rawモードで拡張クエリプロトコルによるUPDATEを自動コミットで実行すると、接続がトランザクション内に残る可能性がありました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/172"
+TARGET="_top"
+>Pgpool leaves an internal transaction open after autocommitted extended-protocol DML #172</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>do_error_execute_command()</CODE
+>での応答バッファのポインタ更新を修正しました。(Taiki Koshino)
+    </P
+><P
+>     保存した応答のバッファポインタを、長さフィールドのサイズではなく、応答本体の実際の長さだけ進めるようにしました。
+     これにより、プロトコルv2とv3の両方で、長さが0の応答の後などに後続の保存済み応答が破損する問題を防ぎます。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486821B656397FBCD72BE5394BF2%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>Fix response buffer pointer advancement in do_error_execute_command</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>handle_query_context()</CODE
+>で解析木の存在を確認するようにしました。(Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>handle_query_context()</CODE
+>で解析木にアクセスする前に、その存在を確認するようにしました。
+     この問題はCoverityによって検出されました。
+    </P
+></LI
+><LI
+><P
+>     PCPワーカーの終了シグナルハンドラではフラグの設定のみを行うようにしました。(Taiki Koshino)
+    </P
+><P
+>     PCPワーカーの終了処理をシグナルハンドラからメインループに移しました。
+     ハンドラでは終了要求の記録のみを行い、他の処理が進行中に安全でないログ出力や後処理を行わないようにしました。
+    </P
+><P
+>     この問題はEmond Papegaaijによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486805F1222F8F50767639094AE2%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>Convert pcp_worker die handler to flag-only.</A
+>
+    </P
+></LI
+><LI
+><P
+>     PCP親プロセスのシグナルハンドラではフラグの設定のみを行うようにしました。(Taiki Koshino)
+    </P
+><P
+>     PCP親プロセスの終了処理と起床処理をメインループに移しました。
+     シグナルハンドラではワーカー一覧の走査や変更を行わず、フラグを設定するようにしました。
+     これにより、クラッシュや再利用されたプロセスIDへのシグナル送信につながる競合を防ぎます。
+    </P
+><P
+>     この問題はEmond Papegaaijによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486FF7EC3D412F5D9B2E45F94AE2%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>Convert pcp_exit_handler and wakeup_handler_parent to flag-only.</A
+>
+    </P
+></LI
+><LI
+><P
+>     アイドル接続の後処理をシグナルハンドラからメインループに移しました。(Taiki Koshino)
+    </P
+><P
+>     子プロセスのSIGUSR1ハンドラではアイドル接続の後処理要求を記録し、実際の後処理はメインループで行うようにしました。
+     これにより、シグナルで中断されたコードが使用中の接続やスタートアップパケットのメモリが解放されることを防ぎます。
+    </P
+><P
+>     この問題はEmond Papegaaijによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/TY4PR01MB1737480CA247F6CCBD87C958694C22%40TY4PR01MB17374.jpnprd01.prod.outlook.com"
+TARGET="_top"
+>Convert close_idle_connection (SIGUSR1) to flag-only handler with main-loop processing.</A
+>
+    </P
+></LI
+><LI
+><P
+>     ライフチェックの終了シグナルハンドラではフラグの設定のみを行うようにしました。(Taiki Koshino)
+    </P
+><P
+>     watchdogのライフチェックにおける子プロセスの終了、メモリの後処理、およびプロセスの終了処理をシグナルハンドラの外に移しました。
+     ハンドラでは<TT
+CLASS="LITERAL"
+>errno</TT
+>を保持しながらシグナルを記録してフラグを設定し、シグナルハンドラ内で安全でない操作を行わないようにしました。
+    </P
+><P
+>     この問題はEmond Papegaaijによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486FF7EC3D412F5D9B2E45F94AE2%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>Convert pcp_exit_handler and wakeup_handler_parent to flag-only.</A
+>
+    </P
+></LI
+><LI
+><P
+>     クエリキャッシュのキーに区切りを追加し、衝突を防ぐようにしました。(Taiki Koshino)
+    </P
+><P
+>     クエリキャッシュのキーを構築する際に、ユーザ、クエリ、およびデータベースの各フィールド間にNUL文字の区切りを挿入し、バッファ全体をハッシュ化するようにしました。
+     以前は、区切りなしでこれらのフィールドを連結していたため、異なる入力から同一のキーが生成され、別のユーザやデータベースのキャッシュ結果が返される可能性がありました。
+    </P
+><P
+>     この問題はEmond Papegaaijによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/TY4PR01MB17374DD1C2B89248B8714F84394C22%40TY4PR01MB17374.jpnprd01.prod.outlook.com"
+TARGET="_top"
+>Delimit query-cache key to prevent collisions</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>inject_cached_message()</CODE
+>での符号なし整数のアンダーフローを修正しました。(Taiki Koshino)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>inject_cached_message()</CODE
+>でヘッダサイズを減算する前に、キャッシュされたメッセージの長さを検証するようにしました。
+     以前は、長さがヘッダサイズより小さい場合にアンダーフローによって大きな符号なし整数値になり、メモリ割り当ての失敗によってセッションが終了する可能性がありました。
+    </P
+><P
+>     この問題はEmond Papegaaijによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/TY4PR01MB17374089B6E89C4B9F44817B094C22%40TY4PR01MB17374.jpnprd01.prod.outlook.com"
+TARGET="_top"
+>Fix unsigned underflow in inject_cached_message</A
+>
+    </P
+></LI
+><LI
+><P
+>     pgprotoでのバッファ境界外アクセスを修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     <TT
+CLASS="LITERAL"
+>pgproto</TT
+>で継続行かどうかを判定する前に、入力バッファの長さを確認するようにしました。
+     これにより、AddressSanitizerによって検出された境界外アクセスを防ぎます。
+    </P
+></LI
+><LI
+><P
+>     削除された設定パラメータをデフォルト値に戻すようにしました。(Taiki Koshino)
+    </P
+><P
+>     <TT
+CLASS="FILENAME"
+>pgpool.conf</TT
+>から削除またはコメントアウトされた再読み込み可能なパラメータを、デフォルト値に戻すようにしました。
+     以前は、設定を再読み込みしても古い値が保持されていました。
+     設定ファイルから読み込まれたものではない値は変更しません。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/164"
+TARGET="_top"
+>reload config issue #164</A
+>
+    </P
+></LI
+><LI
+><P
+>     「Fix do_query to send sync rather than flush.」の変更を取り消しました。(Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>do_query()</CODE
+>が<TT
+CLASS="LITERAL"
+>Flush</TT
+>の代わりに<TT
+CLASS="LITERAL"
+>Sync</TT
+>を送信する変更を取り消しました。
+     この変更により、パイプラインの暗黙のトランザクションが早期にコミットされ、後続の文が失敗しても、それ以前の変更がコミットされたままになる可能性がありました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260907.062521.1780975513572548706.ishii@postgresql.org"
+TARGET="_top"
+>Re: low level protocol, implicit transactions , "idle in transaction" issue</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>get_health_check_stats()</CODE
+>のデバッグメッセージのレベルをDEBUG5に下げました。(Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>get_health_check_stats()</CODE
+>に誤って残されていたデバッグメッセージをLOGからDEBUG5に変更しました。
+    </P
+><P
+>     この問題はseoktai-chunによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/171"
+TARGET="_top"
+>Leftover debug log "status_changed_time" floods the log in pool_process_reporting.c #171</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>pool_temp_tables_delete()</CODE
+>のデバッグメッセージのレベルをDEBUG5に下げました。(Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>pool_temp_tables_delete()</CODE
+>に誤って残されていたデバッグメッセージをLOGからDEBUG5に変更しました。
+    </P
+></LI
+><LI
+><P
+>     認証中の通知メッセージの転送を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     セッションコンテキストが確立される前の認証段階で、バックエンドからの通知メッセージを安全に転送するようにしました。
+     これにより、PostgreSQL 19以降が出力するMD5認証の通知メッセージによってFATALエラーが発生する問題を修正しました。
+    </P
+><P
+>     この問題はharudiniによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/168"
+TARGET="_top"
+>Regression test failures against PostgreSQL 19 beta #168</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>pgpool_admのpcp_proc_info()</CODE
+>がクラッシュする問題を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     <TT
+CLASS="LITERAL"
+>pgpool_adm</TT
+>の<CODE
+CLASS="FUNCTION"
+>pcp_proc_info()</CODE
+>の実装で、タプル記述子の最終化と登録を行うようにしました。
+     これにより、PostgreSQL 19でクラッシュする問題を修正しました。
+    </P
+></LI
+><LI
+><P
+>     「make do_query send Sync rather than Flush」の変更を取り消しました。(Tatsuo Ishii)
+    </P
+><P
+>     この変更では、<TT
+CLASS="LITERAL"
+>Flush</TT
+>の代わりに<TT
+CLASS="LITERAL"
+>Sync</TT
+>を送信することで、内部クエリによって開始された暗黙のトランザクションを終了させようとしていました。
+     しかし、パイプラインのトランザクションが本来の動作をしなくなるため、その後コミット<TT
+CLASS="LITERAL"
+>9bf2066fd</TT
+>で取り消されました。
+     この動作は最終的なリリースには含まれません。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/25939319-d77c-4df9-9e65-dfb1637ccd33%40cloud.gatewaynet.com"
+TARGET="_top"
+>low level protocol, implicit transactions , "idle in transaction" issue</A
+>
+    </P
+></LI
+><LI
+><P
+>     不足していたvolatile修飾子を追加しました。(Tatsuo Ishii)
+    </P
+><P
+>     <TT
+CLASS="VARNAME"
+>my_backend_status</TT
+>を介した共有バックエンド状態へのアクセスに、不足していた<TT
+CLASS="LITERAL"
+>volatile</TT
+>修飾子を追加しました。
+     これにより、コンパイラの最適化によって古い状態値が使用されることを防ぎます。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260701.101148.451717746326656928.ishii%40postgresql.org"
+TARGET="_top"
+>Adding volatile qualifier</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>read_kind_from_backend()</CODE
+>で不正なErrorResponseの長さを拒否するようにしました。(Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>read_kind_from_backend()</CODE
+>で、バックエンドから受信した<TT
+CLASS="LITERAL"
+>ErrorResponse</TT
+>の長さが長さフィールドのサイズより小さい場合に拒否するようにしました。
+     これにより、不正な応答の処理時にヒープバッファの上書きや符号なし整数のアンダーフローが発生することを防ぎます。
+    </P
+><P
+>     この問題はEmond Papegaaijによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260626.153227.1428186004607098961.ishii%40postgresql.org"
+TARGET="_top"
+>Reject sub-minimum ErrorResponse length in read_kind_from_backend.</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>pool_do_auth()</CODE
+>でセグメンテーション違反が発生する問題を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     共有メモリ上のメインノードIDを個別にコピーするのではなく、コピーしたバックエンドの状態からローカルのメインノードIDを決定するようにしました。
+     これにより、フェイルオーバー中の状態の不整合によって<CODE
+CLASS="FUNCTION"
+>pool_do_auth()</CODE
+>でNULLの接続ポインタが参照されることを防ぎます。
+     また、共有メモリからの読み取りにvolatile修飾子を追加しました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/CAGXsc%2BY7OKp93zSqt1WUCh7ABC7kyZqrxJPFA8AC1woB30S8EQ%40mail.gmail.com"
+TARGET="_top"
+>[PATCH] Segfault in pool_do_auth() when failover races with a new connection</A
+>
+    </P
+></LI
+><LI
+><P
+>     Pgpool-IIのメインプロセスのシグナルハンドラで安全でない操作を行わないようにしました。(Tatsuo Ishii)
+    </P
+><P
+>     メインプロセスの終了処理をSIGTERM、SIGINT、およびSIGQUITのハンドラの外に移しました。
+     ハンドラでは要求を記録してメインループを起床させ、メインループが通常のプロセス実行コンテキストで終了処理を行うようにしました。
+     これにより、シグナルハンドラ内の安全でない操作によってクラッシュ、ハング、またはメモリ破壊が発生することを防ぎます。
+    </P
+><P
+>     この問題はEmond Papegaaijによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260608.103312.126925225500634683.ishii%40postgresql.org"
+TARGET="_top"
+>Fix signal handler in pgpool main</A
+>
+    </P
+></LI
+><LI
+><P
+>     バックエンドノードの停止後にクエリコンテキストの解放済みメモリを使用する問題を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     クエリコンテキストをセッションのメモリコンテキスト内に割り当て、セッション単位の送信済みメッセージ一覧と保留中メッセージ一覧からの参照が有効なまま保たれるようにしました。
+     以前は、バックエンドの停止によってクエリ処理ループがこれらの一覧から参照中のコンテキストを解放し、解放済みメモリの使用やクラッシュにつながる可能性がありました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/CAGXsc%2BaFfv2_PUrEdCt8TousYP9dPmty3i%2B0mkJpWwVg%3DfVN%2BQ%40mail.gmail.com"
+TARGET="_top"
+>Use-after-free crash</A
+>
+    </P
+></LI
+><LI
+><P
+>     拡張クエリモードでCOPY INがハングする問題を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     バックエンドからのCopyInResponseを待ってからCOPYデータを転送し、CopyDoneの後にフロントエンドのSyncを処理できるようにしました。
+     これにより、ストリーミングレプリケーションモードで拡張クエリプロトコルを使って<TT
+CLASS="COMMAND"
+>COPY FROM STDIN</TT
+>を実行するとハングする問題を修正しました。
+    </P
+><P
+>     この問題はliujinyang-highgoによって報告されました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://github.com/pgpool/pgpool2/issues/162"
+TARGET="_top"
+>use QGis import data cause pgpool hang. #162</A
+>
+    </P
+></LI
+><LI
+><P
+>     pcp_node_infoがハングする問題を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     PCPのノード情報応答の長さを計算して送信する前に、共有メモリ上のレプリケーション状態を表す文字列をローカルバッファにコピーするようにしました。
+     以前は、同時更新によって宣言されたパケット長と実際のデータ長が一致しなくなり、<TT
+CLASS="COMMAND"
+>pcp_node_info</TT
+>がハングする可能性がありました。
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/CAGXsc%2BZhGjwm%2BF42Xmt8Qn1qP_h7woipiV0WsY-e-P7W3ZG2OA%40mail.gmail.com"
+TARGET="_top"
+>Race condition in pcp_node_info can cause it to hang</A
+>
+    </P
+></LI
+><LI
+><P
+>     <CODE
+CLASS="FUNCTION"
+>read_kind_from_backend()</CODE
+>のコメントの誤字を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     ディスカッション: <A
+HREF="https://www.postgresql.org/message-id/20260529.082051.533519450296185920.ishii%40postgresql.org"
+TARGET="_top"
+>Fix comment for read_kind_from_backend</A
+>
+    </P
+></LI
+><LI
+><P
+>     disable_load_balance_on_write使用時のクエリキャッシュ処理を修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     実際の書き込みを、<TT
+CLASS="VARNAME"
+>disable_load_balance_on_write</TT
+>が使用する状態とは別に追跡するようにしました。
+     これにより、このパラメータを<TT
+CLASS="LITERAL"
+>trans_transaction</TT
+>、<TT
+CLASS="LITERAL"
+>dml_adaptive</TT
+>、または<TT
+CLASS="LITERAL"
+>always</TT
+>に設定した場合にクエリキャッシュが誤って使用される問題を修正しました。
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12856"
+>A.2.3. ドキュメント修正</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     ドキュメントの誤ったリンクを修正しました。(Bo Peng)
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12861"
+>A.2.4. 回帰テスト修正</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     018.detach_primary回帰テストを改善しました。(Tatsuo Ishii)
+    </P
+><P
+>     <TT
+CLASS="LITERAL"
+>018.detach_primary</TT
+>で、不正なストリーミングレプリケーションのプライマリノードの切り離しをテストする前に、watchdogのクォーラム成立を明示的に待つようにしました。
+    </P
+></LI
+><LI
+><P
+>     006.memqcache回帰テストを安定化しました。(Tatsuo Ishii)
+    </P
+><P
+>     <TT
+CLASS="LITERAL"
+>006.memqcache</TT
+>のストリーミングレプリケーションのテストで同期レプリケーションを使用するようにしました。
+     これにより、新しく作成したロールがスタンバイでまだ利用できない場合など、レプリケーション遅延による断続的な失敗を防ぎます。
+    </P
+></LI
+><LI
+><P
+>     regress.shで数値のPostgreSQLバージョン番号を使用するように修正しました。(Tatsuo Ishii)
+    </P
+><P
+>     回帰テストスクリプトで使用するPostgreSQLのバージョンから数値以外の接尾辞を除去し、<TT
+CLASS="LITERAL"
+>20devel</TT
+>のような開発版のバージョン文字列を数値比較に使用できるようにしました。
+    </P
+></LI
+><LI
+><P
+>     テストのタイムアウトを300秒から360秒に延長しました。(Tatsuo Ishii)
+    </P
+><P
+>     <TT
+CLASS="LITERAL"
+>006.memqcache</TT
+>の実行時間の増加に対応するため、回帰テストのタイムアウトを300秒から360秒に延長しました。
+    </P
+></LI
+><LI
+><P
+>     sleepの代わりにwait_for_pgpool_startupを使用するようにしました。(Tatsuo Ishii)
+    </P
+><P
+>     <TT
+CLASS="LITERAL"
+>110.memory_leak</TT
+>と<TT
+CLASS="LITERAL"
+>111.cancel_query</TT
+>で、固定の1秒間の待機の代わりに<CODE
+CLASS="FUNCTION"
+>wait_for_pgpool_startup()</CODE
+>を使用し、起動に関連する断続的なテスト失敗を防ぐようにしました。
+    </P
+></LI
+></UL
+></DIV
+></DIV
+><DIV
+CLASS="NAVFOOTER"
+><HR
+ALIGN="LEFT"
+WIDTH="100%"><TABLE
+SUMMARY="Footer navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release-4-7-4.html"
+ACCESSKEY="P"
+>前のページ</A
+></TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="index.html"
+ACCESSKEY="H"
+>ホーム</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+><A
+HREF="release-4-7-2.html"
+ACCESSKEY="N"
+>次のページ</A
+></TD
+></TR
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+>リリース 4.7.4</TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>上に戻る</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+>リリース 4.7.2</TD
+></TR
+></TABLE
+></DIV
+></BODY
+></HTML
+>

@@ -1,0 +1,850 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<HTML
+><HEAD
+><TITLE
+>Release 4.7.4</TITLE
+><META
+NAME="GENERATOR"
+CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
+REV="MADE"
+HREF="mailto:pgsql-docs@postgresql.org"><LINK
+REL="HOME"
+TITLE="pgpool-II 4.7.4 Documentation"
+HREF="index.html"><LINK
+REL="UP"
+TITLE="Release Notes"
+HREF="release.html"><LINK
+REL="PREVIOUS"
+TITLE="Release Notes"
+HREF="release.html"><LINK
+REL="NEXT"
+TITLE="Release 4.7.3"
+HREF="release-4-7-3.html"><LINK
+REL="STYLESHEET"
+TYPE="text/css"
+HREF="stylesheet.css"><META
+HTTP-EQUIV="Content-Type"
+CONTENT="text/html; charset=ISO-8859-1"><META
+NAME="creation"
+CONTENT="2026-12-09T01:48:29"></HEAD
+><BODY
+CLASS="SECT1"
+><DIV
+CLASS="NAVHEADER"
+><TABLE
+SUMMARY="Header navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TH
+COLSPAN="4"
+ALIGN="center"
+VALIGN="bottom"
+><A
+HREF="index.html"
+>pgpool-II 4.7.4 Documentation</A
+></TH
+></TR
+><TR
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+TITLE="Release Notes"
+HREF="release.html"
+ACCESSKEY="P"
+>Prev</A
+></TD
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>Up</A
+></TD
+><TD
+WIDTH="60%"
+ALIGN="center"
+VALIGN="bottom"
+>Appendix A. Release Notes</TD
+><TD
+WIDTH="20%"
+ALIGN="right"
+VALIGN="top"
+><A
+TITLE="Release 4.7.3"
+HREF="release-4-7-3.html"
+ACCESSKEY="N"
+>Next</A
+></TD
+></TR
+></TABLE
+><HR
+ALIGN="LEFT"
+WIDTH="100%"></DIV
+><DIV
+CLASS="SECT1"
+><H1
+CLASS="SECT1"
+><A
+NAME="RELEASE-4-7-4"
+>A.1. Release 4.7.4</A
+></H1
+><DIV
+CLASS="NOTE"
+><BLOCKQUOTE
+CLASS="NOTE"
+><P
+><B
+>Release Date: </B
+>2026-12-10</P
+></BLOCKQUOTE
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12285"
+>A.1.1. Bug fixes</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     Fix <TT
+CLASS="COMMAND"
+>PGPOOL SET</TT
+> accepting invalid values for boolean parameters. (Rojalin Swain)
+    </P
+><P
+>     Reject invalid boolean values instead of silently turning the parameter
+     <TT
+CLASS="LITERAL"
+>on</TT
+>, keeping the current setting. The same check applies
+     to <TT
+CLASS="FILENAME"
+>pgpool.conf</TT
+> invalid values are reported as
+     <TT
+CLASS="LITERAL"
+>FATAL</TT
+> at startup or <TT
+CLASS="LITERAL"
+>WARNING</TT
+> on reload.
+    </P
+><P
+>     Problem reported by Ajit Tripathi and patch provided by Rojalin Swain.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/189"
+TARGET="_top"
+>PGPOOL SET accepts invalid values for boolean parameters and silently sets them to on #189</A
+>
+    </P
+></LI
+><LI
+><P
+>     Remove redundant declaration of <CODE
+CLASS="FUNCTION"
+>reset_removed_parameters()</CODE
+>. (Taiki Koshino)
+    </P
+><P
+>     The function is already declared in
+     <TT
+CLASS="FILENAME"
+>pool_config_variables.h</TT
+>, which
+     <TT
+CLASS="FILENAME"
+>pool_config_variables.c</TT
+> includes.
+    </P
+></LI
+><LI
+><P
+>     Fix heap overflow when a Unix-domain socket path is skipped as too long. (Jakub Jirutka)
+    </P
+><P
+>     When building Unix-domain socket addresses from
+     <A
+HREF="runtime-config-connection.html#GUC-UNIX-SOCKET-DIRECTORIES"
+>unix_socket_directories</A
+> and
+     <A
+HREF="runtime-config-connection.html#GUC-PCP-SOCKET-DIR"
+>pcp_socket_dir</A
+>, skipping a too long path followed by
+     a valid one could cause a heap buffer overflow and leave uninitialized
+     array entries. Write the new address to the first free slot.
+    </P
+><P
+>     Patch provided by Jakub Jirutka.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/20261128.182312.305787946098028286.ishii%40postgresql.org"
+TARGET="_top"
+>Heap overflow when a Unix-domain socket path is skipped as too long</A
+>
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/pull/185"
+TARGET="_top"
+>Fix heap overflow when a Unix-domain socket path is skipped as too long. #185</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix possible crash caused by <CODE
+CLASS="FUNCTION"
+>parse_before_bind()</CODE
+>. (Nathan J Mehl (n-oden))
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>pool_query_context_shallow_copy()</CODE
+> copied only pointers
+     to original_query and parse_tree.
+     Subsequent processing could use these after they were freed, causing
+     segfaults. Copy their actual contents instead.
+    </P
+><P
+>     Patch provided by Nathan J Mehl (n-oden).
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/179"
+TARGET="_top"
+>Use-after-free of the parse tree after parse_before_bind() (SIGSEGV in Bind/Execute) #179</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix <TT
+CLASS="LITERAL"
+>pgpool_regclass</TT
+> compilation error with <SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> 19. (Bo Peng)
+    </P
+><P
+>     In <SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> 19, the declaration of
+     <CODE
+CLASS="FUNCTION"
+>get_database_name()</CODE
+> has been moved from
+     <TT
+CLASS="FILENAME"
+>commands/dbcommands.h</TT
+> to
+     <TT
+CLASS="FILENAME"
+>utils/lsyscache.h</TT
+>.
+    </P
+><P
+>     Include <TT
+CLASS="FILENAME"
+>utils/lsyscache.h</TT
+> in
+     <TT
+CLASS="FILENAME"
+>pgpool-regclass.c</TT
+> to fix the compilation error.
+    </P
+></LI
+><LI
+><P
+>     Bound <TT
+CLASS="LITERAL"
+>Describe</TT
+> and <TT
+CLASS="LITERAL"
+>Close</TT
+> body length and require NUL-terminated name. (Emond Papegaaij)
+    </P
+><P
+>     The <TT
+CLASS="LITERAL"
+>Describe</TT
+>('D') and
+     <TT
+CLASS="LITERAL"
+>Close</TT
+>('C') extended-protocol handlers take the
+     incoming body verbatim from the front-end without checking the minimum
+     length or <TT
+CLASS="LITERAL"
+>NUL</TT
+> termination, causing out-of-bounds
+     reads from the heap.
+    </P
+><P
+>     Add a single minimum-length and NUL-presence guard at the top of each
+     handler.
+    </P
+><P
+>     Patch provided by Emond Papegaaij.
+    </P
+></LI
+><LI
+><P
+>     Bound <TT
+CLASS="LITERAL"
+>Execute</TT
+> body length and require NUL-terminated portal name. (Emond Papegaaij)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>Execute()</CODE
+> receives the message body verbatim from
+     <CODE
+CLASS="FUNCTION"
+>ProcessFrontendResponse()</CODE
+> and does not re-validate it. A
+     frontend can send a short body that causes out-of-bounds reads from the
+     heap.
+    </P
+><P
+>     Add two inline checks at the top of <CODE
+CLASS="FUNCTION"
+>Execute()</CODE
+>: reject
+     when <TT
+CLASS="VARNAME"
+>len</TT
+> is less than 5, and require the portal-name
+     <TT
+CLASS="LITERAL"
+>NUL</TT
+> to be present before the trailing
+     <TT
+CLASS="LITERAL"
+>int32</TT
+>.
+    </P
+><P
+>     Patch provided by Emond Papegaaij.
+    </P
+></LI
+><LI
+><P
+>     Fix typo in <TT
+CLASS="COMMAND"
+>pgproto</TT
+>'s error message. (Tatsuo Ishii)
+    </P
+><P
+>     Fix a copy and paste mistake in the error message.
+    </P
+></LI
+><LI
+><P
+>     Fix handling of negotiate protocol version message. (Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>ProcessNegotiateProtocol()</CODE
+> saves a
+     <TT
+CLASS="LITERAL"
+>NegotiateProtocolVersion</TT
+> message in a startup packet
+     when the initial connection to the backend is established. Part of the
+     message (unsupported optional messages) was not saved. This prevented
+     reusing the connection if the frontend checks unsupported optional messages
+     in the <TT
+CLASS="LITERAL"
+>NegotiateProtocol</TT
+> message.
+    </P
+><P
+>     This was discovered in <SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> 19 beta while
+     "greasing".
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/DDZ539Z6JWSB.1BF62QDLBANQA%40jeltef.nl"
+TARGET="_top"
+>Re: libpq: Bump protocol version to version 3.2 at least until the first/second beta</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix possible buffer overrun. (Tatsuo Ishii)
+    </P
+><P
+>     If the cancel key length is negative, a buffer overrun was possible in
+     authentication.
+    </P
+><P
+>     Problem detected by Coverity.
+    </P
+></LI
+><LI
+><P
+>     Fix <CODE
+CLASS="FUNCTION"
+>terminate_all_childrens()</CODE
+> to not block in <CODE
+CLASS="FUNCTION"
+>waitpid()</CODE
+>. (Tatsuo Ishii)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>terminate_all_childrens()</CODE
+> waits for a child to exit
+     using <CODE
+CLASS="FUNCTION"
+>waitpid()</CODE
+> without the <TT
+CLASS="LITERAL"
+>WNOHANG</TT
+>
+     option. This could hang in <CODE
+CLASS="FUNCTION"
+>waitpid()</CODE
+>. Use
+     <TT
+CLASS="LITERAL"
+>WNOHANG</TT
+> to avoid the hang.
+    </P
+></LI
+><LI
+><P
+>     Fix <TT
+CLASS="LITERAL"
+>Describe</TT
+> to not raise a <TT
+CLASS="LITERAL"
+>FATAL</TT
+> error with nonexistent prepared statement. (Tatsuo Ishii)
+    </P
+><P
+>     Previously <CODE
+CLASS="FUNCTION"
+>Describe()</CODE
+> threw a <TT
+CLASS="LITERAL"
+>FATAL</TT
+>
+     error (and disconnected the session) if a nonexistent prepared statement
+     was provided. This is incompatible with
+     <SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+> since it returns an
+     <TT
+CLASS="LITERAL"
+>ERROR</TT
+> response and clients can continue the session in
+     this case.
+    </P
+><P
+>     To fix this, create a dummy query context so that the
+     <TT
+CLASS="LITERAL"
+>Describe</TT
+> message is sent to the primary node and an
+     error response is returned from <SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+>.
+    </P
+><P
+>     Problem reported by apkipa.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/169"
+TARGET="_top"
+>Pgpool closes a frontend connection after a Describe of a nonexistent named prepared statement #169</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix segfault when a watchdog sync changes the primary under running children. (Emond Papegaaij)
+    </P
+><P
+>     <CODE
+CLASS="FUNCTION"
+>sync_backend_from_watchdog()</CODE
+> applies a failover
+     performed by the leader watchdog node. Unlike
+     <CODE
+CLASS="FUNCTION"
+>failover()</CODE
+> it did not set
+     Req_info-&#62;switching, so a child processing a query
+     meanwhile could get the new primary node and dereference a
+     <TT
+CLASS="LITERAL"
+>NULL</TT
+> connection slot.
+    </P
+><P
+>     Set Req_info-&#62;switching while syncing, as <CODE
+CLASS="FUNCTION"
+>failover()</CODE
+>
+     does, so children wait for the sync to finish or to be killed.
+     Raise the failover interrupt when the sync ends with requests queued.
+    </P
+><P
+>     Patch provided by Emond Papegaaij.
+    </P
+></LI
+><LI
+><P
+>     Fix extended-protocol <TT
+CLASS="COMMAND"
+>DISCARD ALL</TT
+> and statement reuse after <TT
+CLASS="COMMAND"
+>DISCARD PLANS</TT
+>. (Taiki Koshino)
+    </P
+><P
+>     Defer <TT
+CLASS="COMMAND"
+>DISCARD ALL</TT
+> cleanup to avoid a
+     "no query context" error and session disconnection.
+     Preserve prepared statement records after <TT
+CLASS="COMMAND"
+>DISCARD PLANS</TT
+>
+     so that subsequent <TT
+CLASS="LITERAL"
+>Bind</TT
+> messages can reuse them.
+    </P
+><P
+>     Problem reported by apkipa.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/175"
+TARGET="_top"
+>Pgpool closes the frontend for extended-protocol DISCARD ALL #175</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix <TT
+CLASS="LITERAL"
+>SQLSTATE</TT
+> for <TT
+CLASS="LITERAL"
+>Bind</TT
+> referencing a nonexistent prepared statement. (Taiki Koshino)
+    </P
+><P
+>     Return SQLSTATE <TT
+CLASS="LITERAL"
+>26000</TT
+>
+     (<TT
+CLASS="LITERAL"
+>invalid_sql_statement_name</TT
+>) instead of
+     <TT
+CLASS="LITERAL"
+>XX000</TT
+> when <TT
+CLASS="LITERAL"
+>Bind</TT
+> references a
+     nonexistent prepared statement, matching
+     <SPAN
+CLASS="PRODUCTNAME"
+>PostgreSQL</SPAN
+>.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/180"
+TARGET="_top"
+>Bind returns XX000 instead of 26000 for a nonexistent prepared statement #180</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix lifecheck buffer overrun. (Tatsuo Ishii)
+    </P
+><P
+>     Align the state-name buffer sizes in watchdog lifecheck to prevent
+     possible buffer overruns. Also replace <CODE
+CLASS="FUNCTION"
+>strcpy()</CODE
+>
+     with <CODE
+CLASS="FUNCTION"
+>strlcpy()</CODE
+> and correct the size of
+     <TT
+CLASS="VARNAME"
+>WDNodeInfo.nodeName</TT
+>.
+    </P
+></LI
+><LI
+><P
+>     Reject negative read length in <CODE
+CLASS="FUNCTION"
+>pool_read2()</CODE
+>. (Tatsuo Ishii)
+    </P
+><P
+>     Reject negative read lengths in <CODE
+CLASS="FUNCTION"
+>pool_read2()</CODE
+>.
+     Malformed backend messages could otherwise cause data from a
+     previous response on the same connection to be forwarded to the
+     frontend. Zero-length reads retain their existing behavior.
+    </P
+><P
+>     Problem reported by Emond Papegaaij and Claude code.
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12444"
+>A.1.2. Documents</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     Clarify that changes to <TT
+CLASS="FILENAME"
+>pool_hba.conf</TT
+> can be applied by reloading the configuration. (Bo Peng)
+    </P
+></LI
+><LI
+><P
+>     Add restriction on libpq's <TT
+CLASS="VARNAME"
+>target_session_attrs</TT
+>. (Tatsuo Ishii)
+    </P
+><P
+>     Clarify why <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> cannot handle
+     <TT
+CLASS="VARNAME"
+>target_session_attrs</TT
+> well.
+    </P
+></LI
+><LI
+><P
+>     Modify release note for an incorrect contributor name. (Taiki Koshino)
+    </P
+></LI
+><LI
+><P
+>     Enhance note of <A
+HREF="runtime-config-connection.html#GUC-ALLOW-CLEAR-TEXT-FRONTEND-AUTH"
+>allow_clear_text_frontend_auth</A
+>. (Tatsuo Ishii)
+    </P
+><P
+>     This commit clarifies the note of
+     <A
+HREF="runtime-config-connection.html#GUC-ALLOW-CLEAR-TEXT-FRONTEND-AUTH"
+>allow_clear_text_frontend_auth</A
+> when
+     <A
+HREF="runtime-config-connection.html#GUC-ENABLE-POOL-HBA"
+>enable_pool_hba</A
+> is enabled.
+    </P
+></LI
+><LI
+><P
+>     Clarify description about <TT
+CLASS="LITERAL"
+>ParameterStatus</TT
+> in "Restriction" section. (Tatsuo Ishii)
+    </P
+><P
+>     Problem reported by Yugo Nagata.
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN12468"
+>A.1.3. Regression Tests</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     Fix 135.describe_bugs. (Tatsuo Ishii)
+    </P
+><P
+>     The test compared a test result against the expected result as text. They
+     include source code lines which could differ. To fix this, remove source
+     code dependent strings.
+    </P
+></LI
+><LI
+><P
+>     Stabilize 038.pcp_commands. (Tatsuo Ishii)
+    </P
+><P
+>     The test creates an extension while testing. However, sometimes replication
+     lag made the test fail. To fix this, use synchronous replication.
+    </P
+></LI
+><LI
+><P
+>     Stabilize 020.allow_clear_text_frontend_auth and 022.pool_passwd_alternative_auth. (Tatsuo Ishii)
+    </P
+><P
+>     These tests use asynchronous streaming replication, which sometimes allows
+     pgpool to read stale data from a standby and makes the tests fail because
+     the test user is not seen on the standby yet. To fix it,
+     set synchronous replication.
+    </P
+></LI
+><LI
+><P
+>     Stabilize 021.pool_passwd_auth. (Tatsuo Ishii)
+    </P
+><P
+>     The test uses asynchronous streaming replication, which sometimes allows
+     pgpool to read stale data from a standby and makes the test fail because
+     the test user is not seen on the standby yet. To fix it,
+     set synchronous replication.
+    </P
+></LI
+><LI
+><P
+>     Stabilize 006.memqcache regression test. (Tatsuo Ishii)
+    </P
+><P
+>     The test occasionally failed because <TT
+CLASS="COMMAND"
+>pgproto</TT
+> was
+     terminated by the timeout command before processing an error response.
+     Increase the timeout from 1 to 5 seconds.
+    </P
+></LI
+></UL
+></DIV
+></DIV
+><DIV
+CLASS="NAVFOOTER"
+><HR
+ALIGN="LEFT"
+WIDTH="100%"><TABLE
+SUMMARY="Footer navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="P"
+>Prev</A
+></TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="index.html"
+ACCESSKEY="H"
+>Home</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+><A
+HREF="release-4-7-3.html"
+ACCESSKEY="N"
+>Next</A
+></TD
+></TR
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+>Release Notes</TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>Up</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+>Release 4.7.3</TD
+></TR
+></TABLE
+></DIV
+></BODY
+></HTML
+>

@@ -9,7 +9,7 @@ CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
 REV="MADE"
 HREF="mailto:pgsql-docs@postgresql.org"><LINK
 REL="HOME"
-TITLE="Pgpool-II 4.7.2 文書"
+TITLE="Pgpool-II 4.7.4 文書"
 HREF="index.html"><LINK
 REL="UP"
 TITLE="サーバの設定"
@@ -26,7 +26,7 @@ HREF="stylesheet.css"><META
 HTTP-EQUIV="Content-Type"
 CONTENT="text/html; charset=utf-8"><META
 NAME="creation"
-CONTENT="2026-06-04T00:46:58"></HEAD
+CONTENT="2026-12-09T01:48:41"></HEAD
 ><BODY
 CLASS="SECT1"
 ><DIV
@@ -44,7 +44,7 @@ ALIGN="center"
 VALIGN="bottom"
 ><A
 HREF="index.html"
->Pgpool-II 4.7.2 文書</A
+>Pgpool-II 4.7.4 文書</A
 ></TH
 ></TR
 ><TR
@@ -766,14 +766,11 @@ CLASS="PRODUCTNAME"
 >がフロントエンドクライアントとクリアテキストパスワード認証を行い、クライアントから平文形式のパスワードを取得しバックエンド認証のために使用することを許可します。
      </P
 ><P
->&#13;      
-      デフォルトは<TT
+>      デフォルトは<TT
 CLASS="LITERAL"
 >false</TT
 >です。
-     </P
-><P
->      
+      
       このパラメータは<SPAN
 CLASS="PRODUCTNAME"
 >Pgpool-II</SPAN
@@ -786,14 +783,22 @@ CLASS="NOTE"
 ><P
 ><B
 >注意: </B
->       
-       <TT
-CLASS="LITERAL"
->allow_clear_text_frontend_auth</TT
->は<A
+>       <A
 HREF="runtime-config-connection.html#GUC-ENABLE-POOL-HBA"
 >enable_pool_hba</A
->が有効でない場合のみ機能します。
+>が<TT
+CLASS="LITERAL"
+>true</TT
+>の場合は、<TT
+CLASS="VARNAME"
+>allow_clear_text_frontend_auth</TT
+>が<TT
+CLASS="LITERAL"
+>true</TT
+>でも、<SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>がフロントエンドクライアントとクリアテキストパスワード認証を行い、クライアントから平文形式のパスワードを取得しバックエンド認証のために使用することを許可しません。
       </P
 ></BLOCKQUOTE
 ></DIV
