@@ -12,18 +12,24 @@
 #  4) с ключом -c: gear-commit и сборка всех вариантов из .gear/variants с
 #     выкладкой (~/claude-desktop/git/RPM/build-gear.sh pgpool-II-postgrespro).
 #
-# Запуск: ./update-sources.sh [-c] [-v ВЕРСИЯ]
+# pgpool.net иногда отдаёт архив со скоростью ~0 (обрыв на 12 КБ); тогда
+# берётся тот же архив из Debian (pgpool2_<версия>.orig.tar.gz, совпадает
+# байт в байт) или файл, указанный ключом -f.
+#
+# Запуск: ./update-sources.sh [-c] [-v ВЕРСИЯ] [-f АРХИВ]
 NAME=pgpool-II
 TAGS_URL=https://git.postgresql.org/git/pgpool2.git
 DIR=pgpool-II
 
 COMMIT=0
 VER=""
-while getopts cv: o; do
+FILE=""
+while getopts cv:f: o; do
 	case "$o" in
 		c) COMMIT=1 ;;
 		v) VER="$OPTARG" ;;
-		*) echo "usage: $0 [-c] [-v VERSION]" >&2; exit 2 ;;
+		f) FILE="$(readlink -f "$OPTARG")" ;;
+		*) echo "usage: $0 [-c] [-v VERSION] [-f ARCHIVE]" >&2; exit 2 ;;
 	esac
 done
 
@@ -46,11 +52,20 @@ fi
 
 T="$(mktemp -d "${TMPDIR:-/tmp}/$NAME-src.XXXXXX")"
 trap 'rm -rf "$T"' EXIT
-curl -fsSL --retry 5 --retry-all-errors --connect-timeout 30 --speed-limit 1000 --speed-time 60 -o "$T/$NAME-$VER.tar.gz" "https://www.pgpool.net/source/$NAME-$VER.tar.gz"
+A="$T/$NAME-$VER.tar.gz"
+if [ -n "$FILE" ]; then
+	cp "$FILE" "$A"
+else
+	curl -fsSL --retry 2 --connect-timeout 30 --speed-limit 1000 --speed-time 60 -o "$A" \
+		"https://www.pgpool.net/source/$NAME-$VER.tar.gz" ||
+	curl -fsSL --retry 3 --connect-timeout 30 -o "$A" \
+		"https://deb.debian.org/debian/pool/main/p/pgpool2/pgpool2_$VER.orig.tar.gz"
+fi
+tar tzf "$A" | grep -q "^$NAME-$VER/configure$" || { echo "$A: not a $NAME-$VER release tarball" >&2; exit 1; }
 
 # ветка upstream: содержимое архива
 git switch -q upstream
-gear-update -f -t tar "$T/$NAME-$VER.tar.gz" "$DIR"
+gear-update -f -t tar "$A" "$DIR"
 git add -A "$DIR"
 git commit -qm "$DIR $VER (upstream)"
 git tag "v$VER"
