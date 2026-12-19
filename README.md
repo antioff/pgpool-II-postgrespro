@@ -68,7 +68,7 @@ cd ~/claude-desktop/git/RPM/pgpool-II-postgrespro
 
 ### Вручную
 
-1. Скачать `https://www.pgpool.net/source/pgpool-II-<версия>.tar.gz`.
+1. Скачать `https://www.pgpool.net/source/pgpool-II-<версия>.tar.gz` (если pgpool.net обрывает загрузку: тот же архив `https://deb.debian.org/debian/pool/main/p/pgpool2/pgpool2_<версия>.orig.tar.gz`, sha256 в `.dsc` там же; скриптом `./update-sources.sh -f АРХИВ`).
 2. `git switch upstream`, `gear-update -f -t tar pgpool-II-<версия>.tar.gz pgpool-II`,
    `git commit`, `git tag v<версия>`.
 3. `git switch main && git merge upstream && gear-store-tags -ac`.
