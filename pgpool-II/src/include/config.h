@@ -294,7 +294,7 @@
 #define PACKAGE_NAME "pgpool-II"
 
 /* Define to the full name and version of this package. */
-#define PACKAGE_STRING "pgpool-II 4.7.2"
+#define PACKAGE_STRING "pgpool-II 4.7.4"
 
 /* Define to the one symbol short name of this package. */
 #define PACKAGE_TARNAME "pgpool-II"
@@ -303,7 +303,7 @@
 #define PACKAGE_URL ""
 
 /* Define to the version of this package. */
-#define PACKAGE_VERSION "4.7.2"
+#define PACKAGE_VERSION "4.7.4"
 
 /* Define as the return type of signal handlers (`int' or `void'). */
 #define RETSIGTYPE void
@@ -362,7 +362,7 @@
 /* #undef USE_TABLE_LOCK */
 
 /* Version number of package */
-#define VERSION "4.7.2"
+#define VERSION "4.7.4"
 
 /* Define WORDS_BIGENDIAN to 1 if your processor stores words with the most
    significant byte first (like Motorola and SPARC, unlike Intel). */

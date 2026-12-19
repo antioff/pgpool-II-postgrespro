@@ -306,9 +306,9 @@
        primary server and <literal>on</literal> on standby
        servers. Problem is, <productname>Pgpool-II</productname> has
        to return client only one of them. In this case it chooses the
-       value reported by the primary
-       server. So <function>PQParameterStatus</function> will
-       return <literal>off</literal>. On the other hand, when the
+       value reported by the main
+       server (the smallest node id which is not down). So <function>PQParameterStatus</function> will
+       return <literal>off</literal> if node 0 is primary and is not down. On the other hand, when the
        client issues <literal>show in_hot_standby</literal>, the
        returned value can either <literal>on</literal>
        or <literal>off</literal> depending on which is the load
@@ -361,6 +361,27 @@
        for <function>set_config</function>, load balancing should be
        disabled in the whole session).  You can avoid the issue by
        sacrificing performance.
+     </para>
+    </listitem>
+   </varlistentry>
+
+   <varlistentry>
+    <term>target_session_attrs</term>
+    <listitem>
+     <para>
+      Do not set libpq's connection parameter <literal>target_session_attrs2</literal> to other than <literal>any</literal> to connect to <productname>Pgpool-II</productname>.
+      <literal>target_session_attrs</literal> is a libpq's feature to select <productname>PostgreSQL</productname> to connect to by specifying its kind.
+      For example, if <literal>target_session_attrs</literal> is set to <literal>primary</literal>, libpq will check in_hot_standby ParameterStatus value while connecting to <productname>Pgpool-II</productname> to make sure that it is off.
+      <productname>Pgpool-II</productname> always returns the value of the main server (the smallest node id server which is not in down status).
+      If the node 0 is the main server and it's a standby by chance, libpq will receive in_hot_standby = on, which is not the expected value (in_hot_standby = off). Therefore it's treated as an error in libpq side.
+     </para>
+     <para>
+      What happens if <literal>target_session_attrs</literal> = read-only and
+      the node 0 is the main server and it's a standby? In this case libpq can
+      connect to <productname>Pgpool-II</productname> normally. However, even
+      if a write query is sent, it does not raise an error
+      as <productname>Pgpool-II</productname> redirects the query to
+      primary. This may be an unexpected behavior for libpq applications.
      </para>
     </listitem>
    </varlistentry>

@@ -9,7 +9,7 @@ CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
 REV="MADE"
 HREF="mailto:pgsql-docs@postgresql.org"><LINK
 REL="HOME"
-TITLE="pgpool-II 4.7.2 Documentation"
+TITLE="pgpool-II 4.7.4 Documentation"
 HREF="index.html"><LINK
 REL="UP"
 TITLE="Server Configuration"
@@ -26,7 +26,7 @@ HREF="stylesheet.css"><META
 HTTP-EQUIV="Content-Type"
 CONTENT="text/html; charset=ISO-8859-1"><META
 NAME="creation"
-CONTENT="2026-06-04T00:46:12"></HEAD
+CONTENT="2026-12-09T01:48:29"></HEAD
 ><BODY
 CLASS="SECT1"
 ><DIV
@@ -44,7 +44,7 @@ ALIGN="center"
 VALIGN="bottom"
 ><A
 HREF="index.html"
->pgpool-II 4.7.2 Documentation</A
+>pgpool-II 4.7.4 Documentation</A
 ></TH
 ></TR
 ><TR
@@ -821,13 +821,28 @@ CLASS="NOTE"
 ><P
 ><B
 >Note: </B
->       <TT
-CLASS="LITERAL"
->allow_clear_text_frontend_auth</TT
-> only works when <A
+>       If <A
 HREF="runtime-config-connection.html#GUC-ENABLE-POOL-HBA"
 >enable_pool_hba</A
-> is not enabled
+> is <TT
+CLASS="LITERAL"
+>true</TT
+>, it
+       is not allowed for <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> to use
+       clear-text-password authentication with frontend clients to get the
+       password in plain text form from the client and use it for backend
+       authentication even
+       if <TT
+CLASS="VARNAME"
+>allow_clear_text_frontend_auth</TT
+>
+       is <TT
+CLASS="LITERAL"
+>true</TT
+>.
       </P
 ></BLOCKQUOTE
 ></DIV

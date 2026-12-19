@@ -170,6 +170,7 @@ static void kill_all_children(int sig);
 static pid_t fork_follow_child(int old_main_node, int new_primary, int old_primary);
 static int	read_status_file(bool discard_status);
 static RETSIGTYPE exit_handler(int sig);
+static void do_shutdown(int sig);
 static RETSIGTYPE reap_handler(int sig);
 static RETSIGTYPE sigusr1_handler(int sig);
 static void sigusr1_interrupt_processor(void);
@@ -185,6 +186,7 @@ static void terminate_all_childrens(int sig);
 static void system_will_go_down(int code, Datum arg);
 static char *process_name_from_pid(pid_t pid);
 static void sync_backend_from_watchdog(void);
+static void finish_sync_backend_from_watchdog(void);
 static void update_backend_quarantine_status(void);
 static int	get_server_version(POOL_CONNECTION_POOL_SLOT **slots, int node_id);
 static void get_info_from_conninfo(char *conninfo, char *host, int hostlen, char *port, int portlen);
@@ -252,6 +254,12 @@ volatile sig_atomic_t reload_config_request = 0;
 static volatile sig_atomic_t sigusr1_request = 0;
 static volatile sig_atomic_t sigchld_request = 0;
 static volatile sig_atomic_t wakeup_request = 0;
+static volatile sig_atomic_t main_exit_request = 0;	/* set by exit_handler;
+												 * carries the captured signal
+												 * number (SIGTERM/INT/QUIT)
+												 * so the main loop can
+												 * perform the (non-async-safe)
+												 * shutdown work itself. */
 
 static int	pipe_fds[2];		/* for delivering signals */
 
@@ -268,7 +276,9 @@ static pid_t pgpool_logger_pid = 0; /* pid for pgpool_logger process */
 static pid_t wd_lifecheck_pid = 0;	/* pid for child process handling watchdog
 									 * lifecheck */
 
-BACKEND_STATUS *my_backend_status[MAX_NUM_BACKENDS];	/* Backend status buffer */
+/* Backend status buffer */
+volatile BACKEND_STATUS *my_backend_status[MAX_NUM_BACKENDS];
+
 int			my_main_node_id;	/* Main node id buffer */
 
 /*
@@ -340,7 +350,7 @@ PgpoolMain(bool discard_status, bool clear_memcache_oidmaps)
 			ereport(FATAL,
 					(errmsg("failed to allocate memory in startup process")));
 
-		snprintf(un_addrs[i].sun_path, sizeof(un_addrs[i].sun_path), "%s", unix_domain_socket_path);
+		snprintf(un_addrs[num_unix_fds].sun_path, sizeof(un_addrs[num_unix_fds].sun_path), "%s", unix_domain_socket_path);
 		num_unix_fds++;
 	}
 
@@ -371,7 +381,7 @@ PgpoolMain(bool discard_status, bool clear_memcache_oidmaps)
 			ereport(FATAL,
 					(errmsg("failed to allocate memory in startup process")));
 
-		snprintf(pcp_un_addrs[i].sun_path, sizeof(pcp_un_addrs[i].sun_path), "%s", unix_domain_socket_path);
+		snprintf(pcp_un_addrs[num_pcp_fds].sun_path, sizeof(pcp_un_addrs[num_pcp_fds].sun_path), "%s", unix_domain_socket_path);
 		num_pcp_fds++;
 	}
 
@@ -706,6 +716,13 @@ PgpoolMain(bool discard_status, bool clear_memcache_oidmaps)
 			POOL_SETMASK(&UnBlockSig);
 			r = pool_pause(&t);
 			POOL_SETMASK(&BlockSig);
+
+			/*
+			 * If a SIGTERM/SIGINT/SIGQUIT was queued by exit_handler,
+			 * service it immediately rather than waiting another tick.
+			 */
+			if (main_exit_request)
+				do_shutdown(main_exit_request);
 
 			if (pool_config->process_management == PM_DYNAMIC)
 				service_child_processes();
@@ -1274,7 +1291,7 @@ terminate_all_childrens(int sig)
 	{
 		int			ret_pid;
 
-		wpid = waitpid(-1, &ret_pid, 0);
+		wpid = waitpid(-1, &ret_pid, WNOHANG);
 		if (wpid > 0)
 			terminated_count++;
 	} while (terminated_count < killed_count &&
@@ -1289,12 +1306,87 @@ terminate_all_childrens(int sig)
 
 
 /*
- * Pgpool main process exit handler
+ * Pgpool main process exit handler.
+ *
+ * This handler runs in async-signal context: it MUST only call
+ * async-signal-safe primitives (POSIX 2024 2.4.3).  ereport(),
+ * pool_semaphore_lock(), MemoryContext operations, blocking waitpid()
+ * and exit(3) (atexit chain + stdio flush) are all unsafe here.  In a
+ * previous version this body did the full shutdown inline, which could
+ * deadlock or corrupt heap state when SIGTERM/SIGINT/SIGQUIT arrived
+ * while PT_MAIN was inside ereport(), palloc(), or another semop.
+ *
+ * The handler now only records the requested signal number into a
+ * sig_atomic_t flag and writes one byte to the self-pipe so the main
+ * loop's select() returns.  The actual shutdown is performed
+ * synchronously by do_shutdown() from the main loop, where calling
+ * non-async-safe code is permitted.
+ *
+ * If the same signal is delivered to a forked child that has not yet
+ * reset this handler, fall through to proc_exit() unchanged.
  */
 static RETSIGTYPE exit_handler(int sig)
 {
-	int		   *walk;
 	int			save_errno = errno;
+
+	/*
+	 * this could happen in a child process if a signal has been sent before
+	 * resetting signal handler.  proc_exit() ultimately reduces to _exit()
+	 * for non-PT_MAIN processes; calling it from a handler in a child that
+	 * hasn't yet rewired its own handlers is the historical behaviour.
+	 */
+	if (getpid() != mypid)
+	{
+		proc_exit(0);
+		errno = save_errno;
+		return;
+	}
+
+	if (sig != SIGTERM && sig != SIGINT && sig != SIGQUIT)
+	{
+		errno = save_errno;
+		return;
+	}
+
+	/*
+	 * Record the signal for the main loop.  Repeated signals coalesce; the
+	 * first one wins, which matches the previous "exiting" guard.
+	 */
+	if (main_exit_request == 0)
+		main_exit_request = sig;
+
+	/* Wake up the main loop if the self-pipe is set up. */
+	if (pipe_fds[1])
+	{
+		/*
+		 * write() is async-signal-safe.  We deliberately ignore the
+		 * return value: if the pipe is full the main loop will pick the
+		 * flag up on its next select() wake-up anyway.
+		 *
+		 * We do not use "(void) write()" here because it warns "warning:
+		 * ignoring return value of write declared with attribute
+		 * warn_unused_result [-Wunused-result] on gcc -O2 -Wall and some
+		 * platforms enabling _FORTIFY_SOURCE.
+		 */
+		ssize_t		w = write(pipe_fds[1], "\0", 1);
+
+		(void) w;
+	}
+
+	errno = save_errno;
+}
+
+/*
+ * Synchronous shutdown body, invoked from the PT_MAIN main loop when
+ * main_exit_request has been set by exit_handler().  All the work that used
+ * to live inside the signal handler (ereport, pool_semaphore_lock,
+ * waitpid, kill of child group, exit(3)) lives here, in normal context
+ * where it is safe.
+ */
+static void
+do_shutdown(int sig)
+{
+	int		   *walk;
 
 	ereport(LOG,
 			(errmsg("exit handler called (signal: %d)", sig)));
@@ -1302,35 +1394,16 @@ static RETSIGTYPE exit_handler(int sig)
 	POOL_SETMASK(&AuthBlockSig);
 
 	/*
-	 * this could happen in a child process if a signal has been sent before
-	 * resetting signal handler
-	 */
-	if (getpid() != mypid)
-	{
-		POOL_SETMASK(&UnBlockSig);
-		proc_exit(0);
-	}
-
-	if (sig != SIGTERM && sig != SIGINT && sig != SIGQUIT)
-	{
-		POOL_SETMASK(&UnBlockSig);
-		errno = save_errno;
-		return;
-	}
-
-	/*
-	 * Check if another exit handler instance is already running.  It is
-	 * possible that exit_handler is interrupted in the middle by other
-	 * signal.
+	 * Check if another exit handler instance is already running.  Since the
+	 * shutdown now runs serially from the main loop this is mostly a
+	 * belt-and-braces guard, but cheap and harmless to keep.
 	 */
 	if (exiting)
 	{
 		POOL_SETMASK(&UnBlockSig);
-		errno = save_errno;
 		return;
 	}
 
-	/* Check to make sure that other exit handler is not running */
 	pool_semaphore_lock(MAIN_EXIT_HANDLER_SEM);
 	if (exiting == 0)
 	{
@@ -1343,7 +1416,6 @@ static RETSIGTYPE exit_handler(int sig)
 		ereport(LOG,
 				(errmsg("exit handler (signal: %d) called. but exit handler is already in progress", sig)));
 		POOL_SETMASK(&UnBlockSig);
-		errno = save_errno;
 		return;
 	}
 
@@ -3130,7 +3202,8 @@ initialize_shared_mem_objects(bool clear_memcache_oidmaps)
 
 	for (i = 0; i < MAX_NUM_BACKENDS; i++)
 	{
-		my_backend_status[i] = &(BACKEND_INFO(i).backend_status);
+		my_backend_status[i] =
+			(volatile BACKEND_STATUS *) &(BACKEND_INFO(i).backend_status);
 	}
 
 	/* initialize Req_info */
@@ -3599,6 +3672,33 @@ update_backend_quarantine_status(void)
 }
 
 /*
+ * Let children use the backend status again after sync_backend_from_watchdog()
+ * has changed it.
+ */
+static void
+finish_sync_backend_from_watchdog(void)
+{
+	volatile POOL_REQUEST_INFO *req_info = Req_info;
+	bool		requests_pending;
+
+	pool_semaphore_lock(REQUEST_INFO_SEM);
+	req_info->switching = false;
+	requests_pending = req_info->request_queue_tail != req_info->request_queue_head;
+	pool_semaphore_unlock(REQUEST_INFO_SEM);
+
+	/*
+	 * register_node_operation_request() does not wake us up for a request
+	 * queued while switching was set, because it expects failover() to be
+	 * processing the queue.  Process such requests now.
+	 */
+	if (requests_pending)
+	{
+		user1SignalSlot->signalFlags[SIG_FAILOVER_INTERRUPT] = true;
+		sigusr1_request = 1;
+	}
+}
+
+/*
  * The function fetch the current status of all configured backend
  * nodes from the LEADER/COORDINATOR watchdog Pgpool-II and synchronize the
  * local backend states with the cluster wide status of each node.
@@ -3656,6 +3756,17 @@ sync_backend_from_watchdog(void)
 	ereport(DEBUG1,
 			(errmsg("primary node on leader watchdog node \"%s\" is %d", backendStatus->nodeName, backendStatus->primary_node_id)));
 
+	/*
+	 * Changing the backend status and the primary node id below is a
+	 * failover performed on behalf of the leader watchdog node, so tell the
+	 * children it is in progress, as failover() does.  A child that looks up
+	 * the main or primary node in the meantime waits in
+	 * pool_virtual_main_db_node_id() until we are done or until it is killed
+	 * below.  Otherwise a child may pick a new primary node that its session
+	 * has no connection to, for example because that node was down when the
+	 * session started, and dereference a NULL connection slot.
+	 */
+	Req_info->switching = true;
 
 	/*
 	 * update the local backend status Also remove quarantine flags
@@ -3669,7 +3780,8 @@ sync_backend_from_watchdog(void)
 			{
 				BACKEND_INFO(i).backend_status = CON_DOWN;
 				pool_set_backend_status_changed_time(i);
-				my_backend_status[i] = &(BACKEND_INFO(i).backend_status);
+				my_backend_status[i] =
+					(volatile BACKEND_STATUS *) &(BACKEND_INFO(i).backend_status);
 				reload_master_node_id = true;
 				node_status_was_changed_to_down = true;
 				ereport(LOG,
@@ -3688,7 +3800,8 @@ sync_backend_from_watchdog(void)
 
 				BACKEND_INFO(i).backend_status = CON_CONNECT_WAIT;
 				pool_set_backend_status_changed_time(i);
-				my_backend_status[i] = &(BACKEND_INFO(i).backend_status);
+				my_backend_status[i] =
+					(volatile BACKEND_STATUS *) &(BACKEND_INFO(i).backend_status);
 				reload_master_node_id = true;
 
 				ereport(LOG,
@@ -3768,7 +3881,10 @@ sync_backend_from_watchdog(void)
 
 	/* We don't need to do anything else if the Pgpool-II is starting up */
 	if (processState == INITIALIZING)
+	{
+		finish_sync_backend_from_watchdog();
 		return;
+	}
 
 	/*
 	 * Decide if All or subset of the Pgpool-II children needs immediate
@@ -3782,6 +3898,7 @@ sync_backend_from_watchdog(void)
 	{
 		ereport(LOG,
 				(errmsg("backend nodes status remains same after the sync from \"%s\"", backendStatus->nodeName)));
+		finish_sync_backend_from_watchdog();
 		return;
 	}
 	if (!STREAM)
@@ -3906,6 +4023,8 @@ sync_backend_from_watchdog(void)
 				process_info[i].need_to_restart = 1;
 		}
 	}
+
+	finish_sync_backend_from_watchdog();
 
 	/*
 	 * Send restart request to worker child.
@@ -5012,6 +5131,16 @@ void
 check_requests(void)
 {
 	sigset_t	sig;
+
+	/*
+	 * Shutdown request?  exit_handler() set main_exit_request to the captured
+	 * signal number; perform the actual (non-async-safe) shutdown here, in
+	 * normal context.  do_shutdown() does not return.
+	 */
+	if (main_exit_request)
+	{
+		do_shutdown(main_exit_request);
+	}
 
 	/*
 	 * Waking child request?

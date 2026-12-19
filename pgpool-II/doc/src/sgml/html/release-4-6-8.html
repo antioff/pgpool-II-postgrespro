@@ -1,0 +1,1314 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<HTML
+><HEAD
+><TITLE
+>Release 4.6.8</TITLE
+><META
+NAME="GENERATOR"
+CONTENT="Modular DocBook HTML Stylesheet Version 1.79"><LINK
+REV="MADE"
+HREF="mailto:pgsql-docs@postgresql.org"><LINK
+REL="HOME"
+TITLE="pgpool-II 4.7.4 Documentation"
+HREF="index.html"><LINK
+REL="UP"
+TITLE="Release Notes"
+HREF="release.html"><LINK
+REL="PREVIOUS"
+TITLE="Release 4.6.9"
+HREF="release-4-6-9.html"><LINK
+REL="NEXT"
+TITLE="Release 4.6.7"
+HREF="release-4-6-7.html"><LINK
+REL="STYLESHEET"
+TYPE="text/css"
+HREF="stylesheet.css"><META
+HTTP-EQUIV="Content-Type"
+CONTENT="text/html; charset=ISO-8859-1"><META
+NAME="creation"
+CONTENT="2026-12-09T01:48:29"></HEAD
+><BODY
+CLASS="SECT1"
+><DIV
+CLASS="NAVHEADER"
+><TABLE
+SUMMARY="Header navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TH
+COLSPAN="4"
+ALIGN="center"
+VALIGN="bottom"
+><A
+HREF="index.html"
+>pgpool-II 4.7.4 Documentation</A
+></TH
+></TR
+><TR
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+TITLE="Release 4.6.9"
+HREF="release-4-6-9.html"
+ACCESSKEY="P"
+>Prev</A
+></TD
+><TD
+WIDTH="10%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>Up</A
+></TD
+><TD
+WIDTH="60%"
+ALIGN="center"
+VALIGN="bottom"
+>Appendix A. Release Notes</TD
+><TD
+WIDTH="20%"
+ALIGN="right"
+VALIGN="top"
+><A
+TITLE="Release 4.6.7"
+HREF="release-4-6-7.html"
+ACCESSKEY="N"
+>Next</A
+></TD
+></TR
+></TABLE
+><HR
+ALIGN="LEFT"
+WIDTH="100%"></DIV
+><DIV
+CLASS="SECT1"
+><H1
+CLASS="SECT1"
+><A
+NAME="RELEASE-4-6-8"
+>A.7. Release 4.6.8</A
+></H1
+><DIV
+CLASS="NOTE"
+><BLOCKQUOTE
+CLASS="NOTE"
+><P
+><B
+>Release Date: </B
+>2026-09-29</P
+></BLOCKQUOTE
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN13443"
+>A.7.1. Overview</A
+></H2
+><P
+>   This release contains security fixes for the following
+   vulnerabilities.
+  </P
+><P
+></P
+><UL
+><LI
+><P
+>     A vulnerability in watchdog message processing during failover
+     in <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> allows an attacker to
+     write an arbitrary 32-bit value to an arbitrary memory address
+     by sending a malformed message. (CVE-2026-92867)
+    </P
+><P
+>     An attacker can send a malformed failover request message to
+     watchdog in <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>, causing a value
+     to be written to an unintended memory address and resulting in
+     memory corruption.
+    </P
+><P
+>     All versions of <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> in the 3.5
+     through 4.2 series, 4.3.0 to 4.3.20, 4.4.0 to 4.4.17,
+     4.5.0 to 4.5.12, 4.6.0 to 4.6.7, and 4.7.0 to 4.7.2 are
+     affected. We strongly recommend upgrading to
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3, 4.6.8, 4.5.13,
+     4.4.18, or 4.3.21, or a later release in the corresponding
+     series. The unsupported 3.5 through 4.2 series will not receive
+     fixes. Users of these versions should upgrade to a supported
+     version containing the fix.
+    </P
+><P
+>     Alternatively, disable watchdog (<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>)
+     or restrict access to watchdog to trusted networks only.
+    </P
+><P
+>     The <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> project thanks Emond
+     Papegaaij for reporting this problem.
+    </P
+></LI
+><LI
+><P
+>     When a client connects to <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>
+     using certificate authentication,
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> does not properly handle
+     NUL bytes (\0) in the domain name in the Common Name (CN) field
+     of the client's X.509 certificate. This vulnerability allows a
+     malicious client to connect to the
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> server as another user
+     without a password. (CVE-2026-92868)
+    </P
+><P
+>     Client certificate authentication compares the Common Name (CN)
+     extracted from the client certificate with the connection
+     username. However, crafted certificates containing an embedded
+     NUL byte (\0) in the CN were not properly validated, allowing a
+     CN that does not actually match the username to be treated as a
+     valid match. By presenting such a certificate, an attacker may
+     be authenticated as a legitimate user when authentication
+     should have been rejected.
+    </P
+><P
+>     All versions of <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> in the 4.0
+     through 4.2 series, 4.3.0 to 4.3.20, 4.4.0 to 4.4.17,
+     4.5.0 to 4.5.12, 4.6.0 to 4.6.7, and 4.7.0 to 4.7.2 are
+     affected. We strongly recommend upgrading to
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3, 4.6.8, 4.5.13,
+     4.4.18, or 4.3.21, or a later release in the corresponding
+     series. The unsupported 4.0 through 4.2 series will not receive
+     fixes. Users of these versions should upgrade to a supported
+     version containing the fix.
+    </P
+><P
+>     Alternatively, use an authentication
+     method other than client certificate authentication.
+    </P
+><P
+>     The <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> project thanks Emond
+     Papegaaij for reporting this problem.
+    </P
+></LI
+><LI
+><P
+>     A vulnerability in watchdog message processing in
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> allows an attacker to
+     overwrite memory beyond the boundaries of fixed-size arrays
+     by sending a malformed message. (CVE-2026-92869)
+    </P
+><P
+>     An out-of-bounds write vulnerability exists in the watchdog
+     message parsing code that processes configuration information
+     received from watchdog peers in
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>. Upper-bound checks on the
+     lengths of the backend_desc and wd_nodes JSON arrays received
+     from watchdog peers are insufficient. Processing a crafted
+     message may therefore cause writes beyond fixed-size arrays.
+     Exploiting this vulnerability may cause a
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> process to crash or corrupt
+     its memory.
+    </P
+><P
+>     All versions of <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> in the 3.5
+     through 4.2 series, 4.3.0 to 4.3.20, 4.4.0 to 4.4.17,
+     4.5.0 to 4.5.12, 4.6.0 to 4.6.7, and 4.7.0 to 4.7.2 are
+     affected. We strongly recommend upgrading to
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3, 4.6.8, 4.5.13,
+     4.4.18, or 4.3.21, or a later release in the corresponding
+     series. The unsupported 3.5 through 4.2 series will not receive
+     fixes. Users of these versions should upgrade to a supported
+     version containing the fix.
+    </P
+><P
+>     Alternatively, disable watchdog
+     (<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>) or restrict access to
+     watchdog to trusted networks only.
+    </P
+><P
+>     The <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> project thanks Emond
+     Papegaaij for reporting this problem.
+    </P
+></LI
+><LI
+><P
+>     A vulnerability in the handling of failover messages by watchdog
+     in <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> allows writes of
+     arbitrary-length data to corrupt the stack and crash a
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> process. (CVE-2026-92870)
+    </P
+><P
+>     When wd_authkey is not configured, an attacker can send a
+     malformed failover message to watchdog in
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> and write arbitrary-length
+     data to the stack of the <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>
+     main process, causing the <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>
+     process to crash.
+    </P
+><P
+>     All versions of <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> in the 3.5
+     through 4.2 series, 4.3.0 to 4.3.20, 4.4.0 to 4.4.17,
+     4.5.0 to 4.5.12, 4.6.0 to 4.6.7, and 4.7.0 to 4.7.2 are
+     affected. We strongly recommend upgrading to
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3, 4.6.8, 4.5.13,
+     4.4.18, or 4.3.21, or a later release in the corresponding
+     series. The unsupported 3.5 through 4.2 series will not receive
+     fixes. Users of these versions should upgrade to a supported
+     version containing the fix.
+    </P
+><P
+>     Alternatively, disable watchdog (<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>) or
+     restrict access to watchdog to trusted networks only.
+    </P
+><P
+>     The <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> project thanks Emond
+     Papegaaij for reporting this problem.
+    </P
+></LI
+><LI
+><P
+>     A NULL pointer dereference vulnerability exists in watchdog
+     inter-node authentication in
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>. When an authentication key
+     is configured, crafted watchdog messages that omit
+     authentication information are not handled correctly. (CVE-2026-92871)
+    </P
+><P
+>     An attacker who can connect to the watchdog port may cause the
+     watchdog process on the target node to crash by sending a
+     crafted watchdog message that omits authentication information.
+    </P
+><P
+>     All versions of <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> in the 3.5
+     through 4.2 series, 4.3.0 to 4.3.20, 4.4.0 to 4.4.17,
+     4.5.0 to 4.5.12, 4.6.0 to 4.6.7, and 4.7.0 to 4.7.2 are
+     affected. We strongly recommend upgrading to
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3, 4.6.8, 4.5.13,
+     4.4.18, or 4.3.21, or a later release in the corresponding
+     series. The unsupported 3.5 through 4.2 series will not receive
+     fixes. Users of these versions should upgrade to a supported
+     version containing the fix.
+    </P
+><P
+>     Alternatively, disable watchdog (<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>) or
+     restrict access to watchdog to trusted networks only.
+    </P
+><P
+>     The <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> project thanks Emond
+     Papegaaij for reporting this problem.
+    </P
+></LI
+><LI
+><P
+>     An information disclosure vulnerability exists in the heartbeat
+     receiver process of <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>.
+     (CVE-2026-92872)
+    </P
+><P
+>     When the heartbeat receiver process of
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> receives a malformed
+     message, it may disclose information from stack memory through
+     log files.
+    </P
+><P
+>     All versions of <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> in the 3.5
+     through 4.2 series, 4.3.0 to 4.3.20, 4.4.0 to 4.4.17,
+     4.5.0 to 4.5.12, 4.6.0 to 4.6.7, and 4.7.0 to 4.7.2 are
+     affected. We strongly recommend upgrading to
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3, 4.6.8, 4.5.13,
+     4.4.18, or 4.3.21, or a later release in the corresponding
+     series. The unsupported 3.5 through 4.2 series will not receive
+     fixes. Users of these versions should upgrade to a supported
+     version containing the fix.
+    </P
+><P
+>     Alternatively, disable watchdog (<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>) or
+     use query-based life checking (<TT
+CLASS="LITERAL"
+>wd_lifecheck_method = 'query'</TT
+>)
+     instead of heartbeat.
+    </P
+><P
+>     The <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> project thanks Emond
+     Papegaaij for reporting this problem.
+    </P
+></LI
+><LI
+><P
+>     A vulnerability in watchdog promotion processing in
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> allows an attacker to bypass
+     authentication key checks and promote a watchdog node of their
+     choice to leader. (CVE-2026-92873)
+    </P
+><P
+>     In the promotion processing of watchdog, the cluster management
+     module of <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+>, an attacker can
+     bypass authentication key checks and promote a watchdog node of
+     their choice to leader.
+    </P
+><P
+>     All versions of <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> in the 3.5
+     through 4.2 series, 4.3.0 to 4.3.20, 4.4.0 to 4.4.17,
+     4.5.0 to 4.5.12, 4.6.0 to 4.6.7, and 4.7.0 to 4.7.2 are
+     affected. We strongly recommend upgrading to
+     <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> 4.7.3, 4.6.8, 4.5.13,
+     4.4.18, or 4.3.21, or a later release in the corresponding
+     series. The unsupported 3.5 through 4.2 series will not receive
+     fixes. Users of these versions should upgrade to a supported
+     version containing the fix.
+    </P
+><P
+>     Alternatively, disable watchdog (<TT
+CLASS="LITERAL"
+>use_watchdog = off</TT
+>) or
+     restrict access to watchdog to trusted networks only.
+    </P
+><P
+>     The <SPAN
+CLASS="PRODUCTNAME"
+>Pgpool-II</SPAN
+> project thanks Emond
+     Papegaaij for reporting this problem.
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN13535"
+>A.7.2. Bug fixes</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     Fix a compilation error. (Tatsuo Ishii)
+    </P
+><P
+>     Fix a compilation error on Rocky Linux 8 introduced by the
+     extended-query pipeline fix, where a declaration immediately
+     followed a label.
+    </P
+></LI
+><LI
+><P
+>     Fix premature Sync during extended-query pipelines. (Taiki Koshino)
+    </P
+><P
+>     Prevent internal <TT
+CLASS="LITERAL"
+>Sync</TT
+> messages from
+     prematurely committing an implicit transaction while an
+     extended-query pipeline is still in progress. Also coordinate
+     errors and transaction completion across backend nodes so that an
+     error later in a pipeline rolls back earlier changes.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/174"
+TARGET="_top"
+>Pgpool injects Sync before a pipelined Parse and drops temporary tables #174</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix a hang on deferred constraint errors in pipeline mode. (Taiki Koshino)
+    </P
+><P
+>     Keep the pending <TT
+CLASS="LITERAL"
+>Sync</TT
+> message when a backend
+     returns an <TT
+CLASS="LITERAL"
+>ErrorResponse</TT
+>, allowing processing
+     to continue through <TT
+CLASS="LITERAL"
+>ReadyForQuery</TT
+>. Previously,
+     a deferred constraint violation at commit time could make
+     Pgpool-II wait indefinitely for a Sync that the frontend had
+     already sent.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486B54CF8A848176B90539C94A42%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>[PATCH v1] Fix hang on deferred constraint errors in pipeline mode</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix inconsistent internal transaction handling in Parse. (Taiki Koshino)
+    </P
+><P
+>     Restrict internal transaction creation in
+     <CODE
+CLASS="FUNCTION"
+>Parse()</CODE
+> to replication mode, matching
+     <CODE
+CLASS="FUNCTION"
+>Bind()</CODE
+>. Previously, an autocommitted
+     extended-protocol UPDATE in raw mode could leave the connection
+     in a transaction.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/172"
+TARGET="_top"
+>Pgpool leaves an internal transaction open after autocommitted extended-protocol DML #172</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix response buffer pointer advancement in <CODE
+CLASS="FUNCTION"
+>do_error_execute_command()</CODE
+>. (Taiki Koshino)
+    </P
+><P
+>     Advance the saved-response buffer pointer by the actual response
+     body length rather than the size of the length field. This
+     prevents corruption of subsequent saved responses, including
+     after a zero-length response, in both protocol v2 and v3.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486821B656397FBCD72BE5394BF2%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>Fix response buffer pointer advancement in do_error_execute_command</A
+>
+    </P
+></LI
+><LI
+><P
+>     Check that a parse tree exists in <CODE
+CLASS="FUNCTION"
+>handle_query_context()</CODE
+>. (Tatsuo Ishii)
+    </P
+><P
+>     Check that a parse tree exists before accessing it in
+     <CODE
+CLASS="FUNCTION"
+>handle_query_context()</CODE
+>. This issue was
+     identified by Coverity.
+    </P
+></LI
+><LI
+><P
+>     Make the PCP worker shutdown signal handler only set flags. (Taiki Koshino)
+    </P
+><P
+>     Move PCP worker shutdown processing out of the signal handler and
+     into the main loop. The handler now records the shutdown request
+     only, avoiding unsafe logging and cleanup while other operations
+     are in progress.
+    </P
+><P
+>     Problem reported by Emond Papegaaij.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486805F1222F8F50767639094AE2%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>Convert pcp_worker die handler to flag-only.</A
+>
+    </P
+></LI
+><LI
+><P
+>     Make PCP parent signal handlers only set flags. (Taiki Koshino)
+    </P
+><P
+>     Move PCP parent shutdown and wakeup processing into the main
+     loop. Signal handlers now set flags rather than traversing or
+     modifying the worker list, preventing races that could cause
+     crashes or signals to be sent to reused process IDs.
+    </P
+><P
+>     Problem reported by Emond Papegaaij.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486FF7EC3D412F5D9B2E45F94AE2%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>Convert pcp_exit_handler and wakeup_handler_parent to flag-only.</A
+>
+    </P
+></LI
+><LI
+><P
+>     Move idle-connection cleanup from the signal handler to the main loop. (Taiki Koshino)
+    </P
+><P
+>     Make the child process SIGUSR1 handler record an idle-connection
+     cleanup request and perform the cleanup in the main loop. This
+     prevents connection and startup-packet memory from being freed
+     while the interrupted code is using it.
+    </P
+><P
+>     Problem reported by Emond Papegaaij.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/TY4PR01MB1737480CA247F6CCBD87C958694C22%40TY4PR01MB17374.jpnprd01.prod.outlook.com"
+TARGET="_top"
+>Convert close_idle_connection (SIGUSR1) to flag-only handler with main-loop processing.</A
+>
+    </P
+></LI
+><LI
+><P
+>     Make the lifecheck exit signal handler only set flags. (Taiki Koshino)
+    </P
+><P
+>     Move watchdog lifecheck child termination, memory cleanup, and
+     process exit out of the signal handler. The handler now records
+     the signal and sets flags while preserving
+     <TT
+CLASS="LITERAL"
+>errno</TT
+>, avoiding unsafe operations in signal
+     context.
+    </P
+><P
+>     Problem reported by Emond Papegaaij.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/OS9P286MB6486FF7EC3D412F5D9B2E45F94AE2%40OS9P286MB6486.JPNP286.PROD.OUTLOOK.COM"
+TARGET="_top"
+>Convert pcp_exit_handler and wakeup_handler_parent to flag-only.</A
+>
+    </P
+></LI
+><LI
+><P
+>     Add separators to query-cache keys to prevent collisions. (Taiki Koshino)
+    </P
+><P
+>     Insert NUL separators between the user, query, and database
+     fields when constructing query-cache keys, and hash the complete
+     buffer. Previously, concatenating these fields without separators
+     could produce identical keys for different inputs and return
+     cached results across users or databases.
+    </P
+><P
+>     Problem reported by Emond Papegaaij.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/TY4PR01MB17374DD1C2B89248B8714F84394C22%40TY4PR01MB17374.jpnprd01.prod.outlook.com"
+TARGET="_top"
+>Delimit query-cache key to prevent collisions</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix unsigned integer underflow in <CODE
+CLASS="FUNCTION"
+>inject_cached_message()</CODE
+>. (Taiki Koshino)
+    </P
+><P
+>     Validate cached message lengths before subtracting the header
+     size in <CODE
+CLASS="FUNCTION"
+>inject_cached_message()</CODE
+>. A length
+     smaller than the header could otherwise underflow to a large
+     unsigned value and terminate the session through a failed memory
+     allocation.
+    </P
+><P
+>     Problem reported by Emond Papegaaij.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/TY4PR01MB17374089B6E89C4B9F44817B094C22%40TY4PR01MB17374.jpnprd01.prod.outlook.com"
+TARGET="_top"
+>Fix unsigned underflow in inject_cached_message</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix an out-of-bounds buffer access in pgproto. (Tatsuo Ishii)
+    </P
+><P
+>     Check the input buffer length before testing for a continuation
+     line in <TT
+CLASS="LITERAL"
+>pgproto</TT
+>. This prevents an
+     out-of-bounds access detected by AddressSanitizer.
+    </P
+></LI
+><LI
+><P
+>     Reset removed configuration parameters to their defaults. (Taiki Koshino)
+    </P
+><P
+>     Reset reloadable parameters to their defaults when they are
+     removed or commented out in <TT
+CLASS="FILENAME"
+>pgpool.conf</TT
+>.
+     Previously, configuration reload retained their old values.
+     Values not loaded from the configuration file are left unchanged.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/164"
+TARGET="_top"
+>reload config issue #164</A
+>
+    </P
+></LI
+><LI
+><P
+>     Revert "Fix do_query to send sync rather than flush." (Tatsuo Ishii)
+    </P
+><P
+>     Revert the change that made <CODE
+CLASS="FUNCTION"
+>do_query()</CODE
+> send
+     <TT
+CLASS="LITERAL"
+>Sync</TT
+> instead of <TT
+CLASS="LITERAL"
+>Flush</TT
+>. That
+     change could prematurely commit an implicit pipeline transaction,
+     leaving earlier changes committed even when a later statement
+     failed.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/20260907.062521.1780975513572548706.ishii@postgresql.org"
+TARGET="_top"
+>Re: low level protocol, implicit transactions , "idle in transaction" issue</A
+>
+    </P
+></LI
+><LI
+><P
+>     Lower the debug message level to DEBUG5 in <CODE
+CLASS="FUNCTION"
+>get_health_check_stats()</CODE
+>. (Tatsuo Ishii)
+    </P
+><P
+>     Change an accidentally retained debug message in
+     <CODE
+CLASS="FUNCTION"
+>get_health_check_stats()</CODE
+> from LOG to DEBUG5.
+    </P
+><P
+>     Problem reported by seoktai-chun.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/171"
+TARGET="_top"
+>Leftover debug log "status_changed_time" floods the log in pool_process_reporting.c #171</A
+>
+    </P
+></LI
+><LI
+><P
+>     Lower the debug message level to DEBUG5 in <CODE
+CLASS="FUNCTION"
+>pool_temp_tables_delete()</CODE
+>. (Tatsuo Ishii)
+    </P
+><P
+>     Change an accidentally retained debug message in
+     <CODE
+CLASS="FUNCTION"
+>pool_temp_tables_delete()</CODE
+> from LOG to
+     DEBUG5.
+    </P
+></LI
+><LI
+><P
+>     Fix notice forwarding during authentication. (Tatsuo Ishii)
+    </P
+><P
+>     Forward backend notices safely during authentication, before the
+     session context is established. This fixes a FATAL error
+     triggered by the MD5 authentication notice emitted by PostgreSQL
+     19 and later.
+    </P
+><P
+>     Problem reported by harudini.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/168"
+TARGET="_top"
+>Regression test failures against PostgreSQL 19 beta #168</A
+>
+    </P
+></LI
+><LI
+><P
+>     Reverted change: make do_query send Sync rather than Flush. (Tatsuo Ishii)
+    </P
+><P
+>     This change attempted to close implicit transactions created by
+     internal queries by sending <TT
+CLASS="LITERAL"
+>Sync</TT
+> instead of
+     <TT
+CLASS="LITERAL"
+>Flush</TT
+>. It was subsequently reverted by commit
+     <TT
+CLASS="LITERAL"
+>961ce127f</TT
+> because it broke pipeline
+     transaction semantics; this behavior is not part of the final
+     release.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/25939319-d77c-4df9-9e65-dfb1637ccd33%40cloud.gatewaynet.com"
+TARGET="_top"
+>low level protocol, implicit transactions , "idle in transaction" issue</A
+>
+    </P
+></LI
+><LI
+><P
+>     Add missing volatile qualifiers. (Tatsuo Ishii)
+    </P
+><P
+>     Add the missing <TT
+CLASS="LITERAL"
+>volatile</TT
+> qualifiers to shared
+     backend-status accesses through
+     <TT
+CLASS="VARNAME"
+>my_backend_status</TT
+>. This prevents compiler
+     optimizations from causing stale status values to be used.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/20260701.101148.451717746326656928.ishii%40postgresql.org"
+TARGET="_top"
+>Adding volatile qualifier</A
+>
+    </P
+></LI
+><LI
+><P
+>     Reject invalid ErrorResponse lengths in <CODE
+CLASS="FUNCTION"
+>read_kind_from_backend()</CODE
+>. (Tatsuo Ishii)
+    </P
+><P
+>     Reject backend <TT
+CLASS="LITERAL"
+>ErrorResponse</TT
+> lengths smaller
+     than the length field in
+     <CODE
+CLASS="FUNCTION"
+>read_kind_from_backend()</CODE
+>. This prevents a
+     heap buffer overwrite and unsigned underflow when handling
+     malformed responses.
+    </P
+><P
+>     Problem reported by Emond Papegaaij.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/20260626.153227.1428186004607098961.ishii%40postgresql.org"
+TARGET="_top"
+>Reject sub-minimum ErrorResponse length in read_kind_from_backend.</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix a segmentation fault in <CODE
+CLASS="FUNCTION"
+>pool_do_auth()</CODE
+>. (Tatsuo Ishii)
+    </P
+><P
+>     Derive the local main node ID from the copied backend statuses
+     rather than independently copying the shared main node ID. This
+     prevents inconsistent state during failover from causing a NULL
+     connection dereference in <CODE
+CLASS="FUNCTION"
+>pool_do_auth()</CODE
+>.
+     Also add volatile qualifiers for shared-memory reads.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/CAGXsc%2BY7OKp93zSqt1WUCh7ABC7kyZqrxJPFA8AC1woB30S8EQ%40mail.gmail.com"
+TARGET="_top"
+>[PATCH] Segfault in pool_do_auth() when failover races with a new connection</A
+>
+    </P
+></LI
+><LI
+><P
+>     Avoid unsafe operations in the Pgpool-II main process signal
+     handler. (Tatsuo Ishii)
+    </P
+><P
+>     Move main-process shutdown work out of the SIGTERM, SIGINT, and
+     SIGQUIT handler. The handler now records the request and wakes
+     the main loop, which performs shutdown in normal process context.
+     This avoids crashes, hangs, or memory corruption caused by unsafe
+     operations in the signal handler.
+    </P
+><P
+>     Problem reported by Emond Papegaaij.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/20260608.103312.126925225500634683.ishii%40postgresql.org"
+TARGET="_top"
+>Fix signal handler in pgpool main</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix a query context use-after-free after a backend node shutdown. (Tatsuo Ishii)
+    </P
+><P
+>     Allocate query contexts in the session memory context so they
+     remain valid for the session-scoped sent and pending message
+     lists. Previously, a backend shutdown could cause the
+     query-processing loop to free contexts still referenced by these
+     lists, leading to a use-after-free and crash.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/CAGXsc%2BaFfv2_PUrEdCt8TousYP9dPmty3i%2B0mkJpWwVg%3DfVN%2BQ%40mail.gmail.com"
+TARGET="_top"
+>Use-after-free crash</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix a COPY IN hang in extended query mode. (Tatsuo Ishii)
+    </P
+><P
+>     Wait for the backend CopyInResponse before forwarding COPY data,
+     and allow the frontend Sync to be processed after CopyDone. This
+     fixes a hang when <TT
+CLASS="COMMAND"
+>COPY FROM STDIN</TT
+> is executed
+     using the extended query protocol in streaming replication mode.
+    </P
+><P
+>     Problem reported by liujinyang-highgo.
+    </P
+><P
+>     Discussion: <A
+HREF="https://github.com/pgpool/pgpool2/issues/162"
+TARGET="_top"
+>use QGis import data cause pgpool hang. #162</A
+>
+    </P
+></LI
+><LI
+><P
+>     Prevent pcp_node_info from hanging. (Tatsuo Ishii)
+    </P
+><P
+>     Copy the shared replication-state strings into local buffers
+     before calculating and sending a PCP node-info response.
+     Concurrent updates could otherwise make the declared packet
+     length differ from its payload and cause
+     <TT
+CLASS="COMMAND"
+>pcp_node_info</TT
+> to hang.
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/CAGXsc%2BZhGjwm%2BF42Xmt8Qn1qP_h7woipiV0WsY-e-P7W3ZG2OA%40mail.gmail.com"
+TARGET="_top"
+>Race condition in pcp_node_info can cause it to hang</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix a typo in a <CODE
+CLASS="FUNCTION"
+>read_kind_from_backend()</CODE
+> comment. (Tatsuo Ishii)
+    </P
+><P
+>     Discussion: <A
+HREF="https://www.postgresql.org/message-id/20260529.082051.533519450296185920.ishii%40postgresql.org"
+TARGET="_top"
+>Fix comment for read_kind_from_backend</A
+>
+    </P
+></LI
+><LI
+><P
+>     Fix query-cache handling with disable_load_balance_on_write.
+     (Tatsuo Ishii)
+    </P
+><P
+>     Track actual writes separately from the state used by
+     <TT
+CLASS="VARNAME"
+>disable_load_balance_on_write</TT
+>. This fixes
+     incorrect query-cache use when the parameter is set to
+     <TT
+CLASS="LITERAL"
+>trans_transaction</TT
+>,
+     <TT
+CLASS="LITERAL"
+>dml_adaptive</TT
+>, or <TT
+CLASS="LITERAL"
+>always</TT
+>.
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN13716"
+>A.7.3. Documents</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     Doc: Fix incorrect links. (Bo Peng)
+    </P
+></LI
+></UL
+></DIV
+><DIV
+CLASS="SECT2"
+><H2
+CLASS="SECT2"
+><A
+NAME="AEN13721"
+>A.7.4. Regression Tests</A
+></H2
+><P
+></P
+><UL
+><LI
+><P
+>     Test: enhance the 018.detach_primary regression test. (Tatsuo Ishii)
+    </P
+><P
+>     Wait explicitly for watchdog quorum in
+     <TT
+CLASS="LITERAL"
+>018.detach_primary</TT
+> before testing the
+     detachment of an invalid streaming replication primary node.
+    </P
+></LI
+><LI
+><P
+>     Test: stabilize the 006.memqcache regression test. (Tatsuo Ishii)
+    </P
+><P
+>     Use synchronous replication in the streaming replication tests in
+     <TT
+CLASS="LITERAL"
+>006.memqcache</TT
+>. This avoids intermittent
+     failures caused by replication delay, such as a newly created
+     role not yet being available on a standby.
+    </P
+></LI
+><LI
+><P
+>     Test: fix regress.sh to use a numeric PostgreSQL version number. (Tatsuo Ishii)
+    </P
+><P
+>     Remove nonnumeric suffixes from the PostgreSQL version used by
+     regression scripts, so development version strings such as
+     <TT
+CLASS="LITERAL"
+>20devel</TT
+> can be used in numeric comparisons.
+    </P
+></LI
+><LI
+><P
+>     Test: increase the test timeout from 300 to 360 seconds. (Tatsuo Ishii)
+    </P
+><P
+>     Increase the regression test timeout from 300 to 360 seconds to
+     accommodate longer runs of <TT
+CLASS="LITERAL"
+>006.memqcache</TT
+>.
+    </P
+></LI
+><LI
+><P
+>     Test: use wait_for_pgpool_startup instead of sleep. (Tatsuo Ishii)
+    </P
+><P
+>     Use <CODE
+CLASS="FUNCTION"
+>wait_for_pgpool_startup()</CODE
+> instead of a
+     fixed one-second sleep in <TT
+CLASS="LITERAL"
+>110.memory_leak</TT
+> and
+     <TT
+CLASS="LITERAL"
+>111.cancel_query</TT
+>, avoiding intermittent
+     startup-related test failures.
+    </P
+></LI
+></UL
+></DIV
+></DIV
+><DIV
+CLASS="NAVFOOTER"
+><HR
+ALIGN="LEFT"
+WIDTH="100%"><TABLE
+SUMMARY="Footer navigation table"
+WIDTH="100%"
+BORDER="0"
+CELLPADDING="0"
+CELLSPACING="0"
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+><A
+HREF="release-4-6-9.html"
+ACCESSKEY="P"
+>Prev</A
+></TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="index.html"
+ACCESSKEY="H"
+>Home</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+><A
+HREF="release-4-6-7.html"
+ACCESSKEY="N"
+>Next</A
+></TD
+></TR
+><TR
+><TD
+WIDTH="33%"
+ALIGN="left"
+VALIGN="top"
+>Release 4.6.9</TD
+><TD
+WIDTH="34%"
+ALIGN="center"
+VALIGN="top"
+><A
+HREF="release.html"
+ACCESSKEY="U"
+>Up</A
+></TD
+><TD
+WIDTH="33%"
+ALIGN="right"
+VALIGN="top"
+>Release 4.6.7</TD
+></TR
+></TABLE
+></DIV
+></BODY
+></HTML
+>
