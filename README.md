@@ -1,4 +1,4 @@
-# pgpool-II-postgrespro: gear-репозиторий pgpool-II для сборок PostgreSQL под 1С (ALT Linux p11, AfLinux)
+# pgpool-II-postgrespro: gear-репозиторий pgpool-II для сборок PostgreSQL под 1С (ALT Linux p11, AltLinux)
 
 pgpool-II (www.pgpool.net): пул соединений, балансировка и отказоустойчивость
 для PostgreSQL. Здесь он собирается для серверов под 1С: для обычных
