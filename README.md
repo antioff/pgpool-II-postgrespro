@@ -14,6 +14,123 @@ PostgreSQL 14-18 из p11 есть официальные пакеты `postgres
 
 Spec умеет и `pgver=postgresqlNN` (если понадобится, строка в `.gear/variants`).
 
+## Описание программы
+
+### Что это и для чего
+
+pgpool-II стоит между приложением и серверами PostgreSQL:
+
+- держит готовые соединения, чтобы не создавать их каждый раз;
+- отправляет запросы на чтение репликам, а запись ведущему серверу;
+- замечает отказ сервера и запускает скрипт переключения;
+- вместе с watchdog и общим адресом сам переживает отказ одного из узлов pgpool.
+
+Для 1С: платформа работает в транзакциях и с временными таблицами, поэтому
+чтение почти всё идёт на ведущий сервер. Главная польза здесь отказоустойчивость, а
+не ускорение.
+
+### Установка
+
+От root, пакет под свой сервер PostgreSQL:
+
+```bash
+apt-get update && apt-get install postgresql18-1C-pgpool-II
+```
+
+### Настройка
+
+| Файл | Что в нём |
+|---|---|
+| `/etc/pgpool/pgpool.conf` | основные настройки |
+| `/etc/pgpool/pool_hba.conf` | кто может подключаться к pgpool |
+| `/etc/pgpool/pcp.conf` | пользователи команд `pcp_*` |
+| `/etc/pgpool/pool_passwd` | пароли пользователей базы, создаёт `pg_md5` или `pg_enc` |
+| `/etc/pgpool/failover.sh`, `follow_primary.sh` | скрипты переключения: проверить и поправить под себя |
+| `/etc/sysconfig/pgpool` | ключи запуска службы |
+
+Минимум для двух серверов с потоковой репликацией в `pgpool.conf`:
+
+```ini
+listen_addresses = '*'
+port = 9999
+backend_clustering_mode = streaming_replication
+
+backend_hostname0 = 'pg1'
+backend_port0 = 5432
+backend_weight0 = 1
+backend_hostname1 = 'pg2'
+backend_port1 = 5432
+backend_weight1 = 1
+
+sr_check_user = 'pgpool'
+health_check_user = 'pgpool'
+health_check_period = 10
+enable_pool_hba = on
+```
+
+Пользователь `pgpool` создаётся на ведущем сервере, ему нужна роль `pg_monitor`.
+
+Пользователь для команд `pcp_*`: получить хеш и вписать строку `имя:хеш` в
+`pcp.conf`:
+
+```bash
+pg_md5 -p
+```
+
+### Как пользоваться
+
+1. Настроить репликацию PostgreSQL, pgpool её не создаёт.
+2. Заполнить настройки, включить службу (от root):
+
+```bash
+systemctl enable --now pgpool
+```
+
+3. Подключить приложение к порту 9999 вместо 5432.
+4. Проверить `SHOW pool_nodes`.
+
+### Примеры
+
+Состояние серверов глазами pgpool:
+
+```bash
+psql -h localhost -p 9999 -U postgres -c 'SHOW pool_nodes'
+```
+
+Вывести второй сервер на обслуживание и вернуть:
+
+```bash
+pcp_detach_node -h localhost -p 9898 -U pcpadmin -n 1
+pcp_attach_node -h localhost -p 9898 -U pcpadmin -n 1
+```
+
+Записать пароль пользователя базы (вход MD5):
+
+```bash
+pg_md5 -m -u ПОЛЬЗОВАТЕЛЬ -p
+```
+
+### Быстрые команды
+
+| Задача | Команда |
+|---|---|
+| состояние службы | `systemctl status pgpool` |
+| применить настройки (от root) | `systemctl reload pgpool` |
+| журнал | `journalctl -u pgpool -e` |
+| сколько узлов | `pcp_node_count -h localhost -U pcpadmin` |
+| сведения об узле 0 | `pcp_node_info -h localhost -U pcpadmin -n 0` |
+| состояние watchdog | `pcp_watchdog_info -h localhost -U pcpadmin` |
+| число процессов | `pcp_proc_count -h localhost -U pcpadmin` |
+
+Часть параметров (порт, число процессов) применяется только после
+`systemctl restart pgpool`.
+
+### Что проверено
+
+Служба, пути, состав команд и порты по умолчанию сверены с пакетом. Настройка
+двух серверов и переключение приведены по документации pgpool-II и не
+проверялись.
+
 ## Что внутри
 
 | Путь | Что это |
